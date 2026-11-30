@@ -1,30 +1,24 @@
 # Phase 2 + 4 — authoring HTML that imports cleanly into Figma
 
-The importer rebuilds flex rows and columns as **native Auto Layout**, and converts fills,
-linear and radial gradients, borders, corner radii, shadows and blur. Everything it cannot
-map becomes a flat frame at an absolute offset. So these are not style preferences: each
-rule is the difference between a layer tree a designer can edit and one they would rather
-rebuild by hand.
+Importer rebuilds flex rows/columns as **native Auto Layout**, converts fills, linear + radial gradients, borders, corner radii, shadows, blur. Anything unmappable → flat frame at absolute offset. Not style preferences: each rule = difference between layer tree designer can edit and one they'd rather rebuild by hand.
 
-Author for the import from the first line. Retrofitting a built page is slower than
-writing it correctly once.
+Author for import from first line. Retrofitting built page slower than writing it right once.
 
 ## Hard rules
 
 | Rule | Why |
 |---|---|
-| Layout is `flex` or `grid` only | flex becomes Auto Layout; `position: absolute` becomes a pinned frame with no layout behaviour |
+| Layout `flex` or `grid` only | flex → Auto Layout; `position: absolute` → pinned frame, no layout behaviour |
 | One wrapper element per visual group | redundant nesting collapses into unnamed single-child frames |
-| Padding and gap carry spacing, never margins on children | Auto Layout has padding and gap; it has no per-child margin |
-| No `transform` for layout | the import reads computed geometry, so a translated node lands at its untranslated slot |
-| Every token referenced as a CSS custom property | the property name is what gets matched to a Figma variable later |
-| Fixed widths only where the design is genuinely fixed | otherwise the frame hard-codes the viewport it was rendered at |
-| One screen per file, authored desktop-first at 1440 and responsive down | the import captures the rendered width, so only 1440 reaches Figma |
+| Padding + gap carry spacing, never margins on children | Auto Layout has padding + gap; no per-child margin |
+| No `transform` for layout | import reads computed geometry, translated node lands at untranslated slot |
+| Every token referenced as CSS custom property | property name matched to Figma variable later |
+| Fixed widths only where design genuinely fixed | else frame hard-codes viewport it rendered at |
+| One screen per file, desktop-first at 1440, responsive down | import captures rendered width, only 1440 reaches Figma |
 
 ## What Figma cannot hold
 
-Rendering these in the browser and importing them produces either a flattened raster or
-nothing. If the design depends on one, redesign that part.
+Render + import these → flattened raster or nothing. Design depends on one → redesign that part.
 
 - `backdrop-filter`, and glass effects built from it
 - non-trivial `clip-path`, `mask-image`
@@ -32,44 +26,35 @@ nothing. If the design depends on one, redesign that part.
 - CSS filters beyond `blur` and `drop-shadow`
 - `mix-blend-mode` on text
 - SVG filters, `foreignObject`
-- anything whose appearance depends on `:hover`, `:focus` or a media query at import time
+- anything whose look depends on `:hover`, `:focus` or media query at import time
 
-For state variants, render each state as its own element in the document and label it.
-A hover state that exists only in CSS does not survive the import.
+State variants: render each state as own element in document, label it. Hover state existing only in CSS dies in import.
 
 ## Fonts
 
-A font the Figma account does not have is silently substituted, which destroys metrics and
-therefore every width in the layout.
+Font missing from Figma account → silently substituted, destroys metrics → every width in layout.
 
-- Prefer fonts available in Figma: the Google Fonts catalogue is present by default.
-- A self-hosted or licensed font must be installed locally and the Figma desktop app used.
-- Record the exact family, weights and the fallback stack in `design/DESIGN.md` (repo root).
-- Set `line-height` and `letter-spacing` explicitly on every text token. Browser defaults
-  are relative; Figma stores absolute values.
+- Prefer fonts available in Figma: Google Fonts catalogue present by default.
+- Self-hosted or licensed font: install locally, use Figma desktop app.
+- Record exact family, weights, fallback stack in `design/DESIGN.md` (repo root).
+- Set `line-height` and `letter-spacing` explicitly on every text token. Browser defaults relative; Figma stores absolute.
 
 ## Responsive, and what reaches Figma
 
-The screen file is responsive. The import is not.
+Screen file responsive. Import not.
 
-- Author desktop-first at 1440. That is the width that becomes Figma frames.
-- The narrower layouts are real and must work, but they are reviewed as **screenshots in the
-  report** — the inspector renders 1440, 768 and 390 — not as Figma frames.
-- Set the browser window to 1440 before importing. A window at some other width silently
-  produces a design nobody approved.
-- If a narrow layout needs to be a design in its own right rather than a reflow, it is a
-  separate screen with its own file, its own brief entry and its own pass through the pipeline.
+- Author desktop-first at 1440. That width becomes Figma frames.
+- Narrower layouts real, must work, but reviewed as **screenshots in the report** — inspector renders 1440, 768, 390 — not as Figma frames.
+- Set browser window to 1440 before import. Other width silently produces design nobody approved.
+- Narrow layout needing own design, not reflow → separate screen: own file, own brief entry, own pipeline pass.
 
-This is the deliberate trade. On a Starter plan a file holds 3 pages, so three frames per screen
-stops scaling at the second screen — and the responsive truth lives in the HTML either way.
+Deliberate trade. Starter plan: file holds 3 pages, so three frames per screen stops scaling at second screen — responsive truth lives in HTML anyway.
 
 ## Native screens
 
-A native `<ui>` goes through the same pipeline, but its HTML is a **drawing surface**: it exists
-to produce correct Figma frames, not to be implemented. Four consequences.
+Native `<ui>` goes through same pipeline, but its HTML = **drawing surface**: exists to produce correct Figma frames, not to be implemented. Four consequences.
 
-**1. Every native screen file opens with this banner.** Without it, a future agent reads the file
-as implementation input and ports CSS that React Native does not have.
+**1. Every native screen file opens with this banner.** Without it, future agent reads file as implementation input, ports CSS React Native lacks.
 
 ```html
 <!--
@@ -80,30 +65,27 @@ as implementation input and ports CSS that React Native does not have.
 -->
 ```
 
-**2. Authored at a fixed 390.** No media queries, no responsive reflow. One width, one frame.
+**2. Authored at fixed 390.** No media queries, no responsive reflow. One width, one frame.
 
-**3. Stay inside what native can express**, so the frames are honest about the real screen:
+**3. Stay inside what native can express**, so frames honest about real screen:
 
 | Avoid | Because |
 |---|---|
-| CSS grid | React Native has flex only |
-| `:hover`, `:focus-visible` as design states | there is no hover on a touch screen |
-| anything smaller than a 44 × 44 touch target | it cannot be tapped reliably |
-| text that depends on a web font stack fallback | native loads fonts through `expo-font` |
-| scroll-linked effects | a different mechanism entirely on native |
+| CSS grid | React Native flex only |
+| `:hover`, `:focus-visible` as design states | no hover on touch screen |
+| anything under 44 × 44 touch target | not reliably tappable |
+| text relying on web font stack fallback | native loads fonts via `expo-font` |
+| scroll-linked effects | entirely different mechanism on native |
 
-Render state variants as separate elements, as on web — pressed instead of hover.
+Render state variants as separate elements, like web — pressed instead of hover.
 
-**4. The gate reads differently.** Contrast, hierarchy and slop findings all apply and must be
-fixed. Findings about the *code* — semantic HTML, markup structure, class naming — are noise on a
-drawing surface. Record which ones you dismissed and why, in the report.
+**4. Gate reads differently.** Contrast, hierarchy, slop findings apply, must fix. Findings about *code* — semantic HTML, markup structure, class naming — noise on drawing surface. Record which dismissed + why, in report.
 
 ## Component inventory
 
-The vocabulary lives in two files, split the way the tokens are: shared meaning, per-platform
-realisation. Read both before writing markup; append to both afterwards.
+Vocabulary lives in two files, split like tokens: shared meaning, per-platform realisation. Read both before markup; append to both after.
 
-**`design/components.md`** — repo-wide, platform-free. What a component *is*:
+**`design/components.md`** — repo-wide, platform-free. What component *is*:
 
 ```markdown
 ## Metric card
@@ -114,8 +96,7 @@ realisation. Read both before writing markup; append to both afterwards.
 - States: default, loading, no-data
 ```
 
-No markup, no pixel values, no platform words. If an entry cannot be written without naming a
-platform, it is two components, not one.
+No markup, no pixel values, no platform words. Entry can't be written without naming platform → two components, not one.
 
 **`<ui>/design/components.md`** — how this platform realises each shared entry:
 
@@ -130,17 +111,13 @@ platform, it is two components, not one.
 
 Three rules that make them worth maintaining:
 
-- A component on two screens of the **same platform** has identical markup and identical tokens
-  on both. A variant is a state on the existing entry, not a new component.
-- A component on two **platforms** shares the role, the states and the colour tokens. Its markup
-  and its scales differ, and that is the whole reason for the split.
-- Every shared entry becomes a Figma component in step 5 of the hand-off. An inventory nobody
-  kept is why an imported file ends up as a hundred unrelated frames.
+- Component on two screens of **same platform**: identical markup + identical tokens on both. Variant = state on existing entry, not new component.
+- Component on two **platforms**: shares role, states, colour tokens. Markup + scales differ — whole reason for split.
+- Every shared entry becomes Figma component in step 5 of hand-off. Unkept inventory = why imported file ends up as hundred unrelated frames.
 
 ## Layer naming
 
-Layer names come from the element, so name them in the markup. A `data-layer` attribute is
-the clearest signal, and a semantic tag plus a single class is the fallback.
+Layer names come from element, so name in markup. `data-layer` attribute = clearest signal; semantic tag + single class = fallback.
 
 ```html
 <section data-layer="Dashboard / Summary" class="summary">
@@ -151,41 +128,30 @@ the clearest signal, and a semantic tag plus a single class is the fallback.
 </section>
 ```
 
-Name by role, not appearance: `Metric card`, not `White box`. Repeated instances share one
-name — that is what makes the component promotion in step 4 obvious.
+Name by role, not appearance: `Metric card`, not `White box`. Repeated instances share one name — makes component promotion in step 4 obvious.
 
 ## Handoff procedure
 
-In this order. Variables before layers, because a layer can only bind to a variable that
-already exists.
+In this order. Variables before layers: layer binds only to existing variable.
 
-1. **Tokens → variables.** `references/tokens-contract.md`. One-off per project, repeated
-   only when tokens change.
-2. **Screens → layers.** Set the browser window to 1440. Open the html2figma plugin in a Figma
-   **draft** file and drop
-   `<ui>/design/screens/<name>.html`. The plugin also accepts pasted HTML and CSS, and a `.zip`
-   of a saved page folder when images are referenced relatively.
-3. **Verify the import** before touching anything: frames are Auto Layout, text is editable
-   text nodes, no unexpected raster images, fonts not substituted. If any of those fail, fix
-   the HTML and re-import. Do not repair it in Figma.
-4. **Promote** each repeated node to a component, and bind its colour, radius and spacing to
-   the variables from step 1.
-5. **Promote** each entry in `design/components.md` to a Figma component, and bind its colour,
-   radius and spacing to the variables from step 1. With two platforms, a shared entry becomes
-   one component per platform — same name, platform suffix — because the markup differs.
-6. **Rename** anything the markup did not name well enough.
-7. **Record the file's link** in `design/DESIGN.md`, so the design and its render stay tied.
+1. **Tokens → variables.** `references/tokens-contract.md`. One-off per project, repeat only when tokens change.
+2. **Screens → layers.** Set browser window to 1440. Open html2figma plugin in Figma **draft** file, drop
+   `<ui>/design/screens/<name>.html`. Plugin also accepts pasted HTML + CSS, and `.zip` of saved page folder when images referenced relatively.
+3. **Verify the import** before touching anything: frames Auto Layout, text editable text nodes, no unexpected raster images, fonts not substituted. Any fail → fix HTML, re-import. Don't repair in Figma.
+4. **Promote** each repeated node to component, bind colour, radius, spacing to step 1 variables.
+5. **Promote** each entry in `design/components.md` to Figma component, bind colour, radius, spacing to step 1 variables. Two platforms → shared entry becomes one component per platform — same name, platform suffix — since markup differs.
+6. **Rename** anything markup didn't name well enough.
+7. **Record the file's link** in `design/DESIGN.md`, so design + render stay tied.
 
-Re-importing a changed screen creates a new frame; name it `<name> vN` rather than importing over
-the old one. Figma-side edits do not survive a re-import — fix the HTML instead.
+Re-importing changed screen creates new frame; name it `<name> vN`, don't import over old one. Figma-side edits don't survive re-import — fix HTML instead.
 
 ## Starter-plan constraints
 
 | Constraint | Consequence |
 |---|---|
-| 3 team files, 3 pages each; drafts unlimited | work in a draft; one file holds the whole system |
-| No published libraries | components are file-local — do not split the system across files |
-| One mode per variable collection | light and dark are two collections, not two modes |
-| No Dev Mode | the Figma-to-code direction is unavailable; HTML stays the master |
-| Version history trimmed after a month | `design/` must be committed; Figma is not the archive |
-| 3 pages per file | one page for the system, one for screens, one spare |
+| 3 team files, 3 pages each; drafts unlimited | work in draft; one file holds whole system |
+| No published libraries | components file-local — don't split system across files |
+| One mode per variable collection | light + dark = two collections, not two modes |
+| No Dev Mode | Figma-to-code direction unavailable; HTML stays master |
+| Version history trimmed after a month | `design/` must be committed; Figma not archive |
+| 3 pages per file | one page system, one screens, one spare |

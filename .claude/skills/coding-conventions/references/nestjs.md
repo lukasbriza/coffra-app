@@ -14,14 +14,18 @@ src/modules/users/
   dto/                 # request/response DTOs
 ```
 
-`app.module.ts` imports feature modules; `main.ts` bootstraps (Swagger + `app.listen`).
+`app.module.ts` imports feature modules. `main.ts` bootstraps (Swagger + `app.listen`).
 
 ## Classes, not arrow consts
 
+<<<<<<< ours
 Nest needs decorated **classes** — this is the base skill's `class` exception. Providers/controllers
 are classes with **method** members (`getHello(): string {}`), not arrow-property fields.
 Dependencies via constructor injection with an explicit token:
 `constructor(@Inject(UsersService) private readonly usersService: UsersService) {}`.
+=======
+Nest need decorated **classes**. This is base skill's `class` exception. Providers/controllers = classes with **method** members (`getHello(): string {}`), not arrow-property fields. Deps via constructor injection: `constructor(private readonly usersService: UsersService) {}`.
+>>>>>>> theirs
 
 ```ts
 @Controller('users')
@@ -35,17 +39,22 @@ export class UsersController {
 }
 ```
 
+<<<<<<< ours
 - `@Inject(Token)` is required on every constructor parameter: vitest (esbuild) emits no
   `design:paramtypes`, so type-based injection resolves to `undefined` in tests (works in
   `nest build`, which hides the bug). The token must be a value import, not `import type`.
 - Controllers stay thin — validate, delegate to a service, shape the response. No business logic.
 - Services own logic and data access; keep them injectable and unit-testable.
+=======
+- Controllers thin: validate, delegate to service, shape response. No business logic.
+- Services own logic + data access. Keep injectable, unit-testable.
+>>>>>>> theirs
 
 ## DTOs & validation
 
-- One `class` DTO per request/response shape in `dto/`; validate with `class-validator` decorators.
-- Enable a global `ValidationPipe` (`whitelist: true`, `transform: true`).
-- Annotate DTOs/endpoints with `@nestjs/swagger` decorators — Swagger is served at `api/swagger`.
+- One `class` DTO per request/response shape in `dto/`. Validate with `class-validator` decorators.
+- Enable global `ValidationPipe` (`whitelist: true`, `transform: true`).
+- Annotate DTOs/endpoints with `@nestjs/swagger` decorators. Swagger served at `api/swagger`.
 
 ## JSDoc
 
@@ -95,12 +104,9 @@ export type AccountView = { id: string; balance: string }
 
 ## Prisma (optional `--prisma` variant)
 
-- `PrismaService extends PrismaClient` in a **Global** `PrismaModule` (`src/modules/prisma/`);
-  inject `PrismaService`, never instantiate `PrismaClient` elsewhere.
-- Prisma 7: driver adapter (`@prisma/adapter-pg` `PrismaPg`) wired in the service; connection URL
-  comes from `prisma.config.ts` — the schema carries **no `url`**.
-- Client is generated to `src/modules/prisma/generated` — never edit it; run `pnpm prisma:generate`
-  after schema changes (also runs on `postinstall`).
+- `PrismaService extends PrismaClient` in **Global** `PrismaModule` (`src/modules/prisma/`). Inject `PrismaService`, never instantiate `PrismaClient` elsewhere.
+- Prisma 7: driver adapter (`@prisma/adapter-pg` `PrismaPg`) wired in service. Connection URL from `prisma.config.ts`. Schema has **no `url`**.
+- Client generated to `src/modules/prisma/generated`. Never edit. Run `pnpm prisma:generate` after schema change (also runs on `postinstall`).
 
 ## Tests
 
@@ -110,9 +116,14 @@ export type AccountView = { id: string; balance: string }
 
 | Mistake | Instead |
 |---|---|
+<<<<<<< ours
 | Constructor param without `@Inject(Token)` | add it — DI fails under vitest otherwise |
 | Business logic in a controller | move it to the service |
 | `new PrismaClient()` in a module | inject `PrismaService` |
+=======
+| Business logic in controller | move to service |
+| `new PrismaClient()` in module | inject `PrismaService` |
+>>>>>>> theirs
 | Raw `process.env` | `ConfigService` |
 | Untyped/unvalidated body | DTO class + `class-validator` |
 | Controller or service method with no `@throws` for its HTTP errors | one `@throws ExceptionType when …` per error |

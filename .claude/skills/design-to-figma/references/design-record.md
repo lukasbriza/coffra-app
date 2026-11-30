@@ -1,15 +1,12 @@
 # `design/DESIGN.md` — the direction record
 
-Purpose and the requester's constraints are written by `/design-brief`; phase 1 fills the rest
-and **must not touch those two sections**. Read by every later phase. It is the per-repo contract: what the design
-is, why, and which values realise it. Repo-wide, because the tokens package is shared.
+`/design-brief` writes Purpose + requester's constraints. Phase 1 fills rest, **must not touch those two sections**. Every later phase reads it. Per-repo contract: what design is, why, which values realise it. Repo-wide, because tokens package shared.
 
-Treat it like an ADR. Changing it is a repo-wide revision with a stated blast radius, not an edit.
+Treat like ADR. Change = repo-wide revision with stated blast radius, not edit.
 
 ## Skeleton
 
-Keep the platform sections even when only one platform exists. An empty `## Native` costs nothing
-and forces phase 1 to decide what is shared — the decision that is hardest to change later.
+Keep platform sections even when only one platform exists. Empty `## Native` costs nothing, forces phase 1 to decide what shared — decision hardest to change later.
 
 ```markdown
 # Design — <project>
@@ -83,14 +80,8 @@ Which sets exist and what each is for. Mirrors `design/tokens.config.json`.
 
 ## Rules
 
-- **Facts, not adjectives.** "Dense, numbers carry hierarchy, one accent" is a direction.
-  "Modern and clean" is nothing. The requester's own words go under Requester's constraints when
-  they rule something out, and are dropped on the record when they do not.
-- **Constraints bind.** They outlive the direction: re-dealing the direction keeps them. Removing
-  one is the requester's call, never the agent's.
-- **Record the rejected directions.** Two lines each. It is what stops the choice being
-  re-litigated at screen four, and it is the same reason the repo keeps ADRs.
-- **Shared before platform.** Anything that could be shared goes in the shared section. A value
-  that differs per platform is a decision that needs its reason written down.
-- **The Figma link belongs here**, added after the first hand-off, so the design and its render
-  stay tied.
+- **Facts, not adjectives.** "Dense, numbers carry hierarchy, one accent" = direction. "Modern and clean" = nothing. Requester's own words go under Requester's constraints when they rule something out; else dropped on record.
+- **Constraints bind.** Outlive direction: re-dealing direction keeps them. Removing one = requester's call, never agent's.
+- **Record the rejected directions.** Two lines each. Stops choice re-litigated at screen four — same reason repo keeps ADRs.
+- **Shared before platform.** Anything shareable goes in shared section. Value differing per platform = decision needing written reason.
+- **The Figma link belongs here**, added after first hand-off, so design + render stay tied.
