@@ -1,1 +1,1 @@
-export * from './example/index'
+export * from './amount/index'

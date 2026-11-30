@@ -1,0 +1,26 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './amount.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+One money figure with its currency. The app formats the text (locale, sign, currency) and picks the tone; the
+component keeps it on one line in tabular numerals. Only a signed net amount has a colour of its own, and that colour
+differs on the dark band. A plain amount takes size and colour from its parent.
+
+### Usage
+
+<Source language="tsx" code={`import { Amount } from '@lukasbriza/coffra-components'
+
+<Amount tone="positive" surface="band">+158 842,00 Kč</Amount>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Plain} />
+
+<Stories of={stories} includePrimary={false} />
