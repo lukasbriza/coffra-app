@@ -4,7 +4,14 @@
     "build": {
       "dependsOn": ["^build"],
       "env": ["NEXT_PUBLIC_*"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**/*", "tsconfig.tsbuildinfo", "tsconfig.build.tsbuildinfo"]
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**/*",
+        "tsconfig.tsbuildinfo",
+        "tsconfig.build.tsbuildinfo",
+        "storybook-static/**"
+      ]
     },
     "lint": {
       "dependsOn": ["^build"],

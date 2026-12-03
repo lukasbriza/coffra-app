@@ -33,6 +33,7 @@ dist/
 build/
 .next/
 out/
+storybook-static/
 .vercel
 *.tsbuildinfo
 tsconfig.build.tsbuildinfo

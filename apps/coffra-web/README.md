@@ -9,6 +9,7 @@ The web reads its data from the coffra API (`apps/coffra-be`) on the server, so 
 
 ```bash
 cp .env.example .env.local   # API_BASE_URL=http://localhost:3000
+pnpm turbo run build --filter="@lukasbriza/coffra-web^..."   # the workspace packages the web reads from dist/
 pnpm dev
 ```
 

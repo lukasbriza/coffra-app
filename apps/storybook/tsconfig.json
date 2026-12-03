@@ -1,0 +1,7 @@
+{
+  "extends": "@lukasbriza/ts-config/app",
+  "compilerOptions": { "module": "preserve", "moduleResolution": "bundler" },
+  "include": ["**/*.js", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "storybook-static"],
+  "references": []
+}

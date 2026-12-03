@@ -121,10 +121,16 @@ pnpm format     # prettier write
   (`dist/`, `build/`, `.next/`, `.turbo/`, `coverage/`, `*.tsbuildinfo`, prisma `generated/`,
   openapi `api.d.ts`). Formatting/linting stays at commit time (husky + lint-staged) — no
   auto-format hook, which would desync in-progress `Edit` matches.
-- Knowledge graph: the `graphifyy` CLI (installed per-machine — `pip install graphifyy`) builds a
-  graph into `graphify-out/` (gitignored, regenerable — never commit it). Build via the **terminal
-  CLI** (`graphify .`) or the `.husky/post-commit` hook (`graphify . --update --code-only`, backgrounded) — both
-  run without an agent.
+- Knowledge graph: the `graphifyy` CLI (installed per-machine — `uv tool install graphifyy` or
+  `pip install graphifyy`) builds a graph into `graphify-out/` (gitignored, regenerable — never commit it).
+  Build via the **terminal CLI** (`graphify update .`) or the `.husky/post-commit` hook (the same command,
+  backgrounded, output in `graphify-out/hook.log`) — both run without an agent.
+  - **Ask the graph first.** For a question about architecture, relationships or the impact of a change
+    (who calls this, what depends on it, how two parts connect), start with `graphify query "…"`,
+    `graphify explain Node`, `graphify affected Node` or `graphify path A B`; use Grep and Read for exact
+    text and for the files the graph points to. The graph exists even though Read and Glob don't show
+    `graphify-out/` (denied in `.claude/settings.json`). It covers code only and is as fresh as its last
+    build, so read uncommitted changes from the files.
   - **Code-only by default.** `.graphifyignore` excludes docs/papers/images, so the build is
     AST-only: no LLM, no API key, **no token cost**. (`.graphifyignore` _replaces_ the root
     `.gitignore` for graphify, so it also re-lists deps/build/**secrets** — keep those in sync.)

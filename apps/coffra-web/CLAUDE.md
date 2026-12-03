@@ -7,7 +7,8 @@ covers only what is specific to a Next.js app.
 
 - Next.js 16, **App Router** (Turbopack default), React 19, TypeScript.
 - i18n: `next-international` (`src/i18n`), locale segment `src/app/[locale]`.
-- Styling: MUI + `@emotion` with an SSR registry (`src/layout/registry`).
+- Styling: the theme of the design (`@lukasbriza/coffra-theme`) over MUI + `@emotion` with an SSR registry
+  (`src/layout/registry`); components from `@lukasbriza/coffra-components`.
 - Forms: `react-hook-form` + `yup` (`@hookform/resolvers`).
 - API: **`@lukasbriza/coffra-api`** (the contract of `apps/coffra-be`), bound once on the server in
   `src/lib/api.ts` (`getApi()`). The browser never calls the API.
@@ -29,7 +30,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts` |
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
-| `src/layout/` | root/web layouts + emotion SSR `registry/`; wraps the app in `QueryProvider` + `UiStoreProvider` |
+| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider` |
 | `src/lib/` | `api.ts` (`getApi()`: `@lukasbriza/coffra-api` bound to `API_BASE_URL`, `server-only`), `env/` (server env, validated), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
@@ -65,9 +66,19 @@ Rules:
 ## Styling (MUI + emotion SSR)
 
 - Do **not** bypass the emotion registry; client components that need emotion must
-  render under the registry provided in `src/layout`.
+  render under the registry provided in `src/layout`. `ThemeProvider` of `@lukasbriza/coffra-theme`
+  (it renders `CssBaseline`) sits right under the registry in `web-layout.tsx`.
+- Values come from the theme, never a bare hex colour or design `px` value in `src/`.
+- `styled` comes from `@lukasbriza/coffra-styles` (add it to the dependencies with its first use). It
+  lives in a `'use client'` module, so a server component must not call it: put the styled parts in
+  their own `<component>.styles.ts` that starts with `'use client'`.
+- **Font:** Urbanist through `next/font/google` in `src/layout/fonts.ts`; its variable sits on
+  `<html>`. The literal `--font-urbanist` there has to equal `FONT_FAMILY_VARIABLE` of the theme
+  (`next/font` accepts only literals). `next build` downloads the font, so it needs the network.
 - When consuming a monorepo theme/component package, add it to
-  `next.config.mjs` → `transpilePackages` (dev list) so it transpiles correctly.
+  `next.config.mjs` → `transpilePackages` so it transpiles correctly. The four design packages
+  (`coffra-components`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
+- The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
 
 ## API client
 

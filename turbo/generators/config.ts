@@ -107,10 +107,10 @@ const PRISMA_ENV_EXAMPLE = 'DATABASE_URL="postgresql://user:password@localhost:5
 // --- Storybook theme variant (optional, app-storybook) -------------------------
 
 const STORYBOOK_THEME_PREVIEW = `import { ThemeProvider, useTheme, webTheme, type WebTheme } from '@lukasbriza/theme'
-import { INITIAL_VIEWPORTS, MINIMAL_VIEWPORTS } from '@storybook/addon-viewport'
-import type { Decorator, Preview, ReactRenderer } from '@storybook/react'
-import type { PartialStoryFn, StoryContext } from '@storybook/types'
+import type { Decorator, Preview, ReactRenderer } from '@storybook/react-vite'
 import { useEffect, type FunctionComponent } from 'react'
+import type { PartialStoryFn, StoryContext } from 'storybook/internal/types'
+import { INITIAL_VIEWPORTS, MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
 declare global {
   interface Window {
@@ -139,16 +139,18 @@ const RootDecorator: Decorator = (story, context) => (
 
 const preview: Preview = {
   decorators: [RootDecorator],
+  initialGlobals: {
+    backgrounds: { value: 'light' },
+  },
   parameters: {
     backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'light', value: webTheme.palette.surface.inverse },
-        { name: 'dark', value: webTheme.palette.surface.background },
-      ],
+      options: {
+        light: { name: 'light', value: webTheme.palette.surface.inverse },
+        dark: { name: 'dark', value: webTheme.palette.surface.background },
+      },
     },
     viewport: {
-      viewports: {
+      options: {
         ...INITIAL_VIEWPORTS,
         ...MINIMAL_VIEWPORTS,
       },
@@ -172,8 +174,10 @@ const preview: Preview = {
 export default preview
 `
 
+// Vite builds the app, and the packages' declarations re-export without extensions, which `nodenext` cannot follow.
 const storybookThemeTsconfig = (themeDir: string): string => `{
   "extends": "@lukasbriza/ts-config/app",
+  "compilerOptions": { "module": "preserve", "moduleResolution": "bundler" },
   "include": ["**/*.js", "**/*.ts", "**/*.tsx"],
   "exclude": ["node_modules", "storybook-static"],
   "references": [{ "path": "../../packages/${themeDir}/tsconfig.build.json" }]

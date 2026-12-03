@@ -17,6 +17,8 @@
     "@emotion/styled": "11.14.1",
     "@hookform/resolvers": "5.4.0",
     "@lukasbriza/coffra-api": "workspace:*",
+    "@lukasbriza/coffra-components": "workspace:*",
+    "@lukasbriza/coffra-theme": "workspace:*",
     "@tanstack/react-query": "5.101.2",
     "@tanstack/react-query-devtools": "5.101.2",
     "next": "16.2.10",

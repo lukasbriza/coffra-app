@@ -35,8 +35,10 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
 - `'use client'` on the first line of every file that holds a component or `styled` (MUI `styled` runs only on the
   client). Types files have none.
 - `test/<component>/<component>.spec.tsx` mirrors `src/`; `test/setup.ts` registers jest-dom and the cleanup.
-- `stories/<component>/` — `<component>.stories.tsx` with `satisfies Meta<typeof X>` and fixture data from the design
-  brief (`apps/coffra-web/design/brief.md`), plus `<component>.mdx` docs.
+- `stories/<component>/` — `<component>.stories.tsx` (`.stories.ts` without JSX) with `satisfies Meta<typeof X>` and fixture data from the design
+  brief (`apps/coffra-web/design/brief.md`), plus `<component>.mdx` docs. `title` has no prefix (`'Amount'`), the
+  host adds `Components/`. A story on the dark band sets `parameters: { surface: 'band' }` instead of its own
+  decorator (see `apps/storybook/CLAUDE.md`).
 
 ## Components
 

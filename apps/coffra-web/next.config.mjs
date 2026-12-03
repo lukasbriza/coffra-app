@@ -1,8 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Add monorepo packages to transpile here, e.g. '@lukasbriza/coffra-theme'.
-  transpilePackages: [],
+  // Workspace packages of the design, built to dist/ and transpiled again by Next.
+  transpilePackages: [
+    '@lukasbriza/coffra-components',
+    '@lukasbriza/coffra-styles',
+    '@lukasbriza/coffra-theme',
+    '@lukasbriza/coffra-tokens',
+  ],
 }
 
 export default nextConfig

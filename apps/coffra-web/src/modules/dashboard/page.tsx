@@ -1,3 +1,4 @@
+import { Amount } from '@lukasbriza/coffra-components'
 import type { Metadata } from 'next'
 
 import { getScopedI18n } from '@/i18n/server'
@@ -17,7 +18,8 @@ export const generateMetadata = async (): Promise<Metadata> => {
 }
 
 /**
- * The dashboard at the locale root. Only the heading for now; the data, the band, the charts and the lists follow.
+ * The dashboard at the locale root. Only the heading and a sample amount for now; the data, the band, the charts and
+ * the lists follow.
  *
  * @returns The page.
  */
@@ -27,6 +29,8 @@ export const DashboardPage: WebPage = async () => {
   return (
     <main>
       <h1>{t('title')}</h1>
+      {/* Sample of a component from the library with fixed fixture text, not data of the user. */}
+      <Amount tone="positive">{'+158 842,00 Kč'}</Amount>
     </main>
   )
 }

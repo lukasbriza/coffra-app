@@ -191,7 +191,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   apps/coffra-web:
     dependencies:
@@ -213,6 +213,12 @@ importers:
       '@lukasbriza/coffra-api':
         specifier: workspace:*
         version: link:../../packages/coffra-api
+      '@lukasbriza/coffra-components':
+        specifier: workspace:*
+        version: link:../../packages/components
+      '@lukasbriza/coffra-theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       '@tanstack/react-query':
         specifier: 5.101.2
         version: 5.101.2(react@19.2.7)
@@ -268,6 +274,97 @@ importers:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+
+  apps/storybook:
+    dependencies:
+      '@babel/core':
+        specifier: 7.24.7
+        version: 7.24.7
+      '@babel/preset-env':
+        specifier: 7.24.7
+        version: 7.24.7(@babel/core@7.24.7)
+      '@babel/preset-react':
+        specifier: 7.24.7
+        version: 7.24.7(@babel/core@7.24.7)
+      '@babel/preset-typescript':
+        specifier: 7.24.7
+        version: 7.24.7(@babel/core@7.24.7)
+      '@emotion/babel-plugin':
+        specifier: 11.13.5
+        version: 11.13.5
+      '@emotion/react':
+        specifier: 11.14.0
+        version: 11.14.0(@types/react@19.2.17)(react@19.2.7)
+      '@emotion/styled':
+        specifier: 11.14.1
+        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
+      '@fontsource/urbanist':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@lukasbriza/coffra-components':
+        specifier: workspace:*
+        version: link:../../packages/components
+      '@lukasbriza/coffra-styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
+      '@lukasbriza/coffra-theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@lukasbriza/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@lukasbriza/ts-config':
+        specifier: workspace:*
+        version: link:../../packages/ts-config
+      '@storybook/addon-links':
+        specifier: 10.4.6
+        version: 10.4.6(@types/react@19.2.17)(react@19.2.7)(storybook@10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7))
+      '@storybook/react-vite':
+        specifier: 10.4.6
+        version: 10.4.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(esbuild@0.28.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7))(typescript@5.9.3)(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0))(webpack@5.106.2(esbuild@0.28.1))
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
+      '@types/react':
+        specifier: 19.2.17
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.17)
+      '@vitejs/plugin-react':
+        specifier: 6.0.3
+        version: 6.0.3(babel-plugin-react-compiler@1.0.0)(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0))
+      babel-plugin-react-docgen:
+        specifier: 4.2.1
+        version: 4.2.1
+      prop-types:
+        specifier: 15.8.1
+        version: 15.8.1
+      react:
+        specifier: 19.2.7
+        version: 19.2.7
+      react-dom:
+        specifier: 19.2.7
+        version: 19.2.7(react@19.2.7)
+      serve:
+        specifier: 14.2.6
+        version: 14.2.6
+      storybook:
+        specifier: 10.4.6
+        version: 10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.1.4
+        version: 8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+    devDependencies:
+      '@storybook/addon-docs':
+        specifier: 10.4.6
+        version: 10.4.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(esbuild@0.28.1)(storybook@10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7))(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1))(webpack@5.106.2(esbuild@0.28.1))
+      eslint-plugin-storybook:
+        specifier: 10.4.6
+        version: 10.4.6(eslint@9.39.4(jiti@2.6.1))(storybook@10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7))(typescript@5.9.3)
 
   packages/coffra-api:
     dependencies:
@@ -389,7 +486,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/eslint-config:
     dependencies:
@@ -533,7 +630,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/theme:
     dependencies:
@@ -594,7 +691,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/tokens:
     devDependencies:
@@ -788,7 +885,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   templates/app-next:
     dependencies:
@@ -1123,7 +1220,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   templates/package-styles:
     dependencies:
@@ -2588,6 +2685,9 @@ packages:
   '@expo/xcpretty@4.4.4':
     resolution: {integrity: sha512-4aQzz9vgxcNXFfo/iyNgDDYfsU5XGKKxWxZopw0cVotHiW+U8IJbIxMaxsINs6bHhtkG3StKNPcOrn3eBuxKPw==}
     hasBin: true
+
+  '@fontsource/urbanist@5.3.0':
+    resolution: {integrity: sha512-588s006ey+ygDqZtnJ1qehGNzIfNDl49ibAKifeYmU3juExX39LfMuCSkvT4nMktbvc07hg/8zc3qABh8zoxeA==}
 
   '@formatjs/icu-messageformat-parser@3.5.12':
     resolution: {integrity: sha512-YyzzxVgYJ8DELmmkhn0Yr0rUj0dTJFf9Jp628K3S0ysInBWxLVDOS8i3RP91cCp4DMK4WYb4cVMhWA9i4knSJg==}
@@ -12247,6 +12347,8 @@ snapshots:
       chalk: 4.1.2
       js-yaml: 4.3.0
 
+  '@fontsource/urbanist@5.3.0': {}
+
   '@formatjs/icu-messageformat-parser@3.5.12':
     dependencies:
       '@formatjs/icu-skeleton-parser': 2.1.10
@@ -14356,7 +14458,7 @@ snapshots:
       obug: 2.1.3
       std-env: 4.2.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   '@vitest/expect@3.2.4':
     dependencies:
@@ -20357,7 +20459,7 @@ snapshots:
       tsx: 4.23.0
       yaml: 2.9.0
 
-  vitest@4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0):
+  vitest@4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0):
     dependencies:
       '@vitest/expect': 4.1.10
       '@vitest/mocker': 4.1.10(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0))
