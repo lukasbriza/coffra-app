@@ -191,7 +191,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   apps/coffra-web:
     dependencies:
@@ -259,6 +259,15 @@ importers:
       '@lukasbriza/ts-config':
         specifier: workspace:*
         version: link:../../packages/ts-config
+      '@testing-library/dom':
+        specifier: 10.4.1
+        version: 10.4.1
+      '@testing-library/jest-dom':
+        specifier: 6.9.1
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: 16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@types/node':
         specifier: 22.20.1
         version: 22.20.1
@@ -268,12 +277,18 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      jsdom:
+        specifier: 31.0.1
+        version: 31.0.1(@noble/hashes@1.8.0)
       tsx:
         specifier: 4.23.0
         version: 4.23.0
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+      vitest:
+        specifier: 4.1.10
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   apps/storybook:
     dependencies:
@@ -486,7 +501,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/eslint-config:
     dependencies:
@@ -630,7 +645,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/theme:
     dependencies:
@@ -691,7 +706,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/tokens:
     devDependencies:
@@ -885,7 +900,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   templates/app-next:
     dependencies:
@@ -1220,7 +1235,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   templates/package-styles:
     dependencies:
@@ -7650,10 +7665,6 @@ packages:
   lru-cache@10.3.0:
     resolution: {integrity: sha512-CQl19J/g+Hbjbv4Y3mFNNXFEL/5t/KCg8POCuUqd4rMKjGG+j1ybER83hxV58zL+dFI1PTkt3GNFSHRt+d8qEQ==}
     engines: {node: 14 || >=16.14}
-
-  lru-cache@11.5.2:
-    resolution: {integrity: sha512-4pfM1Ff0x50o0tQwb5ucw/RzNyD0/YJME6IVcStalZuMWxdt3sR3huStTtxz4PUmvZfRguvDejasvQ2kifR11g==}
-    engines: {node: 20 || >=22}
 
   lru-cache@11.5.4:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
@@ -14458,7 +14469,7 @@ snapshots:
       obug: 2.1.3
       std-env: 4.2.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   '@vitest/expect@3.2.4':
     dependencies:
@@ -17659,8 +17670,6 @@ snapshots:
 
   lru-cache@10.3.0: {}
 
-  lru-cache@11.5.2: {}
-
   lru-cache@11.5.4: {}
 
   lru-cache@5.1.1:
@@ -18678,7 +18687,7 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.2
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
   path-to-regexp@3.3.0: {}
@@ -20459,7 +20468,7 @@ snapshots:
       tsx: 4.23.0
       yaml: 2.9.0
 
-  vitest@4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0):
+  vitest@4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0):
     dependencies:
       '@vitest/expect': 4.1.10
       '@vitest/mocker': 4.1.10(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0))

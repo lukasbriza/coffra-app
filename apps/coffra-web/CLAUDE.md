@@ -17,6 +17,9 @@ covers only what is specific to a Next.js app.
   **Zustand** (SSR-safe provider, `src/stores`) for shared client UI state.
 - Env: server-only vars (`API_BASE_URL`) validated in `src/lib/env` and at server start
   (`src/instrumentation.ts`); public `NEXT_PUBLIC_*` vars read via `process.env` (inlined at build time).
+- Tests: vitest (`pnpm test`, `test/**/*.spec.{ts,tsx}`, mirrors `src/`), node environment; a component spec opts into jsdom
+  with `// @vitest-environment jsdom`. `server-only` is replaced by an empty module (`vitest.config.mjs`). `pnpm ts` is
+  `tsc --noEmit`.
 - Dev: this app runs on port **3001**; `coffra-be` runs locally on 3000 and the web calls it.
 
 ## Project structure — where things go
@@ -31,7 +34,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
 | `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider` |
-| `src/lib/` | `api.ts` (`getApi()`: `@lukasbriza/coffra-api` bound to `API_BASE_URL`, `server-only`), `env/` (server env, validated), `query/` (TanStack Query client + provider) |
+| `src/lib/` | `api.ts` (`getApi()`: `@lukasbriza/coffra-api` bound to `API_BASE_URL`, adds the Bearer header, `server-only`), `env/` (server env, validated), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 | `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
@@ -88,6 +91,10 @@ Rules:
   component fails the build. Call `getApi().fetchClient` in a server component and pass the result
   down as props. The browser has neither `API_BASE_URL` nor a token, and `coffra-be` needs no CORS
   origin for the web.
+- **The session is `src/lib/session`.** `getAccessToken(): Promise<string | undefined>` is the one place that knows the
+  token; `getApi()` calls it in an `onRequest` middleware on every request (no token: no header, the API answers 401).
+  Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
+  and nothing else. Never read the token anywhere else.
 - `getApi()` creates the client on first use, so `next build` (which imports page modules) reads no
   env and builds without `API_BASE_URL`.
 - **Deviation from the `coding-conventions` skill** (`references/nextjs.md`) and the template: no
@@ -102,6 +109,10 @@ Rules:
 - `API_BASE_URL` (required by `next dev` / `next start`): origin of the coffra API without a path
   (`http://localhost:3000`). Server only, never `NEXT_PUBLIC_`. Invalid or missing: the server logs
   the reason at start and answers 500. Declared as `passThroughEnv` of `dev` in `turbo.json`.
+- `COFFRA_DEV_ACCESS_TOKEN` (optional, development only, server only): access token of the dev user, sent as
+  `Authorization: Bearer`. Put it in `.env.development.local` (only `next dev` reads it). A token set with
+  `NODE_ENV=production` stops the server at start (it logs the reason and answers 500). How to get one is in
+  `.env.example`. Declared as `passThroughEnv` of `dev` in `turbo.json`.
 
 ## Don't touch
 

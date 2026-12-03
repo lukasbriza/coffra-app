@@ -8,7 +8,9 @@
     "build": "next build",
     "lint": "eslint --cache .",
     "lint:fix": "pnpm run lint --fix",
-    "start": "next start -p 3001"
+    "start": "next start -p 3001",
+    "test": "vitest run",
+    "ts": "tsc --noEmit"
   },
   "dependencies": {
     "@emotion/cache": "11.14.0",
@@ -34,11 +36,16 @@
   "devDependencies": {
     "@lukasbriza/eslint-config": "workspace:*",
     "@lukasbriza/ts-config": "workspace:*",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
     "@types/node": "22.20.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "jsdom": "31.0.1",
     "tsx": "4.23.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
   },
   "packageManager": "pnpm@9.4.0+sha512.f549b8a52c9d2b8536762f99c0722205efc5af913e77835dbccc3b0b0b2ca9e7dc8022b78062c17291c48e88749c70ce88eb5a74f1fa8c4bf5e18bb46c8bd83a",
   "engines": {

@@ -15,5 +15,9 @@ pnpm dev
 
 Open [http://localhost:3001](http://localhost:3001). The app runs on port 3001, next to the API on 3000.
 
+The API answers 401 without a token. Sign in once as the dev user and give the web the access token: the steps are in
+`.env.example` (`COFFRA_DEV_ACCESS_TOKEN`, in `.env.development.local`). It lasts 15 minutes by default; restart
+`pnpm dev` after you change it.
+
 `API_BASE_URL` is required by `pnpm dev` and `pnpm start`: without it, or with a value that is not an `http(s)` origin,
 the server logs the reason at start and answers 500. `pnpm build` does not need it.
