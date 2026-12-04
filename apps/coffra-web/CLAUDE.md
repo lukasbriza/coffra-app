@@ -12,6 +12,9 @@ covers only what is specific to a Next.js app.
 - Forms: `react-hook-form` + `yup` (`@hookform/resolvers`).
 - API: **`@lukasbriza/coffra-api`** (the contract of `apps/coffra-be`), bound once on the server in
   `src/lib/api.ts` (`getApi()`). The browser never calls the API.
+- Logic: **`@lukasbriza/coffra-logic`** (`packages/logic`, shared with the mobile app) holds amounts, shares, ring
+  slices, period and currency choice, the view-model and chart geometry. It has no React, DOM, `Intl` or texts: the app
+  formats and translates (see its `CLAUDE.md`). Never put that arithmetic in `src/` here.
 - Data/state: server components fetch the data and pass it down as props. **TanStack Query**
   (`src/lib/query`) is wired but unused for now; whether it stays is decided with the login.
   **Zustand** (SSR-safe provider, `src/stores`) for shared client UI state.
@@ -79,14 +82,14 @@ Rules:
   `<html>`. The literal `--font-urbanist` there has to equal `FONT_FAMILY_VARIABLE` of the theme
   (`next/font` accepts only literals). `next build` downloads the font, so it needs the network.
 - When consuming a monorepo theme/component package, add it to
-  `next.config.mjs` → `transpilePackages` so it transpiles correctly. The four design packages
-  (`coffra-components`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
+  `next.config.mjs` → `transpilePackages` so it transpiles correctly. The design packages and `coffra-logic`
+  (`coffra-components`, `coffra-logic`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
 - The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
 
 ## API client
 
 - The typed client comes from **`@lukasbriza/coffra-api`** (schema lives there, see
-  `packages/coffra-api/CLAUDE.md`), not from the template's API package (Cat Facts schema).
+  `packages/api/CLAUDE.md`), not from the template's API package (Cat Facts schema).
 - **Server only.** `src/lib/api.ts` starts with `import 'server-only'`; importing it from a client
   component fails the build. Call `getApi().fetchClient` in a server component and pass the result
   down as props. The browser has neither `API_BASE_URL` nor a token, and `coffra-be` needs no CORS

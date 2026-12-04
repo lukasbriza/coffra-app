@@ -307,7 +307,7 @@ Security headers, CORS, the client address behind a proxy (ADR 0025), the rate l
 ## OpenAPI export and the API contract
 
 `pnpm openapi:export --out <file>` writes the OpenAPI document of the app, the one `/api/swagger-json` serves, without
-a database, Redis or `.env` (ADR 0028). The frontends use it through `@lukasbriza/coffra-api` (`packages/coffra-api`),
+a database, Redis or `.env` (ADR 0028). The frontends use it through `@lukasbriza/coffra-api` (`packages/api`),
 where it is committed as `src/schema.json` with the types generated from it.
 
 - **After a change of a controller or a DTO** run `pnpm --filter @lukasbriza/coffra-api api-schema:update` and commit

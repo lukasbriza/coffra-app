@@ -41,10 +41,10 @@ Shared logic packages (`tokens`, `api`) are the DRY home for cross-app code: des
 a small per-app `lib/api.ts` that supplies the env baseUrl). Apps that use them depend on
 the API and tokens packages (`workspace:*`), so scaffold those packages first.
 
-**In this project the API package is `@lukasbriza/coffra-api`** (`packages/coffra-api`, from `package-api`, the
+**In this project the API package is `@lukasbriza/coffra-api`** (`packages/api`, from `package-api`, the
 contract of `apps/coffra-be`), not `@lukasbriza/api`: the template is a workspace of that name, and two workspaces of
 one name make turbo fail. An app scaffolded from `app-react`, `app-next` or `app-mobile` switches its dependency, its
-`lib/api.ts` import and its `CLAUDE.md` to `@lukasbriza/coffra-api` (see `packages/coffra-api/CLAUDE.md`). The other
+`lib/api.ts` import and its `CLAUDE.md` to `@lukasbriza/coffra-api` (see `packages/api/CLAUDE.md`). The other
 `package-*` generators have the same collision: give the copy a name of its own before `pnpm install`.
 
 **The theme system copies are named the same way:** `packages/tokens` is `@lukasbriza/coffra-tokens`, `packages/theme`
@@ -52,7 +52,9 @@ is `@lukasbriza/coffra-theme`, `packages/styles` is `@lukasbriza/coffra-styles` 
 `@lukasbriza/coffra-components`. The folders keep the template names (`design/tokens.config.json` reads
 `packages/tokens/dist/index.js`). Skills in `.claude/` and the generators in `turbo/generators/` come from the template
 and still say `tokens`, `theme`, `styles` and `components`; in this repo read them as the `coffra-*` package. A new
-`app-storybook` copy is named `@lukasbriza/coffra-storybook` and imports `@lukasbriza/coffra-theme`.
+`app-storybook` copy is named `@lukasbriza/coffra-storybook` and imports `@lukasbriza/coffra-theme`. `packages/logic`
+(`@lukasbriza/coffra-logic`) has no template or generator: it is copied by hand from `packages/tokens` and holds the
+framework-free logic shared by the web and the mobile app (see its `CLAUDE.md`).
 
 - `templates/<type>/` holds the **canonical, real** project body (single source of
   truth). Generators copy it into `apps/`/`packages/` and post-process (rename, optional
@@ -115,7 +117,7 @@ pnpm format     # prettier write
   two free plugins: Tokens Studio for variables, html2figma for layers. `/design` resolves two
   workspaces and confirms both before dispatching: `<ui>` (where output is written) and `<api>`
   (where the contract and `docs/decisions/` are read). Here that is a future frontend app in
-  `apps/` against `apps/coffra-be` + `packages/coffra-api`.
+  `apps/` against `apps/coffra-be` + `packages/api`.
 - Hooks (`.claude/settings.json`, committed): a `PreToolUse` guard
   (`.claude/hooks/guard-generated.mjs`) blocks `Write`/`Edit` into generated/build output
   (`dist/`, `build/`, `.next/`, `.turbo/`, `coverage/`, `*.tsbuildinfo`, prisma `generated/`,

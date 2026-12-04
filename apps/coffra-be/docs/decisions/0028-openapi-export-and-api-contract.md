@@ -47,7 +47,7 @@ key: "accessToken")…`). `tsc` (what `nest build` runs) emits it. Vitest 4 on V
 - **The text is stable:** the keys of every object sorted by code units, arrays in their order (the order of
   parameters, required properties and enum values is what a generated client follows), two spaces, `\n` on every
   system, one `\n` at the end. `--out` is required; the export writes nowhere else.
-- **The contract lives in the API package `@lukasbriza/coffra-api`** (`packages/coffra-api`, from the template, with a
+- **The contract lives in the API package `@lukasbriza/coffra-api`** (`packages/api`, from the template, with a
   name of its own so the templates stay workspaces). Its `src/schema.json` (the export) and `src/schema.ts` (the types)
   are both committed, so a change of the API shows in a pull request in both, and both are LF in every working copy
   (`.gitattributes`). `api-schema:update` of the package exports and regenerates. Two checks keep them in step:

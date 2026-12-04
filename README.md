@@ -68,6 +68,8 @@ Or `/scaffold <type> [name]` from Claude Code (wraps `turbo gen`, validates prer
 - **`@lukasbriza/coffra-api`** — typed `openapi-fetch` + TanStack Query `$api`, multi-schema via
   `createApiClient`. Apps bind it once in a small `lib/api.ts` (env baseUrl stays per-app).
 - **`@lukasbriza/coffra-theme` / `coffra-styles` / `coffra-components`** — the MUI theme system for web apps.
+- **`@lukasbriza/coffra-logic`** — framework-free business logic (amounts, shares, view-models, chart geometry)
+  shared by the web and the mobile app. No template: copied by hand from `packages/tokens`.
 
 The copies in `packages/` carry a `coffra-` prefix because their templates in `templates/` are workspaces too and
 keep the template names; two workspaces of one name make turbo fail.

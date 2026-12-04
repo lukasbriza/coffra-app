@@ -3,6 +3,8 @@ import path from 'node:path'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  // tsconfig sets `jsx: preserve` for Next, so Vite has to compile JSX itself, with the automatic runtime.
+  oxc: { jsx: { runtime: 'automatic' } },
   resolve: {
     alias: {
       // `server-only` throws outside a React Server Components build; the tests import server modules directly.

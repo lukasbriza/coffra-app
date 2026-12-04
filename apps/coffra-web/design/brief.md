@@ -8,7 +8,7 @@ Plan: no `apps/coffra-web` plan yet. Read: `docs/00_plan.md` (MVP, repo level),
 Issue for the web dashboard: none yet.
 
 Workspaces: `<ui>` = `apps/coffra-web` (Next.js 16 App Router, web). `<api>` = `apps/coffra-be`, contract
-`packages/coffra-api/src/schema.json`. Every field below comes from that contract; there is one `<api>`, so no
+`packages/api/src/schema.json`. Every field below comes from that contract; there is one `<api>`, so no
 per-field origin is needed.
 
 Direction and requester's constraints: `design/DESIGN.md`.

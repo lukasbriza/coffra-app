@@ -4,8 +4,8 @@ import { describeExport } from '../../../../scripts/openapi/utils/describe-expor
 
 describe('describeExport', () => {
   it('names the number of operations and the file', () => {
-    expect(describeExport(25, '../../packages/coffra-api/src/schema.json')).toBe(
-      'Wrote the OpenAPI document (25 operations) to ../../packages/coffra-api/src/schema.json',
+    expect(describeExport(25, '../../packages/api/src/schema.json')).toBe(
+      'Wrote the OpenAPI document (25 operations) to ../../packages/api/src/schema.json',
     )
   })
 
