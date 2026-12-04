@@ -46,10 +46,11 @@ Framework-free business logic of the Coffra screens, shared by the web and the f
 - `test/<area>/<function>.spec.ts` mirrors `src/`.
 - Areas today:
   - `period/` — `PERIODS`, `DEFAULT_PERIOD`, `parsePeriod`.
-  - `money/` — `parseAmount`, `formatAmount`, `addAmounts`, `compareAmounts`, `shareOf`.
-  - `dashboard/` — `shareOfIncomeLeft`, `ringSlices`, `categoryShares`, `topSpendingCategory`. `rankCategories` and
-    `toCategoryRef` are internal: they are not in the area's `index.ts`.
-- Next: the dashboard view-model, `charts/`.
+  - `money/` — `parseAmount`, `formatAmount`, `addAmounts`, `compareAmounts`, `shareOf`, `signOf`.
+  - `dashboard/` — `buildDashboardView` (the view-model, made of the rest), `pickCurrency`, `shareOfIncomeLeft`,
+    `ringSlices`, `categoryShares`, `topCategory`. `rankCategories` and `toCategoryRef` are internal: they are not in the
+    area's `index.ts`.
+- Next: `charts/`.
 
 ## Amounts and shares
 

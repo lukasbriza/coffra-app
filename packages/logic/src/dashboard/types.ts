@@ -1,5 +1,7 @@
 import type { paths } from '@lukasbriza/coffra-api'
 
+import type { AmountSign } from '../money'
+
 /** The answer of `GET /api/dashboard`. */
 export type Dashboard = paths['/api/dashboard']['get']['responses'][200]['content']['application/json']
 
@@ -59,3 +61,51 @@ export type OtherSlice = { kind: 'other'; count: number; amount: string; share: 
 
 /** A slice of a ring. */
 export type RingSlice = CategorySlice | OtherSlice
+
+/**
+ * The ring of one side of the money.
+ *
+ * @property slices - the slices in drawing order; empty when the side has no amount
+ * @property centre - the largest category, never the slice of the rest; `null` when the side has no amount
+ */
+export type DashboardRing = { slices: RingSlice[]; centre: CategorySlice | null }
+
+/**
+ * The answer to "did I earn more than I spent". Amounts are four-decimal strings.
+ *
+ * @property netSign - the sign of `net`, so an app never compares amounts itself
+ * @property shareLeft - the share of the income not spent, in tenths of a percent; `null` when there is no income
+ */
+export type DashboardVerdict = Pick<CurrencyTotals, 'net' | 'income' | 'expense'> & {
+  netSign: AmountSign
+  shareLeft: number | null
+}
+
+/** One month of the trend, with the sign of its `net`. */
+export type DashboardMonth = CurrencyTotals['trend'][number] & { netSign: AmountSign }
+
+/** The period and its window. The screen shows them with data and without. */
+export type DashboardWindow = Pick<Dashboard, 'period' | 'from' | 'to'>
+
+/** The dashboard when no currency has a transaction in the window. */
+export type EmptyDashboardView = DashboardWindow & { kind: 'empty' }
+
+/**
+ * The dashboard in one currency.
+ *
+ * @property currency - the currency of every amount in the view
+ * @property currencies - every currency the user can switch to
+ * @property trend - the months of the window, the oldest first
+ */
+export type TotalsDashboardView = DashboardWindow & {
+  kind: 'totals'
+  currency: string
+  currencies: string[]
+  verdict: DashboardVerdict
+  rings: Record<Side, DashboardRing>
+  trend: DashboardMonth[]
+  lists: Record<Side, CategoryShare[]>
+}
+
+/** What the dashboard shows, without language and number format. */
+export type DashboardView = EmptyDashboardView | TotalsDashboardView
