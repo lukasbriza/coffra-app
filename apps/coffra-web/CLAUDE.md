@@ -38,7 +38,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
 | `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider` |
-| `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
+| `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 | `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
@@ -68,7 +68,13 @@ Rules:
   `prefixDefault: true`). Locale routing runs in `src/proxy.ts` (Next 16's `proxy` convention,
   formerly `middleware`; nodejs runtime, no edge).
 - Add a locale: extend `Locale` + `i18nConfig.locales` and add `src/i18n/locales/<x>.ts`.
-- Translation dictionaries are typed from the locale files — keep keys in sync.
+- `cs.ts` is the source of the keys: every other dictionary ends with `as const satisfies Dictionary<typeof cs>`
+  (`locales/types.ts`), so `pnpm ts` fails on a missing or extra key. `locales.spec.ts` checks that a text takes the
+  same `{parameters}` in every language.
+- Format amounts, shares and dates with `@/lib/format`, never with `Intl` in a module. `en` formats as `en-GB`. An
+  amount goes to `Intl` as the decimal string of the API, never through a `number`.
+- The markers of the view model (`kind: 'uncategorized'`, `kind: 'other'`) get their words in the module
+  (`toCategoryName` of the dashboard).
 
 ## Styling (MUI + emotion SSR)
 

@@ -59,16 +59,17 @@ describe('DashboardPage', () => {
     expect(loadDashboard).toHaveBeenCalledExactlyOnceWith(period)
   })
 
+  // `getByText` reads the no-break spaces of the format as plain ones.
   it.each([
-    ['', '158842.0000 CZK'],
-    ['currency=XXX', '158842.0000 CZK'],
-    ['currency=eur', '158842.0000 CZK'],
-    ['currency=EUR', '-120.0000 EUR'],
+    ['', '+158 842,00 Kč'],
+    ['currency=XXX', '+158 842,00 Kč'],
+    ['currency=eur', '+158 842,00 Kč'],
+    ['currency=EUR', '-120,00 €'],
   ])('shows only the currency of "%s": %s', async (search, amount) => {
     await openPage(search)
 
     expect(screen.getByText(amount)).toBeInTheDocument()
-    expect(screen.getAllByText(/CZK|EUR/)).toHaveLength(1)
+    expect(screen.getAllByText(/Kč|€/)).toHaveLength(1)
   })
 
   it('shows only the heading when no currency has a transaction', async () => {

@@ -29,14 +29,14 @@ export const generateMetadata = async (): Promise<Metadata> => {
  * @returns The page.
  * @throws {Error} When the API refuses the request.
  */
-export const DashboardPage: WebPage<WebSearchPageProps> = async ({ searchParams }) => {
-  const { period } = await searchParams
+export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searchParams }) => {
+  const [{ locale }, { period }] = await Promise.all([params, searchParams])
   const [t, dashboard] = await Promise.all([getScopedI18n('dashboard'), loadDashboard(parsePeriod(period))])
 
   const panels = dashboard.currencies
     .map(({ currency }) => buildDashboardView(dashboard, { currency }))
     .filter((view) => view.kind === 'totals')
-    .map((view) => ({ currency: view.currency, content: <Amount {...toNetAmountProps(view)} /> }))
+    .map((view) => ({ currency: view.currency, content: <Amount {...toNetAmountProps(view, locale)} /> }))
 
   return (
     <main>
