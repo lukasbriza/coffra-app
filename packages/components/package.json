@@ -1,5 +1,5 @@
 {
-  "name": "@lukasbriza/components",
+  "name": "@lukasbriza/coffra-components",
   "version": "0.0.0",
   "private": true,
   "sideEffects": false,
@@ -28,20 +28,19 @@
     "format:fix": "pnpm run format --write",
     "lint": "eslint --cache .",
     "lint:fix": "pnpm run lint --fix",
+    "test": "vitest run",
     "ts": "tsc --build tsconfig.json"
   },
   "dependencies": {
+    "@lukasbriza/coffra-styles": "workspace:*",
+    "@lukasbriza/coffra-theme": "workspace:*",
     "@lukasbriza/eslint-config": "workspace:*",
-    "@lukasbriza/styles": "workspace:*",
-    "@lukasbriza/theme": "workspace:*",
     "@lukasbriza/ts-config": "workspace:*",
     "@mui/material": "9.2.0",
     "@mui/system": "9.2.0",
     "@mui/types": "9.1.1",
     "@mui/utils": "9.2.0",
     "clsx": "2.1.1",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
     "react-hook-form": "7.81.0"
   },
   "devDependencies": {
@@ -52,12 +51,21 @@
     "@storybook/addon-docs": "10.4.6",
     "@storybook/react-vite": "10.4.6",
     "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.2",
     "@types/node": "22.20.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "jsdom": "31.0.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
     "storybook": "10.4.6",
     "typescript": "5.9.3",
     "vitest": "4.1.10"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   }
 }

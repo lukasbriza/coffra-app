@@ -1,24 +1,51 @@
-# CLAUDE.md — components package (@lukasbriza/components)
+# CLAUDE.md — components package (@lukasbriza/coffra-components)
 
-Shared React component library. Inherits root `CLAUDE.md`.
+Presentational React components of the Coffra design. Inherits root `CLAUDE.md`. The design is in
+`apps/coffra-web/design/components.md` (web) and `design/components.md` (shared vocabulary).
 
 ## Stack
 
-- React 18 + MUI (base/material/system), `clsx`, `react-hook-form`. Built as a library (`dist/`).
-- Depends on `@lukasbriza/theme` and `@lukasbriza/styles` (`workspace:*`) — both must exist first.
-- Storybook stories live in `stories/` (picked up by the storybook app).
+- React 19 + MUI v9 + emotion. Built as a library (`tsc --build` → `dist/`).
+- `react` and `react-dom` are **peer dependencies** (one copy of React, the app's). They are also dev dependencies,
+  because pnpm does not install peers here (`auto-install-peers=false`).
+- Depends on `@lukasbriza/coffra-theme` and `@lukasbriza/coffra-styles` (`workspace:*`). Style with `styled` from
+  `coffra-styles` and theme values (`theme.palette.band…`, `theme.shape…`, `theme.size…`), never bare hex or px.
+- Tests: vitest + Testing Library + `@testing-library/jest-dom` (`pnpm test`, `test/**/*.spec.{ts,tsx}`, `jsdom`).
+  `@testing-library/jest-dom` stays on 6.x: 8.x needs vitest 5, the repo has vitest 4.
+- Stories in `stories/` are picked up by the Storybook host app.
+
+## Components are presentational
+
+- They get **final texts and geometry in props**: formatted amounts with sign and currency, labels, SVG `d` strings,
+  colour indexes. They compute nothing.
+- No `Intl` / `toLocale*String`, no dictionary, no `next/*`, no API client (`@lukasbriza/coffra-api`), no
+  `@lukasbriza/coffra-logic`. The app builds the props from the view-model and its formats.
+- Links are rendered by the app through a `renderLink` prop, so the library does not know the Next `Link`.
+- ESLint enforces the boundary in `src/` (`no-restricted-imports`, `no-restricted-globals`,
+  `no-restricted-properties`); `test/boundary.spec.ts` checks the rules still fire.
 
 ## Layout
 
-- `src/<component>/` — component + its `index.ts`; public surface re-exported from `src/index.ts`.
-- `stories/<component>/` — `*.stories.tsx` + `*.mdx` docs.
-- `src/example` is a starter — replace with real components.
+- `src/<component>/` — kebab-case files:
+  - `<component>.tsx` — the component, an arrow const with a named export;
+  - `<component>.styles.ts` — its `styled` parts (magic numbers allowed there by the shared lint config);
+  - `<component>.types.ts` — props and value types, JSDoc `@property` per prop;
+  - `index.ts` — exports the component and `export type *` of its types.
+- `src/index.ts` — the barrel, the public API. Consumers never deep-import.
+- `'use client'` on the first line of every file that holds a component or `styled` (MUI `styled` runs only on the
+  client). Types files have none.
+- `test/<component>/<component>.spec.tsx` mirrors `src/`; `test/setup.ts` registers jest-dom and the cleanup.
+- `stories/<component>/` — `<component>.stories.tsx` (`.stories.ts` without JSX) with `satisfies Meta<typeof X>` and fixture data from the design
+  brief (`apps/coffra-web/design/brief.md`), plus `<component>.mdx` docs. `title` has no prefix (`'Amount'`), the
+  host adds `Components/`. A story on the dark band sets `parameters: { surface: 'band' }` instead of its own
+  decorator (see `apps/storybook/CLAUDE.md`).
 
-## Conventions
+## Components
 
-- Keep the public API in `src/index.ts`; don't deep-import internals from consumers.
-- Each component gets a story; prefer `satisfies Meta<typeof X>`.
+| Component | Design entry | Props                                                                                                 |
+| --------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| `Amount`  | Amount       | `children` (formatted text), `tone` (`plain` / `positive` / `negative`), `surface` (`light` / `band`) |
 
 ## Don't touch
 
-- Generated: `dist/`. Edit conventions in `templates/package-components`.
+- Generated: `dist/`. Package scaffolded from `templates/package-components`; the template keeps its generic example.

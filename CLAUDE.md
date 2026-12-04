@@ -39,13 +39,22 @@ pnpm turbo gen package-components  # component library       -> packages/compone
 Shared logic packages (`tokens`, `api`) are the DRY home for cross-app code: design tokens
 (consumed by the web theme and the mobile theme) and the typed `$api` (consumed by every app via
 a small per-app `lib/api.ts` that supplies the env baseUrl). Apps that use them depend on
-`@lukasbriza/api` / `@lukasbriza/tokens` (`workspace:*`), so scaffold those packages first.
+the API and tokens packages (`workspace:*`), so scaffold those packages first.
 
-**In this project the API package is `@lukasbriza/coffra-api`** (`packages/coffra-api`, from `package-api`, the
+**In this project the API package is `@lukasbriza/coffra-api`** (`packages/api`, from `package-api`, the
 contract of `apps/coffra-be`), not `@lukasbriza/api`: the template is a workspace of that name, and two workspaces of
 one name make turbo fail. An app scaffolded from `app-react`, `app-next` or `app-mobile` switches its dependency, its
-`lib/api.ts` import and its `CLAUDE.md` to `@lukasbriza/coffra-api` (see `packages/coffra-api/CLAUDE.md`). The other
+`lib/api.ts` import and its `CLAUDE.md` to `@lukasbriza/coffra-api` (see `packages/api/CLAUDE.md`). The other
 `package-*` generators have the same collision: give the copy a name of its own before `pnpm install`.
+
+**The theme system copies are named the same way:** `packages/tokens` is `@lukasbriza/coffra-tokens`, `packages/theme`
+is `@lukasbriza/coffra-theme`, `packages/styles` is `@lukasbriza/coffra-styles` and `packages/components` is
+`@lukasbriza/coffra-components`. The folders keep the template names (`design/tokens.config.json` reads
+`packages/tokens/dist/index.js`). Skills in `.claude/` and the generators in `turbo/generators/` come from the template
+and still say `tokens`, `theme`, `styles` and `components`; in this repo read them as the `coffra-*` package. A new
+`app-storybook` copy is named `@lukasbriza/coffra-storybook` and imports `@lukasbriza/coffra-theme`. `packages/logic`
+(`@lukasbriza/coffra-logic`) has no template or generator: it is copied by hand from `packages/tokens` and holds the
+framework-free logic shared by the web and the mobile app (see its `CLAUDE.md`).
 
 - `templates/<type>/` holds the **canonical, real** project body (single source of
   truth). Generators copy it into `apps/`/`packages/` and post-process (rename, optional
@@ -108,16 +117,22 @@ pnpm format     # prettier write
   two free plugins: Tokens Studio for variables, html2figma for layers. `/design` resolves two
   workspaces and confirms both before dispatching: `<ui>` (where output is written) and `<api>`
   (where the contract and `docs/decisions/` are read). Here that is a future frontend app in
-  `apps/` against `apps/coffra-be` + `packages/coffra-api`.
+  `apps/` against `apps/coffra-be` + `packages/api`.
 - Hooks (`.claude/settings.json`, committed): a `PreToolUse` guard
   (`.claude/hooks/guard-generated.mjs`) blocks `Write`/`Edit` into generated/build output
   (`dist/`, `build/`, `.next/`, `.turbo/`, `coverage/`, `*.tsbuildinfo`, prisma `generated/`,
   openapi `api.d.ts`). Formatting/linting stays at commit time (husky + lint-staged) — no
   auto-format hook, which would desync in-progress `Edit` matches.
-- Knowledge graph: the `graphifyy` CLI (installed per-machine — `pip install graphifyy`) builds a
-  graph into `graphify-out/` (gitignored, regenerable — never commit it). Build via the **terminal
-  CLI** (`graphify .`) or the `.husky/post-commit` hook (`graphify . --update --code-only`, backgrounded) — both
-  run without an agent.
+- Knowledge graph: the `graphifyy` CLI (installed per-machine — `uv tool install graphifyy` or
+  `pip install graphifyy`) builds a graph into `graphify-out/` (gitignored, regenerable — never commit it).
+  Build via the **terminal CLI** (`graphify update .`) or the `.husky/post-commit` hook (the same command,
+  backgrounded, output in `graphify-out/hook.log`) — both run without an agent.
+  - **Ask the graph first.** For a question about architecture, relationships or the impact of a change
+    (who calls this, what depends on it, how two parts connect), start with `graphify query "…"`,
+    `graphify explain Node`, `graphify affected Node` or `graphify path A B`; use Grep and Read for exact
+    text and for the files the graph points to. The graph exists even though Read and Glob don't show
+    `graphify-out/` (denied in `.claude/settings.json`). It covers code only and is as fresh as its last
+    build, so read uncommitted changes from the files.
   - **Code-only by default.** `.graphifyignore` excludes docs/papers/images, so the build is
     AST-only: no LLM, no API key, **no token cost**. (`.graphifyignore` _replaces_ the root
     `.gitignore` for graphify, so it also re-lists deps/build/**secrets** — keep those in sync.)

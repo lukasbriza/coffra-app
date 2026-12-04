@@ -123,7 +123,7 @@ Skip only the parts already given as `--ui` / `--api`.
 
 Rules:
 
-- Accept a bare workspace name (`coffra-be`) or a path (`apps/coffra-be`, `./packages/coffra-api`).
+- Accept a bare workspace name (`coffra-be`) or a path (`apps/coffra-be`, `./packages/api`).
   Normalise to a repo-relative path and verify it exists; re-ask on a miss instead of guessing.
 - Several `<api>` workspaces are fine. Pass them all through in order.
 - `<ui>` may be the repo root when the design is shared across several apps.

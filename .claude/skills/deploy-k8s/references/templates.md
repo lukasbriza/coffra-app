@@ -1,10 +1,9 @@
 # Templates
 
-Replace `<name>`, `<port>`, `<health-path>`, `<domain>`, `<infisical-project-id>` (ask the
-user), and the cluster placeholders
+Replace `<name>`, `<port>`, `<health-path>`, `<domain>`, `<infisical-project-id>` (ask user), and cluster placeholders
 (`<registry>`, `<infisical-auth>`, `<infisical-auth-ns>`, `<infisical-env>`,
-`<argocd-server>`, `<repo-url>`, `<branch>`) with values from the Cluster facts table in
-`SKILL.md`. Adapt to the app, do not paste blindly. Chart paths are relative to
+`<argocd-server>`, `<repo-url>`, `<branch>`) with values from Cluster facts table in
+`SKILL.md`. Adapt to app, no blind paste. Chart paths relative to
 `apps/<name>/k8s/chart/`.
 
 ## Chart.yaml
@@ -59,8 +58,7 @@ infisical:
   secrets: {}
 ```
 
-For an upstream image, pin the upstream version instead (never `latest`, a sync must
-be reproducible):
+Upstream image: pin upstream version instead (never `latest`, sync must be reproducible):
 
 ```yaml
 image:
@@ -140,9 +138,7 @@ spec:
       {{- end }}
 ```
 
-Set `mountPath` to the directory the app writes to. If `env` is also set via `envFrom`
-and `env`, make sure no key appears in both. Without an HTTP health endpoint, or when the
-app rejects the pod IP as `Host`, use `tcpSocket: { port: ... }` probes.
+Set `mountPath` to dir app writes to. If `env` set via both `envFrom` and `env`, no key in both. No HTTP health endpoint, or app rejects pod IP as `Host` → use `tcpSocket: { port: ... }` probes.
 
 ## templates/service.yaml
 
@@ -245,7 +241,7 @@ Fill `infisical.secrets` in `values.yaml`, e.g. `DATABASE_URL: DATABASE_URL`.
 
 ## Scale to zero on demand (KEDA HTTP Add-on)
 
-Only when the user chose on-demand scale to zero (see SKILL.md). Requires `ingress.enabled`
+Only when user chose on-demand scale to zero (see SKILL.md). Needs `ingress.enabled`
 and `ingress.host`. Resource names use `{{ .Release.Name }}`.
 
 ### values.yaml (append)
@@ -266,7 +262,7 @@ scaleToZero:
 
 ### templates/ingress.yaml (backend branch)
 
-Replace the `backend.service` block of the Ingress template with:
+Replace `backend.service` block of Ingress template with:
 
 ```yaml
               service:
@@ -365,9 +361,9 @@ scaleToZero:
 
 ## .github/workflows/<name>-build-push.yml (turbo app or local Dockerfile)
 
-The block below is for a turbo app: context `.`, a Dockerfile from `docker/`, build args
-from that Dockerfile's header. For a local Dockerfile use `context: apps/<name>`,
-`file: apps/<name>/Dockerfile` and drop `build-args`.
+Block below for turbo app: context `.`, Dockerfile from `docker/`, build args
+from that Dockerfile's header. Local Dockerfile: use `context: apps/<name>`,
+`file: apps/<name>/Dockerfile`, drop `build-args`.
 
 ```yaml
 # Builds and pushes the <name> image, bumps the tag in the chart values, commits to
@@ -481,7 +477,7 @@ jobs:
 
 ## ArgoCD Application (print for the user; they add it to the GitOps repo)
 
-File: `<name>.yaml` next to the other Application manifests in the GitOps repo.
+File: `<name>.yaml` next to other Application manifests in GitOps repo.
 
 ```yaml
 # ArgoCD Application for <name>. Deploys only through the <name>-v* tag, whose workflow
@@ -509,4 +505,4 @@ spec:
       - CreateNamespace=true
 ```
 
-With app-of-apps (see Cluster facts), pushing the file is enough. No `kubectl apply`.
+App-of-apps (see Cluster facts): push file enough. No `kubectl apply`.

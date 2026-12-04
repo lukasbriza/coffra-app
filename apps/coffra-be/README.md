@@ -118,7 +118,7 @@ suites on every pull request.
 seconds. It needs no database, no Redis and no `.env`, and it describes the production API whether or not
 `SWAGGER_ENABLED` is on.
 
-The frontends do not call it: they use `@lukasbriza/coffra-api` (`packages/coffra-api`), where the document is
+The frontends do not call it: they use `@lukasbriza/coffra-api` (`packages/api`), where the document is
 committed as `src/schema.json` with the types generated from it. After a change of a controller or a DTO run
 `pnpm --filter @lukasbriza/coffra-api api-schema:update` and commit both schemas; `pnpm test` fails until you do.
 

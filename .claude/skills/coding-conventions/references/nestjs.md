@@ -14,7 +14,7 @@ src/modules/users/
   dto/                 # request/response DTOs
 ```
 
-`app.module.ts` imports feature modules; `main.ts` bootstraps (Swagger + `app.listen`).
+`app.module.ts` imports feature modules. `main.ts` bootstraps (Swagger + `app.listen`).
 
 ## Classes, not arrow consts
 
@@ -43,9 +43,9 @@ export class UsersController {
 
 ## DTOs & validation
 
-- One `class` DTO per request/response shape in `dto/`; validate with `class-validator` decorators.
-- Enable a global `ValidationPipe` (`whitelist: true`, `transform: true`).
-- Annotate DTOs/endpoints with `@nestjs/swagger` decorators — Swagger is served at `api/swagger`.
+- One `class` DTO per request/response shape in `dto/`. Validate with `class-validator` decorators.
+- Enable global `ValidationPipe` (`whitelist: true`, `transform: true`).
+- Annotate DTOs/endpoints with `@nestjs/swagger` decorators. Swagger served at `api/swagger`.
 
 ## JSDoc
 
@@ -95,12 +95,9 @@ export type AccountView = { id: string; balance: string }
 
 ## Prisma (optional `--prisma` variant)
 
-- `PrismaService extends PrismaClient` in a **Global** `PrismaModule` (`src/modules/prisma/`);
-  inject `PrismaService`, never instantiate `PrismaClient` elsewhere.
-- Prisma 7: driver adapter (`@prisma/adapter-pg` `PrismaPg`) wired in the service; connection URL
-  comes from `prisma.config.ts` — the schema carries **no `url`**.
-- Client is generated to `src/modules/prisma/generated` — never edit it; run `pnpm prisma:generate`
-  after schema changes (also runs on `postinstall`).
+- `PrismaService extends PrismaClient` in **Global** `PrismaModule` (`src/modules/prisma/`). Inject `PrismaService`, never instantiate `PrismaClient` elsewhere.
+- Prisma 7: driver adapter (`@prisma/adapter-pg` `PrismaPg`) wired in service. Connection URL from `prisma.config.ts`. Schema has **no `url`**.
+- Client generated to `src/modules/prisma/generated`. Never edit. Run `pnpm prisma:generate` after schema change (also runs on `postinstall`).
 
 ## Tests
 

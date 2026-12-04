@@ -8,7 +8,7 @@ import { serializeOpenApi } from '../../../scripts/openapi/serialize-open-api'
 import { AppModule } from '../../../src/app.module'
 
 /** The contract the frontends use: the document of this app, committed in the API package. */
-const PUBLISHED_SCHEMA = path.join(__dirname, '../../../../../packages/coffra-api/src/schema.json')
+const PUBLISHED_SCHEMA = path.join(__dirname, '../../../../../packages/api/src/schema.json')
 
 /** What to do when the contract is behind the code. */
 const UPDATE_HINT =

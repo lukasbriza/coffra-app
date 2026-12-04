@@ -5,8 +5,6 @@ import { CacheProvider } from '@emotion/react'
 import { useServerInsertedHTML } from 'next/navigation'
 import { useState, type FC, type PropsWithChildren } from 'react'
 
-// import { ThemeProvider } from '@lukasbriza/theme' // uncomment when consuming the monorepo theme
-
 export const EmotionRegistry: FC<PropsWithChildren> = ({ children }) => {
   const [{ cache, flush }] = useState(() => {
     const cache = createCache({ key: 'css' })
@@ -55,11 +53,5 @@ export const EmotionRegistry: FC<PropsWithChildren> = ({ children }) => {
     )
   })
 
-  return (
-    <CacheProvider value={cache}>
-      {/* <ThemeProvider> */}
-      {children}
-      {/* </ThemeProvider> */}
-    </CacheProvider>
-  )
+  return <CacheProvider value={cache}>{children}</CacheProvider>
 }

@@ -7,12 +7,23 @@ covers only what is specific to a Next.js app.
 
 - Next.js 16, **App Router** (Turbopack default), React 19, TypeScript.
 - i18n: `next-international` (`src/i18n`), locale segment `src/app/[locale]`.
-- Styling: MUI + `@emotion` with an SSR registry (`src/layout/registry`).
+- Styling: the theme of the design (`@lukasbriza/coffra-theme`) over MUI + `@emotion` with an SSR registry
+  (`src/layout/registry`); components from `@lukasbriza/coffra-components`.
 - Forms: `react-hook-form` + `yup` (`@hookform/resolvers`).
-- API: shared **`@lukasbriza/api`** (`$api`), bound to the baseUrl once in `src/lib/api.ts`.
-- Data/state: **TanStack Query** with RSC hydration (`src/lib/query`) for server data;
+- API: **`@lukasbriza/coffra-api`** (the contract of `apps/coffra-be`), bound once on the server in
+  `src/lib/api.ts` (`getApi()`). The browser never calls the API.
+- Logic: **`@lukasbriza/coffra-logic`** (`packages/logic`, shared with the mobile app) holds amounts, shares, ring
+  slices, period and currency choice, the view-model and chart geometry. It has no React, DOM, `Intl` or texts: the app
+  formats and translates (see its `CLAUDE.md`). Never put that arithmetic in `src/` here.
+- Data/state: server components fetch the data and pass it down as props. **TanStack Query**
+  (`src/lib/query`) is wired but unused for now; whether it stays is decided with the login.
   **Zustand** (SSR-safe provider, `src/stores`) for shared client UI state.
-- Public env: `NEXT_PUBLIC_*` vars, read via `process.env` (inlined at build time).
+- Env: server-only vars (`API_BASE_URL`) validated in `src/lib/env` and at server start
+  (`src/instrumentation.ts`); public `NEXT_PUBLIC_*` vars read via `process.env` (inlined at build time).
+- Tests: vitest (`pnpm test`, `test/**/*.spec.{ts,tsx}`, mirrors `src/`), node environment; a component spec opts into jsdom
+  with `// @vitest-environment jsdom`. `server-only` is replaced by an empty module (`vitest.config.mjs`). `pnpm ts` is
+  `tsc --noEmit`.
+- Dev: this app runs on port **3001**; `coffra-be` runs locally on 3000 and the web calls it.
 
 ## Project structure — where things go
 
@@ -25,8 +36,9 @@ implementation in a module. No logic lives in `app/`.
 | `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts` |
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
-| `src/layout/` | root/web layouts + emotion SSR `registry/`; wraps the app in `QueryProvider` + `UiStoreProvider` |
-| `src/lib/` | `api.ts` (binds `@lukasbriza/api` → `$api`), `query/` (TanStack Query client + provider) |
+| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider` |
+| `src/lib/` | `api.ts` (`getApi()`: `@lukasbriza/coffra-api` bound to `API_BASE_URL`, adds the Bearer header, `server-only`), `env/` (server env, validated), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
+| `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 | `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
 | `src/shared/` | shared types |
@@ -34,7 +46,7 @@ implementation in a module. No logic lives in `app/`.
 Rules:
 
 - A route file re-exports from its module: `app/[locale]/(web)/page.ts` →
-  `@/modules/home/page`, `error.ts` → `@/modules/home/error`, etc.
+  `@/modules/dashboard/page`, `error.ts` → `@/modules/dashboard/error`, etc.
 - Feature-local components/hooks live in `modules/<feature>/components` and `/hooks`. Promote to
   `src/components` / `src/hooks` only when a **second** feature needs them.
 - A module's `index.ts` is its public API for *other modules*; route files import route entries
@@ -60,26 +72,53 @@ Rules:
 ## Styling (MUI + emotion SSR)
 
 - Do **not** bypass the emotion registry; client components that need emotion must
-  render under the registry provided in `src/layout`.
+  render under the registry provided in `src/layout`. `ThemeProvider` of `@lukasbriza/coffra-theme`
+  (it renders `CssBaseline`) sits right under the registry in `web-layout.tsx`.
+- Values come from the theme, never a bare hex colour or design `px` value in `src/`.
+- `styled` comes from `@lukasbriza/coffra-styles` (add it to the dependencies with its first use). It
+  lives in a `'use client'` module, so a server component must not call it: put the styled parts in
+  their own `<component>.styles.ts` that starts with `'use client'`.
+- **Font:** Urbanist through `next/font/google` in `src/layout/fonts.ts`; its variable sits on
+  `<html>`. The literal `--font-urbanist` there has to equal `FONT_FAMILY_VARIABLE` of the theme
+  (`next/font` accepts only literals). `next build` downloads the font, so it needs the network.
 - When consuming a monorepo theme/component package, add it to
-  `next.config.mjs` → `transpilePackages` (dev list) so it transpiles correctly.
+  `next.config.mjs` → `transpilePackages` so it transpiles correctly. The design packages and `coffra-logic`
+  (`coffra-components`, `coffra-logic`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
+- The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
 
 ## API client
 
-- The typed `$api` comes from the shared **`@lukasbriza/api`** package (schema lives there).
-  `src/lib/api.ts` binds it to the baseUrl (`NEXT_PUBLIC_API_BASE_URL`); import `$api` from `@/lib/api`.
-- `$api` gives typed TanStack Query hooks. Prefer **RSC prefetch +
-  `HydrationBoundary`** (reference: `modules/home/page.tsx`) so data ships in the initial HTML.
-  State-management decision tree + SSR-safe Zustand pattern live in the `coding-conventions`
-  skill (`references/nextjs.md`).
+- The typed client comes from **`@lukasbriza/coffra-api`** (schema lives there, see
+  `packages/api/CLAUDE.md`), not from the template's API package (Cat Facts schema).
+- **Server only.** `src/lib/api.ts` starts with `import 'server-only'`; importing it from a client
+  component fails the build. Call `getApi().fetchClient` in a server component and pass the result
+  down as props. The browser has neither `API_BASE_URL` nor a token, and `coffra-be` needs no CORS
+  origin for the web.
+- **The session is `src/lib/session`.** `getAccessToken(): Promise<string | undefined>` is the one place that knows the
+  token; `getApi()` calls it in an `onRequest` middleware on every request (no token: no header, the API answers 401).
+  Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
+  and nothing else. Never read the token anywhere else.
+- `getApi()` creates the client on first use, so `next build` (which imports page modules) reads no
+  env and builds without `API_BASE_URL`.
+- **Deviation from the `coding-conventions` skill** (`references/nextjs.md`) and the template: no
+  `NEXT_PUBLIC_API_BASE_URL` / `next-runtime-env`, no RSC prefetch + `HydrationBoundary` with client
+  `$api` hooks. A client `useQuery` would call the API from the browser after hydration, which has no
+  token. Do not reintroduce them here.
 
 ## Env
 
 - Copy `.env.example` → `.env.local` and fill values. `.env.local` is gitignored and
   must never be committed.
+- `API_BASE_URL` (required by `next dev` / `next start`): origin of the coffra API without a path
+  (`http://localhost:3000`). Server only, never `NEXT_PUBLIC_`. Invalid or missing: the server logs
+  the reason at start and answers 500. Declared as `passThroughEnv` of `dev` in `turbo.json`.
+- `COFFRA_DEV_ACCESS_TOKEN` (optional, development only, server only): access token of the dev user, sent as
+  `Authorization: Bearer`. Put it in `.env.development.local` (only `next dev` reads it). A token set with
+  `NODE_ENV=production` stops the server at start (it logs the reason and answers 500). How to get one is in
+  `.env.example`. Declared as `passThroughEnv` of `dev` in `turbo.json`.
 
 ## Don't touch
 
-- Generated: `.next/`, `next-env.d.ts`. API schema types live in `@lukasbriza/api`.
+- Generated: `.next/`, `next-env.d.ts`. API schema types live in `@lukasbriza/coffra-api`.
 - This file ships from `templates/app-next/CLAUDE.md`; edit conventions there, not in
   scaffolded copies, so changes propagate via `turbo gen` / `sync-template`.

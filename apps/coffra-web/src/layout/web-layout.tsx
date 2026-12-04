@@ -1,3 +1,5 @@
+import { ThemeProvider } from '@lukasbriza/coffra-theme'
+
 import { I18nProviderClient } from '@/i18n/client'
 import { QueryProvider } from '@/lib/query/providers'
 import type { AsyncWebLayout } from '@/shared/types'
@@ -10,11 +12,13 @@ export const RootWebLayout: AsyncWebLayout = async ({ children, params }) => {
 
   return (
     <EmotionRegistry>
-      <QueryProvider>
-        <UiStoreProvider>
-          <I18nProviderClient locale={locale}>{children}</I18nProviderClient>
-        </UiStoreProvider>
-      </QueryProvider>
+      <ThemeProvider>
+        <QueryProvider>
+          <UiStoreProvider>
+            <I18nProviderClient locale={locale}>{children}</I18nProviderClient>
+          </UiStoreProvider>
+        </QueryProvider>
+      </ThemeProvider>
     </EmotionRegistry>
   )
 }

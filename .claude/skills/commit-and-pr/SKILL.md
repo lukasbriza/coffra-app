@@ -1,61 +1,55 @@
 ---
 name: commit-and-pr
-description: Use when committing changes or opening a pull request in this monorepo — writing a commit message, staging and committing, or creating a PR. Ensures messages pass the Conventional Commits commit-msg hook (@commitlint/config-conventional) and PRs follow a consistent shape. Trigger on "commit this", "commit and push", "open a PR", "create a pull request".
+description: Use when committing changes or opening pull request in this monorepo — writing commit message, staging and committing, or creating PR. Ensures messages pass Conventional Commits commit-msg hook (@commitlint/config-conventional) and PRs follow consistent shape. Trigger on "commit this", "commit and push", "open a PR", "create a pull request".
 ---
 
 ## Overview
 
-Commits here are validated by a husky `commit-msg` hook running `@commitlint/config-conventional`,
-and `pre-commit` runs `lint-staged`. Write the message correctly the first time so the hook passes;
-don't fight the hooks or bypass them with `--no-verify`.
+Husky `commit-msg` hook validates commits via `@commitlint/config-conventional`. `pre-commit` runs `lint-staged`. Write message right first time so hook pass. No fighting hooks, no bypass with `--no-verify`.
 
 ## When to Use
 
-- Turning finished work into one or more commits
-- Writing a commit message that must pass commitlint
-- Opening a PR for a branch
+- Finished work → one or more commits
+- Commit message must pass commitlint
+- Opening PR for branch
 
 ## Commit procedure
 
-1. `git status` + `git diff` — know exactly what changed. Don't stage blindly.
-2. Group into **logical commits** (one concern each); split unrelated changes.
-3. Stage (`git add <paths>`), then commit. `pre-commit` (lint-staged) auto-fixes staged files —
-   if it modifies files, re-stage and commit again.
-4. Never `git add .` sweeping in unrelated changes; never commit `.env*` or secrets.
-5. Do **not** use `--no-verify` to skip hooks. If a hook fails, fix the cause.
+1. `git status` + `git diff` — know exactly what changed. No blind staging.
+2. Group into **logical commits** (one concern each). Split unrelated changes.
+3. Stage (`git add <paths>`), then commit. `pre-commit` (lint-staged) auto-fixes staged files. If it modifies files → re-stage, commit again.
+4. Never `git add .` sweeping unrelated changes. Never commit `.env*` or secrets.
+5. **No** `--no-verify` to skip hooks. Hook fails → fix cause.
 
-> **No AI attribution.** Commit as the user: never add `Co-Authored-By: Claude`, a "Generated with
-> Claude Code" footer, or any mention of AI in the message. (`.claude/settings.json` sets
-> `includeCoAuthoredBy: false`, but hold this rule regardless of client.)
+> **No AI attribution.** Commit as user: never add `Co-Authored-By: Claude`, "Generated with Claude Code" footer, or any AI mention in message. (`.claude/settings.json` sets `includeCoAuthoredBy: false`, but hold rule regardless of client.)
 
 ## Message format (Conventional Commits)
 
-`type(scope)?: subject` — scope optional, then optional body/footer after a blank line.
+`type(scope)?: subject` — scope optional. Optional body/footer after blank line.
 
 | Rule (enforced) | Requirement |
 |---|---|
-| type | one of the table below, lower-case |
+| type | one of table below, lower-case |
 | subject | present, **lower-case start**, imperative, **no trailing period** |
 | header | `type(scope): subject` ≤ **100 chars** |
-| body / footer | separated from header by a **blank line** |
+| body / footer | separated from header by **blank line** |
 | breaking change | footer `BREAKING CHANGE: …`, or `type!:` in header |
 
 | type | use for |
 |---|---|
 | `feat` | new user-facing capability |
 | `fix` | bug fix |
-| `refactor` | code change that isn't a feat or fix |
+| `refactor` | code change, not feat or fix |
 | `perf` | performance improvement |
 | `docs` | docs / comments / CLAUDE.md / README |
-| `test` | adding or fixing tests |
+| `test` | add or fix tests |
 | `build` | build system, deps, turbo/tsconfig |
 | `ci` | CI config |
 | `chore` | tooling, scaffolding, template/`.claude` upkeep |
 | `style` | formatting only (no logic) |
-| `revert` | reverting a prior commit |
+| `revert` | revert prior commit |
 
-Scope, when used, is the workspace or area: `feat(app-nest): …`, `chore(templates): …`,
-`fix(eslint-config): …`. Keep it short and lower-case.
+Scope = workspace or area: `feat(app-nest): …`, `chore(templates): …`, `fix(eslint-config): …`. Short, lower-case.
 
 ```
 feat(app-next): add locale switcher to header
@@ -66,12 +60,10 @@ route under each configured locale.
 
 ## Pull request procedure
 
-1. Push the branch (`git push -u origin <branch>`).
-2. Open the PR with `gh` **if available** (`gh pr create`); otherwise print the title + body for
-   the user to paste. Check with `gh --version` first — don't assume it's installed.
-3. **Title**: Conventional-Commits style, same rules as a commit header (it becomes the squash
-   subject).
-4. **Body** — keep it tight:
+1. Push branch (`git push -u origin <branch>`).
+2. Open PR with `gh` **if available** (`gh pr create`). Else print title + body for user to paste. Check `gh --version` first — no assuming installed.
+3. **Title**: Conventional-Commits style, same rules as commit header (becomes squash subject).
+4. **Body** — keep tight:
 
 ```
 ## What
@@ -84,18 +76,17 @@ route under each configured locale.
 <risks, follow-ups, breaking changes — omit if none>
 ```
 
-5. The PR title and body are authored **as the user** — no Claude/AI attribution anywhere in
-   the title, body, or trailers.
-6. Suggest running the `reviewer` subagent (`/review`) before opening the PR.
+5. PR title and body authored **as user** — no Claude/AI attribution in title, body, or trailers.
+6. Suggest `reviewer` subagent (`/review`) before opening PR.
 
 ## Common Mistakes
 
 | Mistake | Instead |
 |---|---|
 | `Fix: Bug` / `Fixed bug.` | `fix: correct …` (lower type, lower subject, no period) |
-| Header > 100 chars | shorten; move detail to the body |
+| Header > 100 chars | shorten; detail to body |
 | One commit mixing feat + refactor + docs | separate commits |
-| `git commit --no-verify` | fix what the hook flags |
+| `git commit --no-verify` | fix what hook flags |
 | `git add .` then commit | stage explicit paths |
 | PR title in sentence case | Conventional-Commits header |
-| `Co-Authored-By: Claude` / "Generated with Claude Code" | omit — commit/PR as the user |
+| `Co-Authored-By: Claude` / "Generated with Claude Code" | omit — commit/PR as user |

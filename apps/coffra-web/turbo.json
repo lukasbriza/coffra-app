@@ -2,6 +2,9 @@
   "$schema": "https://turbo.build/schema.json",
   "extends": ["//"],
   "tasks": {
+    "dev": {
+      "passThroughEnv": ["API_BASE_URL", "COFFRA_DEV_ACCESS_TOKEN"]
+    },
     "lint:fix": {
       "dependsOn": ["^build"],
       "outputs": [".eslintcache"]

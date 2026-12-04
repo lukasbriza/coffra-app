@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { i18nConfig } from '@/i18n/config'
 import type { AsyncWebLayout } from '@/shared/types'
 
+import { urbanist } from './fonts'
 import { RootWebLayout } from './web-layout'
 
 export function generateStaticParams() {
@@ -20,7 +21,7 @@ export const RootLayout: AsyncWebLayout = async ({ children, params }) => {
   const { locale } = await params
 
   return (
-    <html lang={locale}>
+    <html className={urbanist.variable} lang={locale}>
       <body>
         <RootWebLayout params={params}>{children}</RootWebLayout>
       </body>
