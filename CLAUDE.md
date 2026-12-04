@@ -122,9 +122,7 @@ pnpm format     # prettier write
   (`.claude/hooks/guard-generated.mjs`) blocks `Write`/`Edit` into generated/build output
   (`dist/`, `build/`, `.next/`, `.turbo/`, `coverage/`, `*.tsbuildinfo`, prisma `generated/`,
   openapi `api.d.ts`). Formatting/linting stays at commit time (husky + lint-staged) — no
-  auto-format hook, which would desync in-progress `Edit` matches. A second `PreToolUse` hook
-  (`.claude/hooks/graphify-hint.mjs`) reminds the agent once per session, at its first code search, to ask the knowledge
-  graph. It never blocks and stays silent when `graphify-out/graph.json` is missing.
+  auto-format hook, which would desync in-progress `Edit` matches.
 - Knowledge graph: the `graphifyy` CLI (installed per-machine — `uv tool install graphifyy` or
   `pip install graphifyy`) builds a graph into `graphify-out/` (gitignored, regenerable — never commit it).
   Build via the **terminal CLI** (`graphify update .`) or the `.husky/post-commit` hook (the same command,
