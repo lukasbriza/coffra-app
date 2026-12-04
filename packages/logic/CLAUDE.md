@@ -44,7 +44,21 @@ Framework-free business logic of the Coffra screens, shared by the web and the f
   - `types.ts` — the area's types; `constants.ts` — plain `constants.ts`, never `<name>.constants.ts`.
   - Functions are arrow consts (`const name = () => {}`), documented with JSDoc (`@param`, `@returns`).
 - `test/<area>/<function>.spec.ts` mirrors `src/`.
-- Areas today: `period/` (`PERIODS`, `DEFAULT_PERIOD`, `parsePeriod`). Next: `money/`, `dashboard/`, `charts/`.
+- Areas today:
+  - `period/` — `PERIODS`, `DEFAULT_PERIOD`, `parsePeriod`.
+  - `money/` — `parseAmount`, `formatAmount`, `addAmounts`, `compareAmounts`, `shareOf`.
+  - `dashboard/` — `shareOfIncomeLeft`, `ringSlices`, `categoryShares`, `topSpendingCategory`. `rankCategories` and
+    `toCategoryRef` are internal: they are not in the area's `index.ts`.
+- Next: the dashboard view-model, `charts/`.
+
+## Amounts and shares
+
+- Inside a function an amount is a `bigint`; what a `dashboard/` function returns is a four-decimal string.
+- An amount the API would not write is a `RangeError`, never a silent zero.
+- `shareOf` is the only place that rounds: half up, a negative share by its size. Each share is rounded on its own, so
+  shares need not add up to `1000`. Work out geometry from `amount`, not from `share`.
+- The ring and the share list both start from `rankCategories`. The row without a category ranks by its amount in the
+  ring and is last in the list, where `slice` keeps its place in the ring (and so its colour).
 
 ## Types of the API
 

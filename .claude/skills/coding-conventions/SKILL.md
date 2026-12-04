@@ -1,10 +1,6 @@
 ---
 name: coding-conventions
-<<<<<<< ours
 description: Use when writing, editing, or reviewing any code in this monorepo — TypeScript, React/MUI, Next.js, React Native (Expo), or NestJS: components, hooks, routes, modules, types, state, naming, or doc comments (JSDoc). Covers conventions on top of @lukasbriza/eslint-config; read references/<framework>.md for framework specifics.
-=======
-description: Use when writing, editing, or reviewing any code in this monorepo — TypeScript, React/MUI, Next.js, React Native (Expo), or NestJS — components, hooks, routes, modules, types, state, or naming. Covers conventions on top of @lukasbriza/eslint-config; read references/<framework>.md for framework specifics.
->>>>>>> theirs
 ---
 
 ## Overview
@@ -71,7 +67,6 @@ Handler naming:
 
 ## Comments
 
-<<<<<<< ours
 Two kinds, two rules. Plain English a junior reads at a glance, no insider jargon, in both.
 
 **Declarations → JSDoc.** A `/** … */` block directly above the declaration, above its decorators too.
@@ -104,11 +99,6 @@ that isn't trivial. Not `//` above a declaration.
 
 **Inside a body → `//`.** One short line, only for non-obvious logic, a workaround or a guard. Default to
 no comment. Never restate well-named code; if a "why" doesn't fit one line, rename the symbol instead.
-=======
-- One short line, plain English, junior gets it at glance. No multi-line prose, no insider jargon.
-- Comment only non-obvious logic, workarounds, guards. Default: no comment.
-- Never restate well-named code. "Why" not fit one line → rename symbol.
->>>>>>> theirs
 
 ## Boundaries
 
@@ -128,12 +118,8 @@ no comment. Never restate well-named code; if a "why" doesn't fit one line, rena
 | `expect(await service.list()).toEqual([])` | `await expect(service.list()).resolves.toEqual([])` |
 | Deep import `@lukasbriza/theme/src/...` | import from `@lukasbriza/theme` |
 | `React.ReactNode` | `import type { ReactNode } from 'react'` |
-<<<<<<< ours
 | Restating code in a comment | delete it or rename the symbol |
 | `//` above a class, function or type | a `/** … */` block |
 | A comment on every field of a `type` | one block on the type, `@property name - …` |
 | `@param id the id` (no hyphen, restates the name) | `@param id - id of the account` or leave it out |
 | Exported declaration with no JSDoc | summary, rules, `@param` / `@returns` / `@throws` as needed |
-=======
-| Restating code in comment | delete or rename symbol |
->>>>>>> theirs

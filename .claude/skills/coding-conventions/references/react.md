@@ -105,10 +105,6 @@ const HomePage = async () => {
 | Component defined inside component | hoist, pass props |
 | Raw `@mui/system` `styled` | `styled` from `@lukasbriza/styles` |
 | Hard-coded colour/size | theme token |
-<<<<<<< ours
 | `useContext(Ctx)` in a component | the `useXxx` hook |
 | A comment on each prop of a props type | one block on the type, `@property name - …` |
 | Hook with no `@returns` / `@throws` | say what it returns and when it throws |
-=======
-| `useContext(Ctx)` in component | `useXxx` hook |
->>>>>>> theirs

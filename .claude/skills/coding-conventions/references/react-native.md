@@ -80,10 +80,6 @@ what is specific to a device.
 | Hard-coded notch padding | `SafeAreaView` `edges` / insets |
 | RN `Image` for remote/large images | `expo-image` |
 | `StyleSheet.create` / inline styles | `@emotion/native` `styled` + tokens |
-<<<<<<< ours
 | Native dep in a shared package | keep it in the app |
 | Platform-only behaviour with no note | say which platform in the block |
 | A worklet with no mention of the UI thread | note that it runs there and what it may touch |
-=======
-| Native dep in shared package | keep in app |
->>>>>>> theirs
