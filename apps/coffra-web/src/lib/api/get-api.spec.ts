@@ -19,7 +19,7 @@ const callApi = async (token: string): Promise<Request> => {
   )
   vi.stubGlobal('fetch', fetchStub)
 
-  const { getApi } = await import('../../src/lib/api')
+  const { getApi } = await import('./get-api')
   await getApi().fetchClient.GET('/api/users/me')
 
   expect(fetchStub).toHaveBeenCalledTimes(1)

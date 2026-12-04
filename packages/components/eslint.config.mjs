@@ -7,7 +7,10 @@ export default [
   ...react,
   { files: ['**/*.{ts,tsx,cts,mts}'], languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
   { rules: { 'react/jsx-props-no-spreading': 'off' } },
-  { files: ['test/**/*'], rules: { 'import/no-extraneous-dependencies': ['error', { devDependencies: true }] } },
+  {
+    files: ['src/**/*.spec.{ts,tsx}', 'vitest.setup.ts'],
+    rules: { 'import/no-extraneous-dependencies': ['error', { devDependencies: true }] },
+  },
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {

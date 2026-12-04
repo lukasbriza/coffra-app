@@ -2,8 +2,8 @@ import 'server-only'
 
 import { createApi, type Api } from '@lukasbriza/coffra-api'
 
-import { getServerEnv } from './env'
-import { getAccessToken } from './session'
+import { getServerEnv } from '@/lib/env'
+import { getAccessToken } from '@/lib/session'
 
 let api: Api | undefined
 

@@ -10,7 +10,7 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
   because pnpm does not install peers here (`auto-install-peers=false`).
 - Depends on `@lukasbriza/coffra-theme` and `@lukasbriza/coffra-styles` (`workspace:*`). Style with `styled` from
   `coffra-styles` and theme values (`theme.palette.band…`, `theme.shape…`, `theme.size…`), never bare hex or px.
-- Tests: vitest + Testing Library + `@testing-library/jest-dom` (`pnpm test`, `test/**/*.spec.{ts,tsx}`, `jsdom`).
+- Tests: vitest + Testing Library + `@testing-library/jest-dom` (`pnpm test`, `src/**/*.spec.{ts,tsx}`, `jsdom`).
   `@testing-library/jest-dom` stays on 6.x: 8.x needs vitest 5, the repo has vitest 4.
 - Stories in `stories/` are picked up by the Storybook host app.
 
@@ -22,7 +22,7 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
   `@lukasbriza/coffra-logic`. The app builds the props from the view-model and its formats.
 - Links are rendered by the app through a `renderLink` prop, so the library does not know the Next `Link`.
 - ESLint enforces the boundary in `src/` (`no-restricted-imports`, `no-restricted-globals`,
-  `no-restricted-properties`); `test/boundary.spec.ts` checks the rules still fire.
+  `no-restricted-properties`); `src/boundary.spec.ts` checks the rules still fire.
 
 ## Layout
 
@@ -34,7 +34,8 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
 - `src/index.ts` — the barrel, the public API. Consumers never deep-import.
 - `'use client'` on the first line of every file that holds a component or `styled` (MUI `styled` runs only on the
   client). Types files have none.
-- `test/<component>/<component>.spec.tsx` mirrors `src/`; `test/setup.ts` registers jest-dom and the cleanup.
+- A spec sits next to the file it tests (`src/<component>/<component>.spec.tsx`); there is no `test/` folder.
+  `vitest.setup.ts` registers jest-dom and the cleanup. `tsconfig.build.json` keeps specs out of `dist/`.
 - `stories/<component>/` — `<component>.stories.tsx` (`.stories.ts` without JSX) with `satisfies Meta<typeof X>` and fixture data from the design
   brief (`apps/coffra-web/design/brief.md`), plus `<component>.mdx` docs. `title` has no prefix (`'Amount'`), the
   host adds `Components/`. A story on the dark band sets `parameters: { surface: 'band' }` instead of its own

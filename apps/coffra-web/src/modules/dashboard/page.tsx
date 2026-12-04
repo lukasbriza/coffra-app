@@ -1,8 +1,13 @@
 import { Amount } from '@lukasbriza/coffra-components'
+import { buildDashboardView, parsePeriod } from '@lukasbriza/coffra-logic'
 import type { Metadata } from 'next'
 
 import { getScopedI18n } from '@/i18n/server'
-import type { WebPage } from '@/shared/types'
+import { loadDashboard } from '@/lib/api'
+import type { WebPage, WebSearchPageProps } from '@/shared/types'
+
+import { SelectedCurrency } from './components/selected-currency'
+import { toNetAmountProps } from './utils'
 
 /**
  * Builds the dashboard's metadata from the dictionary of the current locale.
@@ -18,19 +23,25 @@ export const generateMetadata = async (): Promise<Metadata> => {
 }
 
 /**
- * The dashboard at the locale root. Only the heading and a sample amount for now; the data, the band, the charts and
- * the lists follow.
+ * The dashboard at the locale root (`/[locale]?period=&currency=`). It loads the totals of the period on the server and
+ * renders a panel for every currency; the client shows the one in the URL. Only the heading and the net amount for now.
  *
  * @returns The page.
+ * @throws {Error} When the API refuses the request.
  */
-export const DashboardPage: WebPage = async () => {
-  const t = await getScopedI18n('dashboard')
+export const DashboardPage: WebPage<WebSearchPageProps> = async ({ searchParams }) => {
+  const { period } = await searchParams
+  const [t, dashboard] = await Promise.all([getScopedI18n('dashboard'), loadDashboard(parsePeriod(period))])
+
+  const panels = dashboard.currencies
+    .map(({ currency }) => buildDashboardView(dashboard, { currency }))
+    .filter((view) => view.kind === 'totals')
+    .map((view) => ({ currency: view.currency, content: <Amount {...toNetAmountProps(view)} /> }))
 
   return (
     <main>
       <h1>{t('title')}</h1>
-      {/* Sample of a component from the library with fixed fixture text, not data of the user. */}
-      <Amount tone="positive">{'+158 842,00 Kč'}</Amount>
+      <SelectedCurrency panels={panels} />
     </main>
   )
 }

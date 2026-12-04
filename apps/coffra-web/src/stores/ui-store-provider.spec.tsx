@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { UiStoreProvider, useUiStore } from '../../src/stores/ui-store-provider'
+import { UiStoreProvider, useUiStore } from './ui-store-provider'
 
 type SidebarProps = { readonly label: string }
 

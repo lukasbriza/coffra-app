@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { register } from '../src/instrumentation'
+import { register } from './instrumentation'
 
 describe('register', () => {
   beforeEach(() => {

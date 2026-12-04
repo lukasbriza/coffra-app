@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseDevAccessToken } from '../../../src/lib/env/parse-dev-access-token'
+import { parseDevAccessToken } from './parse-dev-access-token'
 
 const TOKEN = 'header.payload.signature'
 

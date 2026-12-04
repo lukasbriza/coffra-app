@@ -2,7 +2,7 @@ import { webTheme } from '@lukasbriza/coffra-theme'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { Amount } from '../../src'
+import { Amount } from './amount'
 
 const { palette } = webTheme
 

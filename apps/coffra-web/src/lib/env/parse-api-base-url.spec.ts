@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseApiBaseUrl } from '../../../src/lib/env/parse-api-base-url'
+import { parseApiBaseUrl } from './parse-api-base-url'
 
 describe('parseApiBaseUrl', () => {
   it.each([

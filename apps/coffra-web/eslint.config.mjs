@@ -6,6 +6,9 @@ export default [
     ignores: ['**/*.generated.*', '.next/**', 'public/**', 'next.config.mjs', 'next-env.d.ts'],
   },
   ...nextjs,
-  { files: ['test/**/*'], rules: { 'import/no-extraneous-dependencies': ['error', { devDependencies: true }] } },
+  {
+    files: ['src/**/*.spec.{ts,tsx}', 'vitest.setup.ts'],
+    rules: { 'import/no-extraneous-dependencies': ['error', { devDependencies: true }] },
+  },
   { files: ['**/*.{ts,tsx,cts,mts}'], languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
 ]
