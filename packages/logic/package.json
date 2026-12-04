@@ -28,11 +28,13 @@
     "ts": "tsc --build tsconfig.json"
   },
   "dependencies": {
-    "@lukasbriza/coffra-api": "workspace:*"
+    "@lukasbriza/coffra-api": "workspace:*",
+    "d3-shape": "3.2.1"
   },
   "devDependencies": {
     "@lukasbriza/eslint-config": "workspace:*",
     "@lukasbriza/ts-config": "workspace:*",
+    "@types/d3-shape": "3.2.0",
     "@types/node": "22.20.1",
     "eslint": "9.39.4",
     "typescript": "5.9.3",
