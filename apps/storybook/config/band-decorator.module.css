@@ -1,0 +1,5 @@
+.band {
+  padding: var(--space-5);
+  background: var(--color-band-bg);
+  color: var(--color-band-text-primary);
+}

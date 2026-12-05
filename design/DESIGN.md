@@ -167,6 +167,8 @@ How it meets the requester's constraints, where it is not obvious:
   is the limit of a 390 tab bar: the first module beyond them needs a navigation decision on narrow screens.
 - Fonts: Urbanist 400/500/600/700 (Google Fonts, so Figma has it; Czech diacritics included). Fallback stack:
   `"Urbanist", "Segoe UI", system-ui, sans-serif`, in the screen files as `--font-family-text`. No second family.
+- Implementation: `theme.css` of `@lukasbriza/coffra-theme` publishes the tokens as CSS custom properties with the names
+  of the screen files; components are styled by CSS Modules. No component library and no CSS-in-JS.
 
 ## Native
 

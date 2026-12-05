@@ -1,0 +1,144 @@
+/* The anchors are rendered by the app, so their containers style them. */
+
+/* The column of the wide layout, over the full height of the page grid (area `nav`). */
+.sidebar {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-8) var(--space-4) var(--space-6);
+  background: var(--color-bg-surface);
+}
+
+.sidebarWordmark {
+  composes: title from '@lukasbriza/coffra-styles/typography.module.css';
+  margin: 0;
+  padding: 0 var(--space-3);
+}
+
+/* One group of screens in the sidebar. */
+.sidebarGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.groupLabel {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+/* The empty room later modules add their groups to; it keeps the account at the foot. */
+.sidebarRoom {
+  flex: 1;
+}
+
+/* The signed-in user at the foot of the sidebar, on one line. */
+.accountEmail {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+/* The dark bar at the top of the compact layout (area `top`). */
+.topBar {
+  display: none;
+}
+
+/* The wordmark in the top bar, one step smaller than in the sidebar. */
+.topBarWordmark {
+  composes: figure from '@lukasbriza/coffra-styles/typography.module.css';
+  margin: 0;
+}
+
+/* The bar of screens at the bottom of the compact layout (area `tabs`). */
+.tabBar {
+  display: none;
+}
+
+/* What every link of the navigation shares. */
+.sidebarGroup > a,
+.tabBar > a {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-text);
+  letter-spacing: var(--letter-spacing-normal);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.sidebarGroup > a {
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.tabBar > a {
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.sidebarGroup > a[aria-current='page'],
+.tabBar > a[aria-current='page'] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.sidebarGroup > a[aria-current='page'] {
+  background: var(--color-accent-soft);
+}
+
+/* The icon tile of an item is flatter here than anywhere else. The selector outranks the one of the tile. */
+.tabBar > a > span {
+  height: calc(var(--size-tile) - var(--space-2));
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none;
+  }
+
+  .topBar {
+    grid-area: top;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: var(--space-2) var(--space-6);
+    background: var(--color-band-bg);
+    color: var(--color-band-text-primary);
+  }
+
+  .tabBar {
+    grid-area: tabs;
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: var(--space-2) var(--space-2) var(--space-3);
+    background: var(--color-bg-surface);
+  }
+}
+
+@media (max-width: 600px) {
+  .topBar {
+    padding: var(--space-1) var(--space-4);
+  }
+}

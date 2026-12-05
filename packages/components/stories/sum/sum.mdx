@@ -1,0 +1,30 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './sum.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+The terms behind the net of a period: income, expense and the share of the income left. It sits on the dark band beside
+the verdict. Every term names its period. A column on a card above 1024, one row at 1024 and below, three plain figures
+at 600 and below.
+
+### Usage
+
+<Source language="tsx" code={`import { Sum } from '@lukasbriza/coffra-components'
+
+<Sum
+  income={{ name: 'Příjmy', caption: 'za 6 měsíců', value: '312 000,00 Kč' }}
+  expense={{ name: 'Výdaje', caption: 'za 6 měsíců', value: '153 158,00 Kč' }}
+  investable={{ name: 'Lze investovat', caption: 'z příjmů za 6 měsíců', value: null }}
+/>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Default} />
+
+<Stories of={stories} includePrimary={false} />

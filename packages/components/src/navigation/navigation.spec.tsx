@@ -18,8 +18,7 @@ const props: NavigationProps = {
   renderLink,
 }
 
-// The stylesheet hides the bar of the layout the test window is not in, so queries by role include hidden elements.
-const getNavigation = (name: string) => screen.getByRole('navigation', { name, hidden: true })
+const getNavigation = (name: string) => screen.getByRole('navigation', { name })
 
 describe('Navigation', () => {
   it.each(['Peníze', 'Hlavní navigace'])('marks only the current item in the navigation "%s"', (name) => {
@@ -27,8 +26,8 @@ describe('Navigation', () => {
 
     const navigation = within(getNavigation(name))
 
-    expect(navigation.getByRole('link', { name: 'Přehled', hidden: true })).toHaveAttribute('aria-current', 'page')
-    expect(navigation.getByRole('link', { name: 'Jiná', hidden: true })).not.toHaveAttribute('aria-current')
+    expect(navigation.getByRole('link', { name: 'Přehled' })).toHaveAttribute('aria-current', 'page')
+    expect(navigation.getByRole('link', { name: 'Jiná' })).not.toHaveAttribute('aria-current')
   })
 
   it('passes the target of an item to renderLink', () => {
@@ -56,10 +55,7 @@ describe('Navigation', () => {
   it('always has the primary action, disabled', () => {
     render(<Navigation {...props} />)
 
-    expect(screen.getByRole('link', { name: 'Přidat transakci', hidden: true })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    )
+    expect(screen.getByRole('link', { name: 'Přidat transakci' })).toHaveAttribute('aria-disabled', 'true')
   })
 
   it('places the content before the tab bar, so the Tab key reaches the bar after it', () => {

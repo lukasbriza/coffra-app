@@ -1,11 +1,6 @@
-import { styled } from '@lukasbriza/coffra-styles'
 import type { Decorator } from '@storybook/react-vite'
 
-const Band = styled('div')(({ theme }) => ({
-  padding: theme.spacing(5),
-  background: theme.palette.band.bg,
-  color: theme.palette.band.text.primary,
-}))
+import styles from './band-decorator.module.css'
 
 /**
  * Puts a story on the dark band, for components that sit on `band.bg` in the design.
@@ -13,9 +8,9 @@ const Band = styled('div')(({ theme }) => ({
  */
 export const BandDecorator: Decorator = (Story, { parameters }) =>
   parameters.surface === 'band' ? (
-    <Band>
+    <div className={styles.band}>
       <Story />
-    </Band>
+    </div>
   ) : (
     <Story />
   )

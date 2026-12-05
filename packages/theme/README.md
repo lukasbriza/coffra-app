@@ -1,38 +1,35 @@
 # @lukasbriza/coffra-theme
 
-The MUI theme of the Coffra design: a light page with one dark band, the Urbanist type scale, radii, spacing, sizes
-and breakpoints. Every value comes from `@lukasbriza/coffra-tokens`; `design/DESIGN.md` says what each role is for.
+The theme of the Coffra design: a light page with one dark band, the Urbanist type scale, radii, spacing and sizes.
+Every value comes from `@lukasbriza/coffra-tokens`; `design/DESIGN.md` says what each role is for.
 
 ## Usage
 
-```tsx
-import { ThemeProvider } from '@lukasbriza/coffra-theme'
-
-const App = () => <ThemeProvider>{/* app */}</ThemeProvider>
+```ts
+// once, in the root of the app
+import '@lukasbriza/coffra-theme/theme.css'
+import '@lukasbriza/coffra-theme/base.css'
 ```
 
-`ThemeProvider` also renders `CssBaseline` (page background, body text with tabular numerals, focus ring).
+`theme.css` publishes the tokens as CSS custom properties. `base.css` sets the page: background, body text with tabular
+numerals and the focus ring.
 
-Style components with `styled` from `@lukasbriza/coffra-styles` and take values from the theme:
+Style with CSS Modules and read the properties:
 
-```tsx
-const Band = styled('section')(({ theme }) => ({
-  background: theme.palette.band.bg,
-  borderRadius: theme.shape.lg,
-  padding: theme.spacing(10),
-  [theme.breakpoints.atMost('compact')]: { padding: theme.spacing(4) },
-}))
+```css
+.band {
+  composes: body from '@lukasbriza/coffra-styles/typography.module.css';
+  background: var(--color-band-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10);
+}
+
+@media (max-width: 1024px) {
+  .band {
+    padding: var(--space-4);
+  }
+}
 ```
-
-## What the theme carries
-
-- `palette` — MUI roles (`primary`, `background`, `text`) and the design's groups `accent`, `amount`, `band`, `chart`.
-- `typography` — variants `caption`, `label`, `body`, `heading`, `figure`, `title`, `displayNarrow`, `display`, and
-  `fontWeightRegular` / `Medium` / `Semibold` / `Bold`. MUI's `h1`, `body1`, `button` and the like are off.
-- `shape` — `sm`, `md`, `lg`, `full`; `spacing(n)` — the 4 px grid; `size` and `borderWidth` — the design's fixed
-  sizes and stroke widths.
-- `breakpoints` — `narrow` (600) and `compact` (1024); `atMost(key)` gives `@media (max-width: …px)`, inclusive of
-  the edge as in the design.
 
 ## Fonts
 
@@ -42,8 +39,8 @@ it, for example with `next/font`. Without the variable the font stack (`FONT_FAM
 ## Scripts
 
 ```sh
-pnpm build   # dist/
-pnpm test    # the theme against the tokens
+pnpm build   # dist/, theme.css included
+pnpm test    # the stylesheets against the tokens
 pnpm ts      # type check, tests and stories included
 pnpm lint
 ```

@@ -1,0 +1,29 @@
+import { Meta, Title, Unstyled } from '@storybook/addon-docs/blocks'
+
+import { TypeScale } from './typography'
+
+<Meta title="Typography" />
+<Title>Typography</Title>
+
+**Font:** Urbanist, one family for text and figures. The app loads it and sets `--font-urbanist`
+(`FONT_FAMILY_VARIABLE` of `@lukasbriza/coffra-theme`); without it the stack falls back to `"Urbanist"`, `"Segoe UI"`,
+`system-ui`.
+
+**Variants:** the classes of `typography.module.css`. A CSS module takes one with
+`composes: label from '@lukasbriza/coffra-styles/typography.module.css'`.
+
+**Weights:** 400 regular, 500 medium, 600 semibold, 700 bold (`--font-weight-*`). Each variant has a default weight; a
+component sets another one where the design asks for it.
+
+**Numerals:** tabular on the whole page (`font-variant-numeric: tabular-nums` on `body`).
+
+Sizes and line heights are in `rem` (px / 16). On a narrow screen the net amount switches from `display` to
+`displayNarrow`; the component does that, not the variant.
+
+<br />
+
+{/* The styles of the docs page would win over the classes of the design, which sit in a layer. */}
+
+<Unstyled>
+  <TypeScale />
+</Unstyled>

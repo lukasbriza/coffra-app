@@ -1,0 +1,34 @@
+/* The plate one icon sits on. */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-tile);
+  height: var(--size-tile);
+  flex: none;
+  border-radius: var(--radius-md);
+}
+
+.tile[data-shape='round'] {
+  border-radius: var(--radius-full);
+}
+
+.tile[data-tone='sunken'] {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+}
+
+.tile[data-tone='band'] {
+  background: var(--color-band-track);
+  color: var(--color-band-text-primary);
+}
+
+.tile[data-tone='accent'] {
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+.tile[data-tone='none'] {
+  background: none;
+  color: var(--color-text-secondary);
+}

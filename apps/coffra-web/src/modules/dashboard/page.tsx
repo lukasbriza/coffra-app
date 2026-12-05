@@ -1,4 +1,4 @@
-import { Amount } from '@lukasbriza/coffra-components'
+import { Sum, Verdict } from '@lukasbriza/coffra-components'
 import { buildDashboardView, parsePeriod, PERIODS } from '@lukasbriza/coffra-logic'
 import type { Metadata } from 'next'
 
@@ -13,7 +13,7 @@ import { CurrencySwitch } from './components/currency-switch'
 import { PageHeader } from './components/page-header'
 import { PeriodSwitch } from './components/period-switch'
 import { SelectedCurrency } from './components/selected-currency'
-import { toNetAmountProps } from './utils'
+import { toSumProps, toVerdictProps, toWindowCaption } from './utils'
 
 /**
  * Builds the dashboard's metadata from the dictionary of the current locale.
@@ -31,8 +31,8 @@ export const generateMetadata = async (): Promise<Metadata> => {
 /**
  * The dashboard at the locale root (`/[locale]?period=&currency=`). It loads the totals of the period on the server and
  * renders a panel for every currency; the client shows the one in the URL. A change of the period navigates, a change
- * of the currency stays on the client. Only the header and the net amount in the band for now, the content below it is
- * empty.
+ * of the currency stays on the client. The band answers whether more was earned than spent; the content below it is
+ * empty for now.
  *
  * @returns The page.
  * @throws {Error} When the API refuses the request.
@@ -49,14 +49,25 @@ export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searc
   const panels = dashboard.currencies
     .map(({ currency }) => buildDashboardView(dashboard, { currency }))
     .filter((view) => view.kind === 'totals')
-    .map((view) => ({ currency: view.currency, content: <Amount {...toNetAmountProps(view, locale)} /> }))
+    .map((view) => ({
+      currency: view.currency,
+      content: (
+        <Verdict {...toVerdictProps(view, locale, t)}>
+          <Sum {...toSumProps(view, locale, t)} />
+        </Verdict>
+      ),
+    }))
 
   const periodOptions = PERIODS.map((value) => ({ value, label: t(`period.${value}`) }))
 
   return (
     <PeriodNavigationContext>
       <BusyPageBand>
-        <PageHeader actionLabel={navigation('addTransaction')} title={t('title')}>
+        <PageHeader
+          actionLabel={navigation('addTransaction')}
+          caption={toWindowCaption(dashboard, locale, t)}
+          title={t('title')}
+        >
           <CurrencySwitch currencies={panels.map(({ currency }) => currency)} label={t('controls.currency')} />
           <PeriodSwitch label={t('controls.period')} options={periodOptions} value={period} />
         </PageHeader>

@@ -7,8 +7,8 @@ covers only what is specific to a Next.js app.
 
 - Next.js 16, **App Router** (Turbopack default), React 19, TypeScript.
 - i18n: `next-international` (`src/i18n`), locale segment `src/app/[locale]`.
-- Styling: the theme of the design (`@lukasbriza/coffra-theme`) over MUI + `@emotion` with an SSR registry
-  (`src/layout/registry`); components from `@lukasbriza/coffra-components`.
+- Styling: CSS Modules over the custom properties of `@lukasbriza/coffra-theme`; shared classes from
+  `@lukasbriza/coffra-styles`, components from `@lukasbriza/coffra-components`. No MUI and no CSS-in-JS.
 - Forms: `react-hook-form` + `yup` (`@hookform/resolvers`).
 - API: **`@lukasbriza/coffra-api`** (the contract of `apps/coffra-be`), bound once on the server in
   `src/lib/api` (`getApi()`). The browser never calls the API.
@@ -37,7 +37,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts` |
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
-| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component) |
+| `src/layout/` | root/web layouts and `fonts.ts` (Urbanist); the root layout imports the global stylesheets of the theme, the web layout wraps the app in `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component) |
 | `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
@@ -76,21 +76,21 @@ Rules:
 - The markers of the view model (`kind: 'uncategorized'`, `kind: 'other'`) get their words in the module
   (`toCategoryName` of the dashboard).
 
-## Styling (MUI + emotion SSR)
+## Styling (CSS Modules)
 
-- Do **not** bypass the emotion registry; client components that need emotion must
-  render under the registry provided in `src/layout`. `ThemeProvider` of `@lukasbriza/coffra-theme`
-  (it renders `CssBaseline`) sits right under the registry in `web-layout.tsx`.
-- Values come from the theme, never a bare hex colour or design `px` value in `src/`.
-- `styled` comes from `@lukasbriza/coffra-styles` (add it to the dependencies with its first use). It
-  lives in a `'use client'` module, so a server component must not call it: put the styled parts in
-  their own `<component>.styles.ts` that starts with `'use client'`.
+- `root-layout.tsx` imports `@lukasbriza/coffra-theme/theme.css` and `base.css`, once for the whole app.
+- A style of the web is a `<component>.module.css` beside the component. Read the custom properties of the theme
+  (`var(--color-band-bg)`), never a bare hex colour or a design `px` value. Take shared classes with
+  `composes: … from '@lukasbriza/coffra-styles/typography.module.css'`. The rules for stylesheets are in the `CLAUDE.md`
+  of `coffra-theme`; `src/css.spec.ts` checks them.
+- Styles need no `'use client'`. A component is a client component only for its behaviour.
+- Never override a class of a package; a difference in layout goes on a wrapping element.
+- vitest does not evaluate the stylesheets, so a spec cannot test what a media query hides. Check that in a browser.
 - **Font:** Urbanist through `next/font/google` in `src/layout/fonts.ts`; its variable sits on
   `<html>`. The literal `--font-urbanist` there has to equal `FONT_FAMILY_VARIABLE` of the theme
   (`next/font` accepts only literals). `next build` downloads the font, so it needs the network.
-- When consuming a monorepo theme/component package, add it to
-  `next.config.mjs` → `transpilePackages` so it transpiles correctly. The design packages and `coffra-logic`
-  (`coffra-components`, `coffra-logic`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
+- When consuming a monorepo package with TypeScript, add it to `next.config.mjs` → `transpilePackages`
+  (`coffra-components`, `coffra-logic`, `coffra-theme`, `coffra-tokens`). `coffra-styles` holds only stylesheets.
 - The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
 - **Page frame:** a screen returns a `PageBand` and a `PageContent` (`@/layout/page-frame`) as siblings; they and the
   parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `band`, `content` and `tabs`. Error and

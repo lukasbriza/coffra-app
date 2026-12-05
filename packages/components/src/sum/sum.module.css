@@ -1,0 +1,101 @@
+/*
+ * The card of the terms: a column on a wide screen, one row on a compact one and three plain figures on a narrow one.
+ * A term that does not fit the row wraps, so large figures never push the screen sideways.
+ */
+.sum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: var(--size-column);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-band-surface);
+}
+
+/* One term: the tile, the label and the value. */
+.item {
+  display: grid;
+  grid-template-columns: var(--size-tile) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+/* The name of a term with its period under it. */
+.label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.name {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+}
+
+.caption {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  color: var(--color-band-text-secondary);
+}
+
+/* The figure of a term. */
+.value {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+
+  margin: 0;
+  letter-spacing: var(--letter-spacing-snug);
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  .sum {
+    flex-flow: row wrap;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .item {
+    flex: 1 1 auto;
+    grid-template-columns: var(--size-tile) minmax(0, 1fr);
+  }
+
+  /* The place of the tile in the grid of a term. */
+  .tile {
+    grid-row: span 2;
+  }
+
+  .value {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .sum {
+    gap: var(--space-3);
+    padding: 0;
+    background: none;
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A narrow screen has no room for the tile. */
+  .tile {
+    display: none;
+  }
+
+  /* The name is as quiet as the caption. */
+  .name {
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-band-text-secondary);
+  }
+
+  .value {
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+  }
+}

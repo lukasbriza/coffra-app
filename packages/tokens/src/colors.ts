@@ -1,6 +1,5 @@
-// Framework-free brand palette (plain data — no MUI/emotion/React). Both the web
-// MUI theme and the mobile @emotion/native theme compose their own theme objects
-// from these primitives, so colours stay defined in exactly one place.
+// Framework-free brand palette of the template (plain data). Nothing in this repo reads it: the Coffra design has
+// its colour roles in `color`.
 
 export const gray = '#27292c'
 export const black = '#151617'

@@ -30,6 +30,21 @@ describe('SegmentedControl', () => {
     expect(screen.getByRole('group', { name: 'Období' })).toBeInTheDocument()
   })
 
+  it.each([
+    [true, true],
+    [false, false],
+  ])('marks the group that grows on a narrow screen (grow: %s)', (grow, marked) => {
+    renderControl({ grow })
+
+    expect(Object.hasOwn(screen.getByRole('group').dataset, 'grow')).toBe(marked)
+  })
+
+  it('takes an extra class', () => {
+    renderControl({ className: 'extra' })
+
+    expect(screen.getByRole('group')).toHaveClass('extra')
+  })
+
   it('has one button per option, none of which submits a form', () => {
     renderControl()
 

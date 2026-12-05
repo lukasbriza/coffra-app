@@ -30,6 +30,10 @@ export default [
               group: ['@lukasbriza/coffra-api', '@lukasbriza/coffra-api/*'],
               message: `${PRESENTATIONAL} The app loads the data.`,
             },
+            {
+              group: ['@mui/*', '@emotion/*'],
+              message: 'Components are styled by CSS modules, so they can render on the server.',
+            },
           ],
         },
       ],

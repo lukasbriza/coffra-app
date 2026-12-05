@@ -1,0 +1,62 @@
+/*
+ * The text of one amount: on one line, in tabular numerals, coloured only when it carries a sign. Size and the colour
+ * of a plain amount come from the parent role.
+ */
+.amount {
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+}
+
+.amount[data-tone='positive'] {
+  color: var(--color-amount-positive);
+}
+
+.amount[data-tone='negative'] {
+  color: var(--color-amount-negative);
+}
+
+.amount[data-surface='band'][data-tone='positive'] {
+  color: var(--color-band-amount-positive);
+}
+
+.amount[data-surface='band'][data-tone='negative'] {
+  color: var(--color-band-amount-negative);
+}
+
+/* A headline amount: the figure and its currency on one baseline. The currency wraps when both do not fit. */
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+/* The figure of a headline, at display size. */
+.value {
+  composes: display from '@lukasbriza/coffra-styles/typography.module.css';
+}
+
+/* The currency of a headline, smaller than the figure and in the secondary text of the surface. */
+.unit {
+  composes: figure from '@lukasbriza/coffra-styles/typography.module.css';
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.unit[data-surface='band'] {
+  color: var(--color-band-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .value {
+    font-size: var(--font-size-display-narrow);
+    line-height: var(--line-height-display-narrow);
+    letter-spacing: var(--letter-spacing-snug);
+  }
+
+  .unit {
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-heading);
+  }
+}

@@ -63,11 +63,12 @@ Or `/scaffold <type> [name]` from Claude Code (wraps `turbo gen`, validates prer
 
 ## Shared building blocks
 
-- **`@lukasbriza/coffra-tokens`** — framework-free design tokens; the single colour source for the web MUI
-  theme and the mobile `@emotion/native` theme.
+- **`@lukasbriza/coffra-tokens`** — framework-free design tokens; the single colour source for the web and a future
+  mobile theme.
 - **`@lukasbriza/coffra-api`** — typed `openapi-fetch` + TanStack Query `$api`, multi-schema via
   `createApiClient`. Apps bind it once in a small `lib/api.ts` (env baseUrl stays per-app).
-- **`@lukasbriza/coffra-theme` / `coffra-styles` / `coffra-components`** — the MUI theme system for web apps.
+- **`@lukasbriza/coffra-theme` / `coffra-styles` / `coffra-components`** — the web design system: CSS custom
+  properties and CSS Modules, without MUI.
 - **`@lukasbriza/coffra-logic`** — framework-free business logic (amounts, shares, view-models, chart geometry)
   shared by the web and the mobile app. No template: copied by hand from `packages/tokens`.
 

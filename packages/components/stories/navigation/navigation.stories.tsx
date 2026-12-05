@@ -1,33 +1,16 @@
-import { compactDown, styled } from '@lukasbriza/coffra-styles'
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 
 import { Navigation } from '../../src/index'
 import type { NavigationLinkProps } from '../../src/index'
 
-// The page grid belongs to the app; the story needs the same areas to place the parts of the navigation.
-const Frame = styled('div')(({ theme }) => ({
-  display: 'grid',
-  gridTemplateColumns: `${theme.size.sidebar}px minmax(0, 1fr)`,
-  gridTemplateAreas: '"nav content"',
-  minHeight: '100vh',
-  [compactDown(theme)]: {
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    gridTemplateRows: 'auto 1fr auto',
-    gridTemplateAreas: '"top" "content" "tabs"',
-  },
-}))
-
-const Content = styled('main')(({ theme }) => ({
-  gridArea: 'content',
-  padding: theme.spacing(6),
-}))
+import styles from './navigation.stories.module.css'
 
 const renderLink = ({ children, ...link }: NavigationLinkProps) => <a {...link}>{children}</a>
 
 const FrameDecorator: Decorator = (Story) => (
-  <Frame>
+  <div className={styles.frame}>
     <Story />
-  </Frame>
+  </div>
 )
 
 const meta = {
@@ -40,7 +23,7 @@ const meta = {
     actionLabel: 'Přidat transakci',
     email: 'dev@coffra.local',
     renderLink,
-    children: <Content>Obsah obrazovky</Content>,
+    children: <main className={styles.content}>Obsah obrazovky</main>,
   },
   argTypes: {
     renderLink: { control: false },

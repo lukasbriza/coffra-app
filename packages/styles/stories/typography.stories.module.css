@@ -1,0 +1,10 @@
+.sample {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
+}
+
+.note {
+  composes: caption from '../src/typography.module.css';
+  color: var(--color-text-secondary);
+}

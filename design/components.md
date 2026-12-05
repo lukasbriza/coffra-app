@@ -65,8 +65,8 @@ not a new component. Direction: `design/DESIGN.md` (B — Verdict band).
   currency in `figure` (`heading`) beside it, `band.text.secondary` for the window; Amount states for the net.
 - Wording: the net is **Rozdíl** (`Rozdíl za 6 měsíců, 1. 6. – 30. 11. 2026`), never "Zůstatek" — that is an
   account balance.
-- States: net positive (`Vydělali jste víc, než jste utratili`), net negative (`Utratili jste víc, než jste
-  vydělali`), net zero (`Vydělali jste přesně tolik, kolik jste utratili`).
+- States: net positive (`Vydělali jste víc, než jste utratili`), net negative
+  (`Utratili jste víc, než jste vydělali`), net zero (`Utratili jste přesně tolik, kolik jste vydělali`).
 - Rules: the net is the largest figure on the screen.
 
 ## Sum

@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url)
 const getAbsolutePath = (value: string): string => path.dirname(require.resolve(path.join(value, 'package.json')))
 
 // ADD SOURCES FOR STORIES e.g. packages/components
-const packages = ['packages/components', 'packages/theme']
+const packages = ['packages/components', 'packages/styles', 'packages/theme']
 
 const titlePrefix = (workspace: string) => {
   const [, name] = workspace.split('/')

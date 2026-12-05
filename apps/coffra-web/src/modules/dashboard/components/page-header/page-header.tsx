@@ -1,17 +1,20 @@
 import { PrimaryAction } from '@lukasbriza/coffra-components'
 
-import { Controls, HeaderRoot, Title, WideAction } from './page-header.styles'
+import styles from './page-header.module.css'
 import type { PageHeaderProps } from './page-header.types'
 
-/** The head of the band: the name of the screen, its controls and, on a wide screen, its primary action. */
-export const PageHeader = ({ title, actionLabel, children }: PageHeaderProps) => (
-  <HeaderRoot>
-    <Title>{title}</Title>
-    <Controls>
+/** The head of the band: the name of the screen with a line under it, its controls and, on a wide screen, its primary action. */
+export const PageHeader = ({ title, caption, actionLabel, children }: PageHeaderProps) => (
+  <header className={styles.header}>
+    <div className={styles.titleBlock}>
+      <h1 className={styles.title}>{title}</h1>
+      <p className={styles.caption}>{caption}</p>
+    </div>
+    <div className={styles.controls}>
       {children}
-      <WideAction>
+      <div className={styles.wideAction}>
         <PrimaryAction>{actionLabel}</PrimaryAction>
-      </WideAction>
-    </Controls>
-  </HeaderRoot>
+      </div>
+    </div>
+  </header>
 )

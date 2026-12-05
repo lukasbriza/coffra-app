@@ -1,10 +1,11 @@
-import { styled } from '@lukasbriza/coffra-styles'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 
 import { SegmentedControl } from '../../src/index'
 import type { SegmentedControlProps } from '../../src/index'
+
+import styles from './segmented-control.stories.module.css'
 
 const currencies = [
   { value: 'CZK', label: 'CZK' },
@@ -16,13 +17,6 @@ const periods = [
   { value: '6m', label: '6 měsíců' },
   { value: '1y', label: '1 rok' },
 ]
-
-// The row belongs to the page header of the app.
-const Row = styled('div')(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.spacing(2),
-}))
 
 /** Holds the value of a story, so its segments can be switched. */
 const Controlled = ({ value: initial, onChange: _, ...props }: SegmentedControlProps) => {
@@ -38,9 +32,9 @@ const meta = {
   argTypes: { onChange: { control: false } },
   parameters: { surface: 'band' },
   render: (args) => (
-    <Row>
+    <div className={styles.row}>
       <Controlled {...args} />
-    </Row>
+    </div>
   ),
 } satisfies Meta<typeof SegmentedControl>
 
@@ -58,10 +52,10 @@ export const SingleSegment: Story = { args: { options: [{ value: 'CZK', label: '
 export const PhoneRow: Story = {
   globals: { viewport: { value: 'phone' } },
   render: (args) => (
-    <Row>
+    <div className={styles.row}>
       <Controlled {...args} />
       <Controlled grow label="Období" options={periods} value="6m" onChange={args.onChange} />
-    </Row>
+    </div>
   ),
 }
 

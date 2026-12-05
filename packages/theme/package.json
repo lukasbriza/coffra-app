@@ -8,19 +8,16 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./types": {
-      "types": "./dist/types.d.ts",
-      "default": "./dist/types.js"
-    }
+    "./theme.css": "./dist/theme.css",
+    "./base.css": "./dist/base.css"
   },
   "files": [
     "dist",
-    "src",
-    "static"
+    "src"
   ],
   "scripts": {
     "prebuild": "rimraf dist tsconfig.build.tsbuildinfo",
-    "build": "tsc --build tsconfig.build.json",
+    "build": "tsc --build tsconfig.build.json && node scripts/write-css.mjs",
     "cleanup": "rimraf .eslintcache .turbo tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo coverage dist node_modules",
     "dev": "pnpm run build --watch",
     "fix": "run-p ts format:fix lint:fix",
@@ -35,12 +32,7 @@
   "dependencies": {
     "@lukasbriza/coffra-tokens": "workspace:*",
     "@lukasbriza/eslint-config": "workspace:*",
-    "@lukasbriza/ts-config": "workspace:*",
-    "@mui/material": "9.2.0",
-    "@mui/system": "9.2.0",
-    "@mui/types": "9.1.1",
-    "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "@lukasbriza/ts-config": "workspace:*"
   },
   "devDependencies": {
     "@babel/core": "7.24.7",
@@ -51,6 +43,8 @@
     "@types/node": "22.20.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
     "storybook": "10.4.6",
     "typescript": "5.9.3",
     "vitest": "4.1.10"

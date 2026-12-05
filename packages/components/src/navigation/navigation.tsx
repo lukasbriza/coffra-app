@@ -1,5 +1,3 @@
-'use client'
-
 import { Fragment } from 'react'
 
 import { Icon } from '../icon'
@@ -7,17 +5,7 @@ import { IconTile } from '../icon-tile'
 import { PrimaryAction } from '../primary-action'
 
 import { WORDMARK } from './constants'
-import {
-  AccountEmail,
-  GroupLabel,
-  Sidebar,
-  SidebarGroup,
-  SidebarRoom,
-  SidebarWordmark,
-  TabBar,
-  TopBar,
-  TopBarWordmark,
-} from './navigation.styles'
+import styles from './navigation.module.css'
 import type { NavigationProps } from './navigation.types'
 
 /**
@@ -53,21 +41,23 @@ export const Navigation = ({ label, groupLabel, items, actionLabel, email, rende
 
   return (
     <>
-      <Sidebar>
-        <SidebarWordmark>{WORDMARK}</SidebarWordmark>
-        <SidebarGroup aria-label={groupLabel}>
-          <GroupLabel>{groupLabel}</GroupLabel>
+      <aside className={styles.sidebar}>
+        <p className={styles.sidebarWordmark}>{WORDMARK}</p>
+        <nav aria-label={groupLabel} className={styles.sidebarGroup}>
+          <p className={styles.groupLabel}>{groupLabel}</p>
           {links}
-        </SidebarGroup>
-        <SidebarRoom />
-        {email === undefined ? null : <AccountEmail>{email}</AccountEmail>}
-      </Sidebar>
-      <TopBar>
-        <TopBarWordmark>{WORDMARK}</TopBarWordmark>
+        </nav>
+        <div className={styles.sidebarRoom} />
+        {email === undefined ? null : <p className={styles.accountEmail}>{email}</p>}
+      </aside>
+      <header className={styles.topBar}>
+        <p className={styles.topBarWordmark}>{WORDMARK}</p>
         <PrimaryAction>{actionLabel}</PrimaryAction>
-      </TopBar>
+      </header>
       {children}
-      <TabBar aria-label={label}>{links}</TabBar>
+      <nav aria-label={label} className={styles.tabBar}>
+        {links}
+      </nav>
     </>
   )
 }

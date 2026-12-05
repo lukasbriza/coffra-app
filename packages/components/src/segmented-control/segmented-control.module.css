@@ -1,0 +1,46 @@
+/* The track the segments sit on. It belongs to the dark band. */
+.track {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-band-track);
+}
+
+/* One segment. With the padding of the track it is `size.control` high, and `size.touch` on a narrow screen. */
+.segment {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--size-control) - var(--space-2));
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-band-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The selected segment follows `aria-pressed`, so what is seen and what is announced cannot differ. */
+.segment[aria-pressed='true'] {
+  background: var(--color-band-selected);
+  color: var(--color-band-text-on-selected);
+}
+
+@media (max-width: 600px) {
+  .track[data-grow] {
+    flex: 1;
+  }
+
+  .track[data-grow] > .segment {
+    flex: 1;
+  }
+
+  .segment {
+    min-height: calc(var(--size-touch) - var(--space-2));
+    padding: 0 var(--space-3);
+  }
+}

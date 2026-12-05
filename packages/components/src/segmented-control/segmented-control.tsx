@@ -1,6 +1,8 @@
 'use client'
 
-import { Segment, SegmentedTrack } from './segmented-control.styles'
+import { clsx } from 'clsx'
+
+import styles from './segmented-control.module.css'
 import type { SegmentedControlProps } from './segmented-control.types'
 
 /**
@@ -16,22 +18,23 @@ export const SegmentedControl = <Value extends string>({
   grow = false,
   className,
 }: SegmentedControlProps<Value>) => (
-  <SegmentedTrack aria-label={label} className={className} grow={grow} role="group">
+  <div aria-label={label} className={clsx(styles.track, className)} data-grow={grow || undefined} role="group">
     {options.map((option) => {
       const isSelected = option.value === value
 
       return (
-        <Segment
+        <button
           key={option.value}
           aria-pressed={isSelected}
+          className={styles.segment}
           type="button"
           onClick={() => {
             if (!isSelected) onChange(option.value)
           }}
         >
           {option.label}
-        </Segment>
+        </button>
       )
     })}
-  </SegmentedTrack>
+  </div>
 )

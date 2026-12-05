@@ -1,8 +1,8 @@
-'use client'
+import { clsx } from 'clsx'
 
 import { Icon } from '../icon'
 
-import { PrimaryActionRoot } from './primary-action.styles'
+import styles from './primary-action.module.css'
 import type { PrimaryActionProps } from './primary-action.types'
 
 /**
@@ -12,8 +12,9 @@ import type { PrimaryActionProps } from './primary-action.types'
  * so it is announced as one, navigates nowhere and is not a stop of the Tab key.
  */
 export const PrimaryAction = ({ children, className }: PrimaryActionProps) => (
-  <PrimaryActionRoot aria-disabled="true" className={className} role="link">
+  // eslint-disable-next-line jsx-a11y/anchor-is-valid -- a disabled link has no target and no stop of the Tab key
+  <a aria-disabled="true" className={clsx(styles.action, className)} role="link">
     <Icon name="plus" />
     {children}
-  </PrimaryActionRoot>
+  </a>
 )

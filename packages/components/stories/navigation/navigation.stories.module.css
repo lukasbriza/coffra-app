@@ -1,0 +1,20 @@
+/* The page grid belongs to the app; the story needs the same areas to place the parts of the navigation. */
+.frame {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  grid-template-areas: 'nav content';
+  min-height: 100vh;
+}
+
+.content {
+  grid-area: content;
+  padding: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'top' 'content' 'tabs';
+  }
+}

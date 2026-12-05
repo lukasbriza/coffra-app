@@ -1,0 +1,78 @@
+/*
+ * The grid of every screen. The sidebar spans the full height beside the band and the content; on the compact layout
+ * the top bar and the tab bar take rows of their own and extra height goes to the content.
+ */
+.frame {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'nav band' 'nav content';
+  min-height: 100vh;
+}
+
+/* The dark band at the top of a screen. */
+.band {
+  grid-area: band;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-10) var(--space-10);
+  background: var(--color-band-bg);
+  color: var(--color-band-text-primary);
+}
+
+/* The column of the band, centred and no wider than the content of the design. */
+.bandInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: var(--size-content);
+  margin: 0 auto;
+}
+
+/* The light part of a screen below the band. */
+.content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-10) var(--space-12);
+}
+
+/* The column of the content, centred and no wider than the content of the design. */
+.contentInner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--size-content);
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 'top' 'band' 'content' 'tabs';
+  }
+
+  .band {
+    padding: var(--space-4) var(--space-6) var(--space-8);
+  }
+
+  .content {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+}
+
+@media (max-width: 600px) {
+  .band {
+    padding: var(--space-2) var(--space-4) var(--space-6);
+  }
+
+  .bandInner {
+    gap: var(--space-4);
+  }
+
+  .content {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+}

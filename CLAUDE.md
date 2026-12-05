@@ -56,6 +56,12 @@ and still say `tokens`, `theme`, `styles` and `components`; in this repo read th
 (`@lukasbriza/coffra-logic`) has no template or generator: it is copied by hand from `packages/tokens` and holds the
 framework-free logic shared by the web and the mobile app (see its `CLAUDE.md`).
 
+**The web of this project uses no MUI and no Emotion.** `coffra-theme`, `coffra-styles` and `coffra-components` are
+CSS: custom properties generated from `coffra-tokens` and CSS Modules, so components can render on the server. The
+templates, their generators and the `coding-conventions` skill still describe MUI and `styled`; for the `coffra-*`
+packages and `apps/coffra-web` their own `CLAUDE.md` wins. A new app scaffolded from a template keeps MUI until it is
+switched.
+
 - `templates/<type>/` holds the **canonical, real** project body (single source of
   truth). Generators copy it into `apps/`/`packages/` and post-process (rename, optional
   variants, drop per-workspace `CLAUDE.md`), then optionally run `pnpm install` + `lint:fix`.

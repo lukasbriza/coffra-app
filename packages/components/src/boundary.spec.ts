@@ -31,6 +31,8 @@ describe('presentational boundary of src/', () => {
     ['coffra-logic', "export * from '@lukasbriza/coffra-logic'\n"],
     ['coffra-logic subpath', "import { money } from '@lukasbriza/coffra-logic/money'\n\nexport const share = money\n"],
     ['coffra-api', "import type { paths } from '@lukasbriza/coffra-api'\n\nexport type Paths = paths\n"],
+    ['MUI', "import { Box } from '@mui/material'\n\nexport const Frame = Box\n"],
+    ['Emotion', "import styled from '@emotion/styled'\n\nexport const Frame = styled.div\n"],
   ])(
     'rejects an import of %s',
     async (_, code) => {
@@ -60,7 +62,7 @@ describe('presentational boundary of src/', () => {
   )
 
   it(
-    'accepts a component built on the theme and the styles',
+    'accepts a component styled by a CSS module',
     async () => {
       expect(await lintComponent(readFileSync(COMPONENT_FILE, 'utf8'))).toEqual([])
     },

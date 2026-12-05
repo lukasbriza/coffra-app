@@ -191,22 +191,10 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   apps/coffra-web:
     dependencies:
-      '@emotion/cache':
-        specifier: 11.14.0
-        version: 11.14.0
-      '@emotion/is-prop-valid':
-        specifier: 1.4.0
-        version: 1.4.0
-      '@emotion/react':
-        specifier: 11.14.0
-        version: 11.14.0(@types/react@19.2.17)(react@19.2.7)
-      '@emotion/styled':
-        specifier: 11.14.1
-        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
       '@hookform/resolvers':
         specifier: 5.4.0
         version: 5.4.0(react-hook-form@7.81.0(react@19.2.7))
@@ -225,9 +213,6 @@ importers:
       '@lukasbriza/coffra-theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@mui/utils':
-        specifier: 9.2.0
-        version: 9.2.0(@types/react@19.2.17)(react@19.2.7)
       '@tanstack/react-query':
         specifier: 5.101.2
         version: 5.101.2(react@19.2.7)
@@ -297,7 +282,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   apps/storybook:
     dependencies:
@@ -313,15 +298,6 @@ importers:
       '@babel/preset-typescript':
         specifier: 7.24.7
         version: 7.24.7(@babel/core@7.24.7)
-      '@emotion/babel-plugin':
-        specifier: 11.13.5
-        version: 11.13.5
-      '@emotion/react':
-        specifier: 11.14.0
-        version: 11.14.0(@types/react@19.2.17)(react@19.2.7)
-      '@emotion/styled':
-        specifier: 11.14.1
-        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
       '@fontsource/urbanist':
         specifier: 5.3.0
         version: 5.3.0
@@ -334,6 +310,9 @@ importers:
       '@lukasbriza/coffra-theme':
         specifier: workspace:*
         version: link:../../packages/theme
+      '@lukasbriza/coffra-tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@lukasbriza/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
@@ -435,18 +414,6 @@ importers:
       '@lukasbriza/ts-config':
         specifier: workspace:*
         version: link:../ts-config
-      '@mui/material':
-        specifier: 9.2.0
-        version: 9.2.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@mui/system':
-        specifier: 9.2.0
-        version: 9.2.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
-      '@mui/types':
-        specifier: 9.1.1
-        version: 9.1.1(@types/react@19.2.17)
-      '@mui/utils':
-        specifier: 9.2.0
-        version: 9.2.0(@types/react@19.2.17)(react@19.2.7)
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -513,7 +480,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/eslint-config:
     dependencies:
@@ -614,7 +581,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/prettier-config:
     dependencies:
@@ -637,43 +604,22 @@ importers:
 
   packages/styles:
     dependencies:
-      '@emotion/is-prop-valid':
-        specifier: 1.4.0
-        version: 1.4.0
-      '@emotion/react':
-        specifier: 11.14.0
-        version: 11.14.0(@types/react@19.2.17)(react@19.2.7)
-      '@emotion/styled':
-        specifier: 11.14.1
-        version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
       '@lukasbriza/coffra-theme':
         specifier: workspace:*
         version: link:../theme
-      '@mui/material':
-        specifier: 9.2.0
-        version: 9.2.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@mui/styled-engine':
-        specifier: 9.1.1
-        version: 9.1.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(react@19.2.7)
-      '@mui/system':
-        specifier: 9.2.0
-        version: 9.2.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
-      '@mui/types':
-        specifier: 9.1.1
-        version: 9.1.1(@types/react@19.2.17)
-      react:
-        specifier: 19.2.7
-        version: 19.2.7
-      react-dom:
-        specifier: 19.2.7
-        version: 19.2.7(react@19.2.7)
     devDependencies:
+      '@lukasbriza/coffra-tokens':
+        specifier: workspace:*
+        version: link:../tokens
       '@lukasbriza/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       '@lukasbriza/ts-config':
         specifier: workspace:*
         version: link:../ts-config
+      '@storybook/addon-docs':
+        specifier: 10.4.6
+        version: 10.4.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(esbuild@0.28.1)(storybook@10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7))(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1))(webpack@5.106.2(esbuild@0.28.1))
       '@types/node':
         specifier: 22.20.1
         version: 22.20.1
@@ -683,12 +629,21 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      react:
+        specifier: 19.2.7
+        version: 19.2.7
+      react-dom:
+        specifier: 19.2.7
+        version: 19.2.7(react@19.2.7)
+      storybook:
+        specifier: 10.4.6
+        version: 10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7)
       typescript:
         specifier: 5.9.3
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/theme:
     dependencies:
@@ -701,21 +656,6 @@ importers:
       '@lukasbriza/ts-config':
         specifier: workspace:*
         version: link:../ts-config
-      '@mui/material':
-        specifier: 9.2.0
-        version: 9.2.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@mui/system':
-        specifier: 9.2.0
-        version: 9.2.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
-      '@mui/types':
-        specifier: 9.1.1
-        version: 9.1.1(@types/react@19.2.17)
-      react:
-        specifier: 19.2.7
-        version: 19.2.7
-      react-dom:
-        specifier: 19.2.7
-        version: 19.2.7(react@19.2.7)
     devDependencies:
       '@babel/core':
         specifier: 7.24.7
@@ -741,6 +681,12 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      react:
+        specifier: 19.2.7
+        version: 19.2.7
+      react-dom:
+        specifier: 19.2.7
+        version: 19.2.7(react@19.2.7)
       storybook:
         specifier: 10.4.6
         version: 10.4.6(@testing-library/dom@10.4.1)(@types/react@19.2.17)(prettier@3.9.4)(react@19.2.7)
@@ -749,7 +695,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   packages/tokens:
     devDependencies:
@@ -943,7 +889,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   templates/app-next:
     dependencies:
@@ -1278,7 +1224,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+        version: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   templates/package-styles:
     dependencies:
@@ -14532,7 +14478,7 @@ snapshots:
       obug: 2.1.3
       std-env: 4.2.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
+      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0)
 
   '@vitest/expect@3.2.4':
     dependencies:
@@ -20537,7 +20483,7 @@ snapshots:
       tsx: 4.23.0
       yaml: 2.9.0
 
-  vitest@4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0):
+  vitest@4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(esbuild@0.28.1)(jiti@2.6.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0):
     dependencies:
       '@vitest/expect': 4.1.10
       '@vitest/mocker': 4.1.10(vite@8.1.4(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.0)(yaml@2.9.0))

@@ -1,2 +1,4 @@
 export { toCategoryName } from './to-category-name'
-export { toNetAmountProps } from './to-net-amount-props'
+export { toSumProps } from './to-sum-props'
+export { toVerdictProps } from './to-verdict-props'
+export { toWindowCaption } from './to-window-caption'

@@ -1,0 +1,68 @@
+/* The type scale of the design. A module takes a variant with `composes`; its own rules then win over the layer. */
+@layer base, shared;
+
+@layer shared {
+  .caption {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    letter-spacing: var(--letter-spacing-normal);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .label {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+    letter-spacing: var(--letter-spacing-normal);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .body {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-normal);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .heading {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-normal);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .figure {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-figure);
+    line-height: var(--line-height-figure);
+    letter-spacing: var(--letter-spacing-snug);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .title {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-title);
+    letter-spacing: var(--letter-spacing-snug);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .displayNarrow {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-display-narrow);
+    line-height: var(--line-height-display-narrow);
+    letter-spacing: var(--letter-spacing-snug);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .display {
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-display);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--letter-spacing-tight);
+    font-weight: var(--font-weight-bold);
+  }
+}

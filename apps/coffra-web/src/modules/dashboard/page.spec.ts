@@ -69,15 +69,28 @@ describe('DashboardPage', () => {
 
   // `getByText` reads the no-break spaces of the format as plain ones.
   it.each([
-    ['', '+158 842,00 Kč'],
-    ['currency=XXX', '+158 842,00 Kč'],
-    ['currency=eur', '+158 842,00 Kč'],
-    ['currency=EUR', '-120,00 €'],
-  ])('shows only the currency of "%s": %s', async (search, amount) => {
+    ['', '+158 842,00', 'Kč', '€'],
+    ['currency=XXX', '+158 842,00', 'Kč', '€'],
+    ['currency=eur', '+158 842,00', 'Kč', '€'],
+    ['currency=EUR', '-120,00', '€', 'Kč'],
+  ])('shows only the currency of "%s": %s %s', async (search, net, unit, other) => {
     await openPage(search)
 
-    expect(screen.getByText(amount)).toBeInTheDocument()
-    expect(screen.getAllByText(/Kč|€/)).toHaveLength(1)
+    expect(screen.getByText(net)).toBeInTheDocument()
+    expect(screen.getByText(unit)).toBeInTheDocument()
+    expect(screen.queryByText(new RegExp(other))).not.toBeInTheDocument()
+    expect(screen.getAllByRole('region')).toHaveLength(1)
+  })
+
+  it('answers in words with the terms behind the net', async () => {
+    await openPage()
+
+    const verdict = screen.getByRole('region', { name: 'verdict.positive' })
+
+    expect(verdict).toHaveTextContent('verdict.net')
+    expect(verdict).toHaveTextContent('312 000,00 Kč')
+    expect(verdict).toHaveTextContent('153 158,00 Kč')
+    expect(verdict).toHaveTextContent('50,9 %')
   })
 
   it.each([
@@ -105,16 +118,18 @@ describe('DashboardPage', () => {
     await openPage()
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
-    // The stylesheet of the test window can hide the action of the wide layout.
-    expect(screen.getByRole('link', { name: 'addTransaction', hidden: true })).toHaveAttribute('aria-disabled', 'true')
+    expect(screen.getByText('window')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'addTransaction' })).toHaveAttribute('aria-disabled', 'true')
     expect(screen.getByRole('main')).toHaveTextContent(/^$/)
   })
 
-  it('shows no amount when no currency has a transaction', async () => {
+  it('shows the window and no amount when no currency has a transaction', async () => {
     loadDashboard.mockResolvedValue({ ...dashboardAnswer, currencies: [] })
 
     await openPage()
 
+    expect(screen.getByText('window')).toBeInTheDocument()
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
     expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
     expect(getSwitch('controls.period')).toBeInTheDocument()

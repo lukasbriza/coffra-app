@@ -1,7 +1,5 @@
-'use client'
-
 import { ICON_PATHS } from './constants'
-import { IconRoot } from './icon.styles'
+import styles from './icon.module.css'
 import type { IconProps } from './icon.types'
 
 /**
@@ -9,7 +7,7 @@ import type { IconProps } from './icon.types'
  * from assistive technology.
  */
 export const Icon = ({ name }: IconProps) => (
-  <IconRoot aria-hidden="true" data-icon={name} viewBox="0 0 24 24">
+  <svg aria-hidden="true" className={styles.icon} data-icon={name} viewBox="0 0 24 24">
     <path d={ICON_PATHS[name]} />
-  </IconRoot>
+  </svg>
 )

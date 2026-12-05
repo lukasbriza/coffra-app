@@ -19,9 +19,9 @@ Framework-free design tokens. Inherits root `CLAUDE.md`.
 
 ## Why it exists
 
-Single source of truth for design values. The web MUI theme (`@lukasbriza/coffra-theme`) is composed from
-`color`, `radius`, `borderWidth`, `size`, `breakpoint`, `spacing` and the type scale, and writes no value of its own
-(the mapping is in its `CLAUDE.md`). A future mobile theme shares `color`, `radius` and `borderWidth` and gets its own
+Single source of truth for design values. The web theme (`@lukasbriza/coffra-theme`) publishes `color`, `radius`,
+`borderWidth`, `size`, `spacing` and the type scale as CSS custom properties and writes no value of its own (the mapping
+is in its `CLAUDE.md`); stylesheets repeat the widths of `breakpoint` in their media queries. A future mobile theme shares `color`, `radius` and `borderWidth` and gets its own
 type scale and spacing (`design/DESIGN.md` → Native).
 
 ## Rules
