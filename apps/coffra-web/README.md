@@ -4,6 +4,10 @@ The web app of Coffra: Next.js 16 (App Router), React 19, `cs` and `en`.
 
 ## Getting started
 
+With Docker running, `pnpm dev:local` starts the dev services, the API and the web and writes a token of the dev user to
+`.env.development.local` (`--seed` also replaces the data of the dev user with the demo data). Stop a running web first.
+`apps/coffra-be/.env` has to exist. The steps by hand:
+
 The web reads its data from the coffra API (`apps/coffra-be`) on the server, so run the API first (see
 `apps/coffra-be/README.md`); it listens on port 3000.
 

@@ -1,1 +1,3 @@
-export const NotFoundPage = () => <main>Not found</main>
+import { PageContent } from '@/layout/page-frame'
+
+export const NotFoundPage = () => <PageContent>Not found</PageContent>

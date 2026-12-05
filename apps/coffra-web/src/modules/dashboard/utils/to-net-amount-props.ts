@@ -9,7 +9,7 @@ import { formatMoney } from '@/lib/format'
  *
  * @param view - the dashboard in one currency
  * @param locale - locale of the page
- * @returns the signed text and the tone of the amount
+ * @returns the signed text and the tone of the amount, on the dark band
  */
 export const toNetAmountProps = (
   { currency, verdict }: Pick<TotalsDashboardView, 'currency' | 'verdict'>,
@@ -17,4 +17,5 @@ export const toNetAmountProps = (
 ): AmountProps => ({
   children: formatMoney(locale, verdict.net, currency, { signed: true }),
   tone: verdict.netSign === 'zero' ? 'plain' : verdict.netSign,
+  surface: 'band',
 })

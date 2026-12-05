@@ -20,17 +20,18 @@ describe('toNetAmountProps', () => {
     expect(netAmountProps(dashboardAnswer, 'CZK')).toEqual({
       children: '+158 842,00 Kč',
       tone: 'positive',
+      surface: 'band',
     })
   })
 
   it('marks a net below zero as negative', () => {
-    expect(netAmountProps(dashboardAnswer, 'EUR')).toEqual({ children: '-120,00 €', tone: 'negative' })
+    expect(netAmountProps(dashboardAnswer, 'EUR')).toEqual({ children: '-120,00 €', tone: 'negative', surface: 'band' })
   })
 
   it('leaves a net of zero plain', () => {
     const [czk] = dashboardAnswer.currencies
     const even = { ...dashboardAnswer, currencies: [{ ...czk, expense: czk.income, net: '0.0000' }] }
 
-    expect(netAmountProps(even, 'CZK')).toEqual({ children: '0,00 Kč', tone: 'plain' })
+    expect(netAmountProps(even, 'CZK')).toEqual({ children: '0,00 Kč', tone: 'plain', surface: 'band' })
   })
 })

@@ -72,11 +72,20 @@ describe('DashboardPage', () => {
     expect(screen.getAllByText(/Kč|€/)).toHaveLength(1)
   })
 
-  it('shows only the heading when no currency has a transaction', async () => {
+  it('puts the title and the primary action above the main content', async () => {
+    await openPage()
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
+    // The stylesheet of the test window can hide the action of the wide layout.
+    expect(screen.getByRole('link', { name: 'addTransaction', hidden: true })).toHaveAttribute('aria-disabled', 'true')
+    expect(screen.getByRole('main')).toHaveTextContent(/^$/)
+  })
+
+  it('shows no amount when no currency has a transaction', async () => {
     loadDashboard.mockResolvedValue({ ...dashboardAnswer, currencies: [] })
 
     await openPage()
 
-    expect(screen.getByRole('main')).toHaveTextContent(/^title$/)
+    expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
   })
 })

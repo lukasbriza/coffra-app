@@ -1,0 +1,36 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './navigation.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+Every screen of the app, one step away, plus the signed-in user. Above 1024 it is a sidebar, at 1024 and below a top
+bar with the primary action and a tab bar. The app renders the anchors through `renderLink` and passes the content of
+the screen as `children`, which end up between the two bars. The parts place themselves into the page grid of the app
+by the areas `nav`, `top` and `tabs`.
+
+### Usage
+
+<Source language="tsx" code={`import { Navigation } from '@lukasbriza/coffra-components'
+
+<Navigation
+  label="Hlavní navigace"
+  groupLabel="Peníze"
+  items={[{ id: 'overview', href: '/cs', label: 'Přehled', icon: 'overview', current: true }]}
+  actionLabel="Přidat transakci"
+  email="dev@coffra.local"
+  renderLink={({ children, ...link }) => <a {...link}>{children}</a>}
+>
+  <main />
+</Navigation>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Wide} />
+
+<Stories of={stories} includePrimary={false} />

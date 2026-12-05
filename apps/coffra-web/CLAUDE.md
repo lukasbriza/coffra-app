@@ -37,7 +37,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts` |
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
-| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider` |
+| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component) |
 | `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
@@ -92,6 +92,10 @@ Rules:
   `next.config.mjs` → `transpilePackages` so it transpiles correctly. The design packages and `coffra-logic`
   (`coffra-components`, `coffra-logic`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
 - The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
+- **Page frame:** a screen returns a `PageBand` and a `PageContent` (`@/layout/page-frame`) as siblings; they and the
+  parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `band`, `content` and `tabs`. Error and
+  not-found pages use `PageContent` too. Keep `page-frame` and `app-frame` apart: a barrel with both would pull
+  `server-only` into the client error boundary.
 
 ## API client
 
@@ -102,6 +106,8 @@ Rules:
 - **Server only.** The files in `src/lib/api` start with `import 'server-only'`; importing them from a client
   component fails the build. Call them in a server component and pass the result down as props.
   The browser has neither `API_BASE_URL` nor a token, and `coffra-be` needs no CORS origin for the web.
+- A layout must not throw on a failed call (the `error.tsx` of its segment does not catch it): `loadCurrentUser` returns
+  `undefined` instead.
 - **The session is `src/lib/session`.** `getAccessToken(): Promise<string | undefined>` is the one place that knows the
   token; `getApi()` calls it in an `onRequest` middleware on every request (no token: no header, the API answers 401).
   Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
