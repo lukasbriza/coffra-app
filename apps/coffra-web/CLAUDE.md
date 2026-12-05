@@ -42,7 +42,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 | `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
-| `src/shared/` | shared types |
+| `src/shared/` | shared types; `utils/` holds helpers shared across features, one function per file, through the barrel; `context/<name>/` holds every React context: `<name>-context.tsx` (`createContext` and the `<Name>Context` component that provides the value, in one file; the raw object is `<Name>ValueContext`), `use-<name>-context.ts` (`use<Name>Context`), `<name>-context.types.ts`, `index.ts` |
 
 Rules:
 
@@ -113,8 +113,12 @@ Rules:
   Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
   and nothing else. Never read the token anywhere else.
 - **The dashboard** (`src/modules/dashboard`) reads `?period=` on the server and renders a panel for every currency.
-  `SelectedCurrency` (client) shows the panel of `?currency=`. Change the currency with `window.history.replaceState`,
-  not with the router: a navigation runs the page and calls the API again. Format and translate on the server, so
+  `SelectedCurrency` (client) shows the panel of `?currency=`. `CurrencySwitch` changes it with
+  `window.history.replaceState`, not with the router: a navigation runs the page and calls the API again. Such a
+  rewrite during a pending navigation cancels it (seen in a browser), so the switch ignores clicks while `isPending`.
+  `PeriodSwitch` navigates through `PeriodNavigationContext` (`router.replace` in a transition); its `isPending` marks the band
+  and the content `aria-busy`. The switch takes the selected period from the server, never from `useSearchParams`: on
+  a repeated `?period=` the client would read another one than the server. Format and translate on the server, so
   Node and the browser cannot print different text.
 - `getApi()` creates the client on first use, so `next build` (which imports page modules) reads no
   env and builds without `API_BASE_URL`.

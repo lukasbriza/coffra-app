@@ -1,13 +1,17 @@
 import { Amount } from '@lukasbriza/coffra-components'
-import { buildDashboardView, parsePeriod } from '@lukasbriza/coffra-logic'
+import { buildDashboardView, parsePeriod, PERIODS } from '@lukasbriza/coffra-logic'
 import type { Metadata } from 'next'
 
 import { getScopedI18n } from '@/i18n/server'
-import { PageBand, PageContent } from '@/layout/page-frame'
 import { loadDashboard } from '@/lib/api'
+import { PeriodNavigationContext } from '@/shared/context/period-navigation'
 import type { WebPage, WebSearchPageProps } from '@/shared/types'
 
+import { BusyPageBand } from './components/busy-page-band'
+import { BusyPageContent } from './components/busy-page-content'
+import { CurrencySwitch } from './components/currency-switch'
 import { PageHeader } from './components/page-header'
+import { PeriodSwitch } from './components/period-switch'
 import { SelectedCurrency } from './components/selected-currency'
 import { toNetAmountProps } from './utils'
 
@@ -26,18 +30,20 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 /**
  * The dashboard at the locale root (`/[locale]?period=&currency=`). It loads the totals of the period on the server and
- * renders a panel for every currency; the client shows the one in the URL. Only the header and the net amount in the
- * band for now, the content below it is empty.
+ * renders a panel for every currency; the client shows the one in the URL. A change of the period navigates, a change
+ * of the currency stays on the client. Only the header and the net amount in the band for now, the content below it is
+ * empty.
  *
  * @returns The page.
  * @throws {Error} When the API refuses the request.
  */
 export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searchParams }) => {
-  const [{ locale }, { period }] = await Promise.all([params, searchParams])
+  const [{ locale }, query] = await Promise.all([params, searchParams])
+  const period = parsePeriod(query.period)
   const [t, navigation, dashboard] = await Promise.all([
     getScopedI18n('dashboard'),
     getScopedI18n('navigation'),
-    loadDashboard(parsePeriod(period)),
+    loadDashboard(period),
   ])
 
   const panels = dashboard.currencies
@@ -45,13 +51,18 @@ export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searc
     .filter((view) => view.kind === 'totals')
     .map((view) => ({ currency: view.currency, content: <Amount {...toNetAmountProps(view, locale)} /> }))
 
+  const periodOptions = PERIODS.map((value) => ({ value, label: t(`period.${value}`) }))
+
   return (
-    <>
-      <PageBand>
-        <PageHeader actionLabel={navigation('addTransaction')} title={t('title')} />
+    <PeriodNavigationContext>
+      <BusyPageBand>
+        <PageHeader actionLabel={navigation('addTransaction')} title={t('title')}>
+          <CurrencySwitch currencies={panels.map(({ currency }) => currency)} label={t('controls.currency')} />
+          <PeriodSwitch label={t('controls.period')} options={periodOptions} value={period} />
+        </PageHeader>
         <SelectedCurrency panels={panels} />
-      </PageBand>
-      <PageContent />
-    </>
+      </BusyPageBand>
+      <BusyPageContent />
+    </PeriodNavigationContext>
   )
 }

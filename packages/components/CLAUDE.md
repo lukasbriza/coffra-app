@@ -43,13 +43,14 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
 
 ## Components
 
-| Component       | Design entry   | Props                                                                                                 |
-| --------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| `Amount`        | Amount         | `children` (formatted text), `tone` (`plain` / `positive` / `negative`), `surface` (`light` / `band`) |
-| `Icon`          | Icon tile      | `name` (paths in `src/icon/constants.ts`)                                                             |
-| `IconTile`      | Icon tile      | `children` (one `Icon`), `shape` (`square` / `round`), `tone` (`sunken` / `band` / `accent` / `none`) |
-| `PrimaryAction` | Primary action | `children` (the verb); a disabled link without `href` until there is a transactions screen            |
-| `Navigation`    | Navigation     | `label`, `groupLabel`, `items`, `actionLabel`, `email`, `renderLink`, `children` (the screen)         |
+| Component          | Design entry      | Props                                                                                                  |
+| ------------------ | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `Amount`           | Amount            | `children` (formatted text), `tone` (`plain` / `positive` / `negative`), `surface` (`light` / `band`)  |
+| `Icon`             | Icon tile         | `name` (paths in `src/icon/constants.ts`)                                                              |
+| `IconTile`         | Icon tile         | `children` (one `Icon`), `shape` (`square` / `round`), `tone` (`sunken` / `band` / `accent` / `none`)  |
+| `PrimaryAction`    | Primary action    | `children` (the verb); a disabled link without `href` until there is a transactions screen             |
+| `Navigation`       | Navigation        | `label`, `groupLabel`, `items`, `actionLabel`, `email`, `renderLink`, `children` (the screen)          |
+| `SegmentedControl` | Segmented control | `label`, `options`, `value`, `onChange`, `grow` (rest of the row on a narrow screen); on the dark band |
 
 `Navigation` renders the sidebar, the top bar, its `children` and the tab bar as siblings. The page grid is the app's;
 the parts place themselves by the grid areas `nav`, `top` and `tabs`. `renderLink` is a function, so a Next app passes

@@ -20,12 +20,13 @@ export const Title = styled('h1')(({ theme }) => ({
   [narrowDown(theme)]: visuallyHidden,
 }))
 
-/** The controls of the screen. */
+/** The controls of the screen. On a narrow screen they take the whole row; what does not fit wraps below. */
 export const Controls = styled('div')(({ theme }) => ({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: theme.spacing(3),
+  [narrowDown(theme)]: { width: '100%', gap: theme.spacing(2) },
 }))
 
 /** The primary action of the wide layout; the compact one has it in the top bar. */

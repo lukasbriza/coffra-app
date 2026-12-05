@@ -1,0 +1,34 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './segmented-control.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+Picks one value from a short closed list: the currency of the page, the period of a summary. It sits on the dark band
+and is controlled: the selection moves only when `value` changes.
+
+### Usage
+
+<Source language="tsx" code={`import { SegmentedControl } from '@lukasbriza/coffra-components'
+
+<SegmentedControl
+  grow
+  label="Období"
+  options={[
+    { value: '3m', label: '3 měsíce' },
+    { value: '6m', label: '6 měsíců' },
+  ]}
+  value={period}
+  onChange={changePeriod}
+/>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Default} />
+
+<Stories of={stories} includePrimary={false} />

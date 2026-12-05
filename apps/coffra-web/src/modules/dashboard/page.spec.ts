@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { Dashboard, Period } from '@lukasbriza/coffra-logic'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -16,7 +16,11 @@ const { loadDashboard, query } = vi.hoisted(() => ({
 
 vi.mock('@/lib/api', () => ({ loadDashboard }))
 vi.mock('@/i18n/server', () => ({ getScopedI18n: () => Promise.resolve((key: string) => key) }))
-vi.mock('next/navigation', () => ({ useSearchParams: () => query.current }))
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/cs',
+  useRouter: () => ({ replace: vi.fn() }),
+  useSearchParams: () => query.current,
+}))
 
 // `NextPage` also allows a class, so the type of the page cannot be called.
 const callPage = DashboardPage as (props: WebSearchPageProps) => Promise<ReactElement>
@@ -40,6 +44,10 @@ const openPage = async (search = '') => {
   })
   render(page)
 }
+
+const getSwitch = (name: string) => screen.getByRole('group', { name })
+
+const getPressed = (name: string) => within(getSwitch(name)).getByRole('button', { pressed: true })
 
 describe('DashboardPage', () => {
   beforeEach(() => {
@@ -72,6 +80,27 @@ describe('DashboardPage', () => {
     expect(screen.getAllByText(/Kč|€/)).toHaveLength(1)
   })
 
+  it.each([
+    ['', 'CZK', 'period.6m'],
+    ['currency=EUR&period=3m', 'EUR', 'period.3m'],
+    ['currency=XXX&period=2y', 'CZK', 'period.6m'],
+    ['currency=eur&period=1y', 'CZK', 'period.1y'],
+    ['period=3m&period=1y', 'CZK', 'period.6m'],
+  ])('presses the segments of "%s": %s, %s', async (search, currency, period) => {
+    await openPage(search)
+
+    expect(getPressed('controls.currency')).toHaveTextContent(currency)
+    expect(getPressed('controls.period')).toHaveTextContent(period)
+  })
+
+  it('keeps the currency switch with a single currency', async () => {
+    loadDashboard.mockResolvedValue({ ...dashboardAnswer, currencies: dashboardAnswer.currencies.slice(0, 1) })
+
+    await openPage()
+
+    expect(within(getSwitch('controls.currency')).getAllByRole('button')).toHaveLength(1)
+  })
+
   it('puts the title and the primary action above the main content', async () => {
     await openPage()
 
@@ -87,5 +116,7 @@ describe('DashboardPage', () => {
     await openPage()
 
     expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
+    expect(getSwitch('controls.period')).toBeInTheDocument()
   })
 })
