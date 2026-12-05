@@ -35,8 +35,9 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
   - `<component>.types.ts` — props and value types, JSDoc `@property` per prop;
   - `index.ts` — exports the component and `export type *` of its types.
 - `src/index.ts` — the barrel, the public API. Consumers never deep-import.
-- `'use client'` only on a component with interaction (`SegmentedControl`). The others render on the server; keep it
-  that way. `Navigation` takes a function (`renderLink`), so a Next app renders it from a client component.
+- `'use client'` only on a component with interaction (`SegmentedControl`, the layer of month buttons inside
+  `MonthTrend`). The others render on the server; keep it that way. `Navigation` takes a function (`renderLink`), so a
+  Next app renders it from a client component.
 - A spec sits next to the file it tests (`src/<component>/<component>.spec.tsx`); there is no `test/` folder.
   `vitest.setup.ts` registers jest-dom and the cleanup. `tsconfig.build.json` keeps specs out of `dist/`.
 - `stories/<component>/` — `<component>.stories.tsx` (`.stories.ts` without JSX) with `satisfies Meta<typeof X>` and fixture data from the design
@@ -57,13 +58,14 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
 | `Verdict`          | Verdict           | `text`, `amount` (`value`, `unit`, `tone`), `caption`, `children` (the sum); on the dark band                            |
 | `Sum`              | Sum               | `income`, `expense`, `investable` (`name`, `caption`, `value`; `null` share prints `—`); on the band                     |
 | `RingCard`         | Ring chart        | `title`, `caption`, `total`, `chart` (`label`, `centre`, `slices`; `null` empty side), `emptyText`; on the band          |
+| `MonthTrend`       | Month trend       | `title`, `caption`, `names`, `chart` (`label`, `axis`, `income`, `expense`, `months`), `note`; a light card              |
 
 `Navigation` renders the sidebar, the top bar, its `children` and the tab bar as siblings. The page grid is the app's;
 the parts place themselves by the grid areas `nav`, `top` and `tabs`. `renderLink` is a function, so a Next app passes
 it from a client component.
 
 `RingCard` takes the paths of its slices drawn to `RING_SIZE` with the centre at `0 0`; `SERIES_COLORS` are the colours
-of the ranked slices. The app reads both from here.
+of the ranked slices. The app reads both from here. `MonthTrend` takes its paths drawn to `TREND_SIZE`.
 
 ## Don't touch
 

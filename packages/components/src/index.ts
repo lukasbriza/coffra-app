@@ -1,6 +1,7 @@
 export * from './amount/index'
 export * from './icon/index'
 export * from './icon-tile/index'
+export * from './month-trend/index'
 export * from './navigation/index'
 export * from './primary-action/index'
 export * from './ring-card/index'

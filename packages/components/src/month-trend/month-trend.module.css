@@ -1,0 +1,270 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+}
+
+.caption {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.legend {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  font-weight: var(--font-weight-regular);
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: var(--size-key);
+  height: var(--size-key);
+  border-radius: var(--radius-sm);
+}
+
+.swatch[data-mark='income'] {
+  width: var(--space-4);
+  height: var(--border-width-line);
+  border-radius: var(--radius-full);
+  background: var(--color-chart-income);
+}
+
+.swatch[data-mark='expense'] {
+  outline: var(--border-width-line) solid var(--color-chart-expense);
+  outline-offset: calc(var(--border-width-line) * -1);
+  background: var(--color-chart-expense-area);
+}
+
+.swatch[data-mark='net'] {
+  background: var(--color-chart-gain-area);
+}
+
+/* Half gain, half loss: the period has a month that spent more than it earned. */
+.swatch[data-mark='net'][data-loss] {
+  background: linear-gradient(90deg, var(--color-chart-gain-area) 50%, var(--color-chart-loss-area) 50%);
+}
+
+.chart {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* The axis is text, so it never stretches with the drawing. Its labels centre on the grid lines. */
+.axis {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(var(--size-trend) + var(--line-height-caption));
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.plot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  padding: calc(var(--line-height-caption) / 2) 0;
+}
+
+.drawing {
+  overflow: visible;
+  width: 100%;
+  height: var(--size-trend);
+}
+
+.grid {
+  fill: none;
+  stroke: var(--color-chart-grid);
+  stroke-width: var(--border-width-rule);
+}
+
+.expenseArea {
+  fill: var(--color-chart-expense-area);
+}
+
+.gainArea {
+  fill: var(--color-chart-gain-area);
+}
+
+.lossArea {
+  fill: var(--color-chart-loss-area);
+}
+
+.incomeLine,
+.expenseLine {
+  fill: none;
+  stroke-width: var(--border-width-line);
+  stroke-linecap: round;
+}
+
+.incomeLine {
+  stroke: var(--color-chart-income);
+}
+
+.expenseLine {
+  stroke: var(--color-chart-expense);
+}
+
+/* The buttons of the months over the drawing. */
+.months {
+  position: absolute;
+  inset: calc(var(--line-height-caption) / 2) 0;
+  display: flex;
+}
+
+/*
+ * A button covers the part of the plot that is nearest to its month. The outer two are half as wide, so the point of a
+ * month is in the middle of its button, and at the outer edge of the first and the last one.
+ */
+.zone {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+
+.zone:first-child,
+.zone:last-child {
+  flex-grow: 0.5;
+}
+
+/* The line through the point of the month. */
+.zone[data-active] {
+  background: linear-gradient(var(--color-text-secondary), var(--color-text-secondary)) center /
+    var(--border-width-rule) 100% no-repeat;
+}
+
+.zone[data-active]:first-child {
+  background-position: left;
+}
+
+.zone[data-active]:last-child {
+  background-position: right;
+}
+
+/* Out of sight, still the name of its button. */
+.tooltip {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.zone[data-active] .tooltip {
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: auto;
+  height: auto;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-band-bg);
+  color: var(--color-band-text-primary);
+  text-align: left;
+  clip-path: none;
+  pointer-events: none;
+}
+
+.zone[data-active] .tooltip[data-side='start'] {
+  left: 0;
+}
+
+.zone[data-active] .tooltip[data-side='end'] {
+  right: 0;
+}
+
+.tooltipName {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+}
+
+.figure {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.labels {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+}
+
+.note {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  /* A long period has no room for every name: every second one stays, the current month among them. */
+  .labels[data-dense] > :nth-last-child(even) {
+    visibility: hidden;
+  }
+}

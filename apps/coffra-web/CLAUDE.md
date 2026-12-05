@@ -114,14 +114,14 @@ Rules:
   token; `getApi()` calls it in an `onRequest` middleware on every request (no token: no header, the API answers 401).
   Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
   and nothing else. Never read the token anywhere else.
-- **The dashboard** (`src/modules/dashboard`) reads `?period=` on the server and renders a panel for every currency.
-  `SelectedCurrency` (client) shows the panel of `?currency=`. `CurrencySwitch` changes it with
-  `window.history.replaceState`, not with the router: a navigation runs the page and calls the API again. Such a
-  rewrite during a pending navigation cancels it (seen in a browser), so the switch ignores clicks while `isPending`.
-  `PeriodSwitch` navigates through `PeriodNavigationContext` (`router.replace` in a transition); its `isPending` marks the band
-  and the content `aria-busy`. The switch takes the selected period from the server, never from `useSearchParams`: on
-  a repeated `?period=` the client would read another one than the server. Format and translate on the server, so
-  Node and the browser cannot print different text.
+- **The dashboard** (`src/modules/dashboard`) reads `?period=` on the server and renders for every currency a panel of
+  the band and one of the content below it. A `SelectedCurrency` (client) in each shows the panel of `?currency=`.
+  `CurrencySwitch` changes it with `window.history.replaceState`, not with the router: a navigation runs the page and
+  calls the API again. Such a rewrite during a pending navigation cancels it (seen in a browser), so the switch ignores
+  clicks while `isPending`. `PeriodSwitch` navigates through `PeriodNavigationContext` (`router.replace` in a
+  transition); its `isPending` marks the band and the content `aria-busy`. The switch takes the selected period from the
+  server, never from `useSearchParams`: on a repeated `?period=` the client would read another one than the server.
+  Format and translate on the server, so Node and the browser cannot print different text.
 - `getApi()` creates the client on first use, so `next build` (which imports page modules) reads no
   env and builds without `API_BASE_URL`.
 - **Deviation from the `coding-conventions` skill** (`references/nextjs.md`) and the template: no

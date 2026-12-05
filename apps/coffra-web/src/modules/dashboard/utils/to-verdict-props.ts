@@ -6,6 +6,8 @@ import { formatDateRange, formatMoneyParts } from '@/lib/format'
 
 import type { DashboardTranslate } from '../types'
 
+import { toAmountTone } from './to-amount-tone'
+
 /**
  * Turns the answer of the dashboard into the props of `Verdict`.
  *
@@ -22,7 +24,7 @@ export const toVerdictProps = (
   text: t(`verdict.${verdict.netSign}`),
   amount: {
     ...formatMoneyParts(locale, verdict.net, currency, { signed: true }),
-    tone: verdict.netSign === 'zero' ? 'plain' : verdict.netSign,
+    tone: toAmountTone(verdict.netSign),
   },
   caption: t('verdict.net', { period: t(`forPeriod.${period}`), range: formatDateRange(locale, from, to) }),
 })

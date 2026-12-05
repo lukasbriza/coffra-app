@@ -79,7 +79,8 @@ describe('DashboardPage', () => {
     expect(screen.getByText(net)).toBeInTheDocument()
     expect(screen.getByText(unit)).toBeInTheDocument()
     expect(screen.queryByText(new RegExp(other))).not.toBeInTheDocument()
-    expect(screen.getAllByRole('region')).toHaveLength(1)
+    // The verdict and the trend.
+    expect(screen.getAllByRole('region')).toHaveLength(2)
   })
 
   it('answers in words with the terms behind the net', async () => {
@@ -119,6 +120,21 @@ describe('DashboardPage', () => {
   })
 
   it.each([
+    ['', 'CZK', '30 878,00 Kč'],
+    ['currency=EUR', 'EUR', '-120,00 €'],
+  ])('shows below the band the months of "%s": %s', async (search, currency, figure) => {
+    await openPage(search)
+
+    const trend = within(screen.getByRole('main')).getByRole('region', { name: 'trend.title' })
+    const months = within(trend).getAllByRole('button')
+
+    expect(months).toHaveLength(6)
+    expect(months[5]).toHaveTextContent(figure)
+    expect(within(trend).getByRole('img')).toHaveAccessibleName('trend.label')
+    expect(trend).toHaveTextContent(currency === 'CZK' ? 'Kč' : '€')
+  })
+
+  it.each([
     ['', 'CZK', 'period.6m'],
     ['currency=EUR&period=3m', 'EUR', 'period.3m'],
     ['currency=XXX&period=2y', 'CZK', 'period.6m'],
@@ -145,7 +161,7 @@ describe('DashboardPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
     expect(screen.getByText('window')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'addTransaction' })).toHaveAttribute('aria-disabled', 'true')
-    expect(screen.getByRole('main')).toHaveTextContent(/^$/)
+    expect(screen.getByRole('main')).not.toHaveTextContent('addTransaction')
   })
 
   it('shows the window and no amount when no currency has a transaction', async () => {
@@ -156,6 +172,7 @@ describe('DashboardPage', () => {
     expect(screen.getByText('window')).toBeInTheDocument()
     expect(screen.queryByRole('region')).not.toBeInTheDocument()
     expect(screen.queryByRole('article')).not.toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveTextContent(/^$/)
     expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
     expect(getSwitch('controls.period')).toBeInTheDocument()
