@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // `server-only` throws outside a React Server Components build; the tests import server modules directly.
-      'server-only': path.join(import.meta.dirname, 'test/support/server-only.ts'),
+      'server-only': path.join(import.meta.dirname, 'node_modules/server-only/empty.js'),
       '@': path.join(import.meta.dirname, 'src'),
     },
   },
@@ -16,7 +16,7 @@ export default defineConfig({
     // Node by default (env, API client, instrumentation). A component spec opts into jsdom with
     // `// @vitest-environment jsdom` on its first line.
     environment: 'node',
-    include: ['test/**/*.spec.{ts,tsx}'],
-    setupFiles: ['test/setup.ts'],
+    include: ['src/**/*.spec.{ts,tsx}'],
+    setupFiles: ['vitest.setup.ts'],
   },
 })

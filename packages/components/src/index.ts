@@ -1,1 +1,5 @@
 export * from './amount/index'
+export * from './icon/index'
+export * from './icon-tile/index'
+export * from './navigation/index'
+export * from './primary-action/index'

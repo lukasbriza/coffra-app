@@ -2,5 +2,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": { "noEmit": false, "outDir": "./dist", "rootDir": "./src" },
   "include": ["./src"],
+  "exclude": ["./src/**/*.spec.ts", "./src/**/*.spec.tsx"],
   "references": []
 }

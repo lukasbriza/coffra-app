@@ -7,7 +7,8 @@ Framework-free business logic of the Coffra screens, shared by the web and the f
 
 - **Pure TypeScript** built as a library (`tsc --build` → `dist/`, ESM). Tests: vitest (`pnpm test`,
   `test/**/*.spec.ts`, node environment, mirrors `src/`).
-- The only dependency is `@lukasbriza/coffra-api`, and only for types (`import type`). No runtime dependency.
+- `@lukasbriza/coffra-api` is a dependency only for types (`import type`). The one runtime dependency is `d3-shape`
+  (`charts/`): it computes SVG paths and needs no DOM.
 - `tsconfig.json` has `lib: ["ES2022"]` (no DOM) and `types: ["node"]` for the specs only. `tsconfig.build.json` has
   `types: []`, so `process`, `Buffer` and `node:*` in `src/` fail the build. TypeScript does **not** catch `Intl`
   (it is in `lib.es5`); only lint does.
@@ -46,10 +47,13 @@ Framework-free business logic of the Coffra screens, shared by the web and the f
 - `test/<area>/<function>.spec.ts` mirrors `src/`.
 - Areas today:
   - `period/` — `PERIODS`, `DEFAULT_PERIOD`, `parsePeriod`.
-  - `money/` — `parseAmount`, `formatAmount`, `addAmounts`, `compareAmounts`, `shareOf`.
-  - `dashboard/` — `shareOfIncomeLeft`, `ringSlices`, `categoryShares`, `topSpendingCategory`. `rankCategories` and
-    `toCategoryRef` are internal: they are not in the area's `index.ts`.
-- Next: the dashboard view-model, `charts/`.
+  - `money/` — `parseAmount`, `formatAmount`, `addAmounts`, `compareAmounts`, `shareOf`, `signOf`.
+  - `dashboard/` — `buildDashboardView` (the view-model, made of the rest), `pickCurrency`, `shareOfIncomeLeft`,
+    `ringSlices`, `categoryShares`, `topCategory`. `rankCategories` and `toCategoryRef` are internal: they are not in the
+    area's `index.ts`.
+  - `charts/` — `ringGeometry`, `trendAxis`, `trendCurve`: SVG path strings from `d3-shape`, for `<path>` and
+    `react-native-svg` alike. A ring is centred at `0 0`. The app clips the trend areas into gain and loss (see
+    `TrendCurve`). Only here an amount becomes a `number`, for a coordinate.
 
 ## Amounts and shares
 

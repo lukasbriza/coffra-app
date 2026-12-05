@@ -11,7 +11,7 @@ covers only what is specific to a Next.js app.
   (`src/layout/registry`); components from `@lukasbriza/coffra-components`.
 - Forms: `react-hook-form` + `yup` (`@hookform/resolvers`).
 - API: **`@lukasbriza/coffra-api`** (the contract of `apps/coffra-be`), bound once on the server in
-  `src/lib/api.ts` (`getApi()`). The browser never calls the API.
+  `src/lib/api` (`getApi()`). The browser never calls the API.
 - Logic: **`@lukasbriza/coffra-logic`** (`packages/logic`, shared with the mobile app) holds amounts, shares, ring
   slices, period and currency choice, the view-model and chart geometry. It has no React, DOM, `Intl` or texts: the app
   formats and translates (see its `CLAUDE.md`). Never put that arithmetic in `src/` here.
@@ -20,8 +20,9 @@ covers only what is specific to a Next.js app.
   **Zustand** (SSR-safe provider, `src/stores`) for shared client UI state.
 - Env: server-only vars (`API_BASE_URL`) validated in `src/lib/env` and at server start
   (`src/instrumentation.ts`); public `NEXT_PUBLIC_*` vars read via `process.env` (inlined at build time).
-- Tests: vitest (`pnpm test`, `test/**/*.spec.{ts,tsx}`, mirrors `src/`), node environment; a component spec opts into jsdom
-  with `// @vitest-environment jsdom`. `server-only` is replaced by an empty module (`vitest.config.mjs`). `pnpm ts` is
+- Tests: vitest (`pnpm test`). A spec sits next to the file it tests (`page.tsx` → `page.spec.ts`), and so does a
+  fixture (`*.fixture.ts`, imported only by specs); there is no `test/` folder. Node environment; a component spec opts into jsdom
+  with `// @vitest-environment jsdom`. `server-only` is replaced by its own empty module (`vitest.config.mjs`). `pnpm ts` is
   `tsc --noEmit`.
 - Dev: this app runs on port **3001**; `coffra-be` runs locally on 3000 and the web calls it.
 
@@ -36,8 +37,8 @@ implementation in a module. No logic lives in `app/`.
 | `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts` |
 | `src/components/` | components shared across features (add when the first shared one appears) |
 | `src/hooks/` | hooks shared across features |
-| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider` |
-| `src/lib/` | `api.ts` (`getApi()`: `@lukasbriza/coffra-api` bound to `API_BASE_URL`, adds the Bearer header, `server-only`), `env/` (server env, validated), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
+| `src/layout/` | root/web layouts, `fonts.ts` (Urbanist) + emotion SSR `registry/`; wraps the app in `ThemeProvider`, `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component) |
+| `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 | `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
@@ -67,7 +68,13 @@ Rules:
   `prefixDefault: true`). Locale routing runs in `src/proxy.ts` (Next 16's `proxy` convention,
   formerly `middleware`; nodejs runtime, no edge).
 - Add a locale: extend `Locale` + `i18nConfig.locales` and add `src/i18n/locales/<x>.ts`.
-- Translation dictionaries are typed from the locale files — keep keys in sync.
+- `cs.ts` is the source of the keys: every other dictionary ends with `as const satisfies Dictionary<typeof cs>`
+  (`locales/types.ts`), so `pnpm ts` fails on a missing or extra key. `locales.spec.ts` checks that a text takes the
+  same `{parameters}` in every language.
+- Format amounts, shares and dates with `@/lib/format`, never with `Intl` in a module. `en` formats as `en-GB`. An
+  amount goes to `Intl` as the decimal string of the API, never through a `number`.
+- The markers of the view model (`kind: 'uncategorized'`, `kind: 'other'`) get their words in the module
+  (`toCategoryName` of the dashboard).
 
 ## Styling (MUI + emotion SSR)
 
@@ -85,19 +92,30 @@ Rules:
   `next.config.mjs` → `transpilePackages` so it transpiles correctly. The design packages and `coffra-logic`
   (`coffra-components`, `coffra-logic`, `coffra-styles`, `coffra-theme`, `coffra-tokens`) are there.
 - The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
+- **Page frame:** a screen returns a `PageBand` and a `PageContent` (`@/layout/page-frame`) as siblings; they and the
+  parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `band`, `content` and `tabs`. Error and
+  not-found pages use `PageContent` too. Keep `page-frame` and `app-frame` apart: a barrel with both would pull
+  `server-only` into the client error boundary.
 
 ## API client
 
 - The typed client comes from **`@lukasbriza/coffra-api`** (schema lives there, see
   `packages/api/CLAUDE.md`), not from the template's API package (Cat Facts schema).
-- **Server only.** `src/lib/api.ts` starts with `import 'server-only'`; importing it from a client
-  component fails the build. Call `getApi().fetchClient` in a server component and pass the result
-  down as props. The browser has neither `API_BASE_URL` nor a token, and `coffra-be` needs no CORS
-  origin for the web.
+- **Every call of the API lives in `src/lib/api`**, one function per endpoint (`loadDashboard`). Pages and layouts import
+  that function from `@/lib/api`; only the functions there use `getApi().fetchClient`, so the barrel does not export it.
+- **Server only.** The files in `src/lib/api` start with `import 'server-only'`; importing them from a client
+  component fails the build. Call them in a server component and pass the result down as props.
+  The browser has neither `API_BASE_URL` nor a token, and `coffra-be` needs no CORS origin for the web.
+- A layout must not throw on a failed call (the `error.tsx` of its segment does not catch it): `loadCurrentUser` returns
+  `undefined` instead.
 - **The session is `src/lib/session`.** `getAccessToken(): Promise<string | undefined>` is the one place that knows the
   token; `getApi()` calls it in an `onRequest` middleware on every request (no token: no header, the API answers 401).
   Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
   and nothing else. Never read the token anywhere else.
+- **The dashboard** (`src/modules/dashboard`) reads `?period=` on the server and renders a panel for every currency.
+  `SelectedCurrency` (client) shows the panel of `?currency=`. Change the currency with `window.history.replaceState`,
+  not with the router: a navigation runs the page and calls the API again. Format and translate on the server, so
+  Node and the browser cannot print different text.
 - `getApi()` creates the client on first use, so `next build` (which imports page modules) reads no
   env and builds without `API_BASE_URL`.
 - **Deviation from the `coding-conventions` skill** (`references/nextjs.md`) and the template: no

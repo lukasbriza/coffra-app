@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3001",
+    "dev:local": "node scripts/dev-local.mjs",
     "build": "next build",
     "lint": "eslint --cache .",
     "lint:fix": "pnpm run lint --fix",
@@ -21,7 +22,9 @@
     "@lukasbriza/coffra-api": "workspace:*",
     "@lukasbriza/coffra-components": "workspace:*",
     "@lukasbriza/coffra-logic": "workspace:*",
+    "@lukasbriza/coffra-styles": "workspace:*",
     "@lukasbriza/coffra-theme": "workspace:*",
+    "@mui/utils": "9.2.0",
     "@tanstack/react-query": "5.101.2",
     "@tanstack/react-query-devtools": "5.101.2",
     "next": "16.2.10",
