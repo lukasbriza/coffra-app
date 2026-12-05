@@ -20,8 +20,9 @@ covers only what is specific to a Next.js app.
   **Zustand** (SSR-safe provider, `src/stores`) for shared client UI state.
 - Env: server-only vars (`API_BASE_URL`) validated in `src/lib/env` and at server start
   (`src/instrumentation.ts`); public `NEXT_PUBLIC_*` vars read via `process.env` (inlined at build time).
-- Tests: vitest (`pnpm test`). A spec sits next to the file it tests (`page.tsx` → `page.spec.ts`), and so does a
-  fixture (`*.fixture.ts`, imported only by specs); there is no `test/` folder. Node environment; a component spec opts into jsdom
+- Tests: vitest (`pnpm test`). A spec sits next to the file it tests (`page.tsx` → `page.spec.ts`); there is no `test/`
+  folder. Test data and stand-ins are in `src/mocks` (`*.fixture.ts`, imported only by specs and by each other, through
+  `@/mocks/…`). Node environment; a component spec opts into jsdom
   with `// @vitest-environment jsdom`. `server-only` is replaced by its own empty module (`vitest.config.mjs`). `pnpm ts` is
   `tsc --noEmit`.
 - Dev: this app runs on port **3001**; `coffra-be` runs locally on 3000 and the web calls it.
@@ -40,6 +41,7 @@ implementation in a module. No logic lives in `app/`.
 | `src/layout/` | root/web layouts and `fonts.ts` (Urbanist); the root layout imports the global stylesheets of the theme, the web layout wraps the app in `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component) |
 | `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
 | `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
+| `src/mocks/` | fixtures of the specs, one `<name>.fixture.ts` per subject, no barrel; production code never imports them |
 | `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 | `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
 | `src/shared/` | shared types; `utils/` holds helpers shared across features, one function per file, through the barrel; `context/<name>/` holds every React context: `<name>-context.tsx` (`createContext` and the `<Name>Context` component that provides the value, in one file; the raw object is `<Name>ValueContext`), `use-<name>-context.ts` (`use<Name>Context`), `<name>-context.types.ts`, `index.ts` |

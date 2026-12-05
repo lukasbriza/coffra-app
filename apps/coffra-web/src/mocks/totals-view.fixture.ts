@@ -1,6 +1,6 @@
 import { buildDashboardView, type Dashboard, type TotalsDashboardView } from '@lukasbriza/coffra-logic'
 
-import { dashboardAnswer } from '@/lib/api/dashboard-answer.fixture'
+import { dashboardAnswer } from '@/mocks/dashboard-answer.fixture'
 
 /**
  * Builds the view of one currency of an answer.

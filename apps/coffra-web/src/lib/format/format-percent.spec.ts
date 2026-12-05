@@ -14,6 +14,15 @@ describe('formatPercent', () => {
     expect(formatPercent('cs', permille)).toBe(text)
   })
 
+  it.each([
+    [1000, '100 %'],
+    [500, '50 %'],
+    [658, '65,8 %'],
+    [0, '0 %'],
+  ])('leaves a zero decimal place of %i tenths of a percent out on request', (permille, text) => {
+    expect(formatPercent('cs', permille, { trimZero: true })).toBe(text)
+  })
+
   it('prints a share in English', () => {
     expect(formatPercent('en', 509)).toBe('50.9%')
   })

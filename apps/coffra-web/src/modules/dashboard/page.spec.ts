@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { dashboardAnswer } from '@/lib/api/dashboard-answer.fixture'
+import { dashboardAnswer } from '@/mocks/dashboard-answer.fixture'
 import type { WebSearchPageProps } from '@/shared/types'
 
 import { DashboardPage } from './page'
@@ -94,6 +94,31 @@ describe('DashboardPage', () => {
   })
 
   it.each([
+    ['', 'Bydlení', 'Cestování'],
+    ['currency=EUR', 'Cestování', 'Bydlení'],
+  ])('splits expense and then income of "%s" into rings', async (search, category, other) => {
+    await openPage(search)
+
+    const [expense, income, ...rest] = screen.getAllByRole('article')
+
+    expect(rest).toEqual([])
+    expect(expense).toHaveAccessibleName('ring.title.expense')
+    expect(expense).toHaveTextContent(category)
+    expect(income).toHaveAccessibleName('ring.title.income')
+    expect(screen.queryByText(other)).not.toBeInTheDocument()
+  })
+
+  it('draws no ring for a side without an amount', async () => {
+    await openPage('currency=EUR')
+
+    const [expense, income] = screen.getAllByRole('article')
+
+    expect(within(expense).getByRole('img')).toBeInTheDocument()
+    expect(within(income).queryByRole('img')).not.toBeInTheDocument()
+    expect(income).toHaveTextContent('ring.empty.income')
+  })
+
+  it.each([
     ['', 'CZK', 'period.6m'],
     ['currency=EUR&period=3m', 'EUR', 'period.3m'],
     ['currency=XXX&period=2y', 'CZK', 'period.6m'],
@@ -130,6 +155,7 @@ describe('DashboardPage', () => {
 
     expect(screen.getByText('window')).toBeInTheDocument()
     expect(screen.queryByRole('region')).not.toBeInTheDocument()
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
     expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
     expect(getSwitch('controls.period')).toBeInTheDocument()

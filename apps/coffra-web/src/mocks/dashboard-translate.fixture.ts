@@ -1,8 +1,7 @@
 import type { Locale } from '@/i18n/config'
 import cs from '@/i18n/locales/cs'
 import en from '@/i18n/locales/en'
-
-import type { DashboardTranslate } from '../types'
+import type { DashboardTranslate } from '@/modules/dashboard/types'
 
 const DICTIONARIES = { cs: cs.dashboard, en: en.dashboard }
 

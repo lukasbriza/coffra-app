@@ -56,10 +56,14 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
 | `SegmentedControl` | Segmented control | `label`, `options`, `value`, `onChange`, `grow` (rest of the row on a narrow screen); on the dark band                   |
 | `Verdict`          | Verdict           | `text`, `amount` (`value`, `unit`, `tone`), `caption`, `children` (the sum); on the dark band                            |
 | `Sum`              | Sum               | `income`, `expense`, `investable` (`name`, `caption`, `value`; `null` share prints `—`); on the band                     |
+| `RingCard`         | Ring chart        | `title`, `caption`, `total`, `chart` (`label`, `centre`, `slices`; `null` empty side), `emptyText`; on the band          |
 
 `Navigation` renders the sidebar, the top bar, its `children` and the tab bar as siblings. The page grid is the app's;
 the parts place themselves by the grid areas `nav`, `top` and `tabs`. `renderLink` is a function, so a Next app passes
 it from a client component.
+
+`RingCard` takes the paths of its slices drawn to `RING_SIZE` with the centre at `0 0`; `SERIES_COLORS` are the colours
+of the ranked slices. The app reads both from here.
 
 ## Don't touch
 

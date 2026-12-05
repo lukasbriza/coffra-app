@@ -1,0 +1,256 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-band-surface);
+}
+
+/* The title and the total; a total too large for the row goes under the title. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+}
+
+.caption {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  color: var(--color-band-text-secondary);
+}
+
+.total {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+
+  margin: 0;
+  letter-spacing: var(--letter-spacing-snug);
+}
+
+/* What stands in place of the ring of a side without an amount. */
+.empty {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-band-text-secondary);
+}
+
+/* The ring and the legend: side by side while the legend gets its width, under each other otherwise. */
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* The drawing and the centre lie on each other. */
+.ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-ring);
+  height: var(--size-ring);
+}
+
+.drawing {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+.centre {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.centreShare {
+  composes: figure from '@lukasbriza/coffra-styles/typography.module.css';
+}
+
+/* A long name is cut so that it stays inside the hole. */
+.centreName {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  overflow: hidden;
+  max-width: calc(var(--size-ring) / 2);
+  color: var(--color-band-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex: 1 1 calc(var(--size-column) * 2 / 3);
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-regular);
+}
+
+.key {
+  flex: none;
+  width: var(--size-key);
+  height: var(--size-key);
+  border-radius: var(--radius-sm);
+  background: currentcolor;
+}
+
+.slice {
+  fill: currentcolor;
+}
+
+/* The colour of a slice and of its key. */
+.slice[data-color='1'],
+.key[data-color='1'] {
+  color: var(--color-chart-series-1);
+}
+
+.slice[data-color='2'],
+.key[data-color='2'] {
+  color: var(--color-chart-series-2);
+}
+
+.slice[data-color='3'],
+.key[data-color='3'] {
+  color: var(--color-chart-series-3);
+}
+
+.slice[data-color='4'],
+.key[data-color='4'] {
+  color: var(--color-chart-series-4);
+}
+
+.slice[data-color='5'],
+.key[data-color='5'] {
+  color: var(--color-chart-series-5);
+}
+
+.slice[data-color='other'],
+.key[data-color='other'] {
+  color: var(--color-chart-other);
+}
+
+.name {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.amount {
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+
+  color: var(--color-band-text-secondary);
+}
+
+.share {
+  composes: amount from '@lukasbriza/coffra-styles/utilities.module.css';
+
+  min-width: var(--space-12);
+  font-weight: var(--font-weight-semibold);
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  /* A wrapping column would grow as wide as the longest name in the legend instead of cutting it. */
+  .body {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+
+  .ring {
+    align-self: center;
+  }
+
+  .legend {
+    flex: none;
+  }
+}
+
+/* Two cards stay side by side on a narrow screen. The caption, the total and the amounts are in the sum above them. */
+@media (max-width: 600px) {
+  .card {
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .title {
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+  }
+
+  .caption,
+  .total {
+    display: none;
+  }
+
+  .body {
+    gap: var(--space-3);
+  }
+
+  .ring {
+    width: var(--size-ring-narrow);
+    height: var(--size-ring-narrow);
+  }
+
+  .centreShare {
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-heading);
+  }
+
+  .centreName {
+    max-width: calc(var(--size-ring-narrow) / 2);
+  }
+
+  .legend {
+    gap: 0;
+  }
+
+  .row {
+    gap: var(--space-1);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+  }
+
+  .amount {
+    display: none;
+  }
+
+  .share {
+    min-width: 0;
+  }
+}

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { translateDashboard } from './dashboard-translate.fixture'
+import { translateDashboard } from '@/mocks/dashboard-translate.fixture'
+import { czkView, totalsView } from '@/mocks/totals-view.fixture'
+
 import { toVerdictProps } from './to-verdict-props'
-import { czkView, totalsView } from './totals-view.fixture'
 
 // The formats print no-break spaces; the expected texts are written with plain ones.
 const plain = (text: string) => text.replaceAll(/\s/g, ' ')

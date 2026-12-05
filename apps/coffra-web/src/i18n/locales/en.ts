@@ -47,6 +47,10 @@ export default {
         income: 'Income by category: {slices}',
         expense: 'Expenses by category: {slices}',
       },
+      empty: {
+        income: 'No income',
+        expense: 'No expenses',
+      },
     },
     category: {
       uncategorized: 'Uncategorized',

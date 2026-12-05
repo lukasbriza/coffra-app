@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { translateDashboard } from './dashboard-translate.fixture'
+import { translateDashboard } from '@/mocks/dashboard-translate.fixture'
+
 import { toWindowCaption } from './to-window-caption'
 
 // The formats print no-break spaces; the expected texts are written with plain ones.

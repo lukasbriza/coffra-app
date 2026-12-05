@@ -44,6 +44,10 @@ export default {
         income: 'Příjmy podle kategorií: {slices}',
         expense: 'Výdaje podle kategorií: {slices}',
       },
+      empty: {
+        income: 'Žádné příjmy',
+        expense: 'Žádné výdaje',
+      },
     },
     category: {
       uncategorized: 'Bez kategorie',

@@ -1,7 +1,8 @@
 import type { Dashboard } from '@lukasbriza/coffra-logic'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { dashboardAnswer } from './dashboard-answer.fixture'
+import { dashboardAnswer } from '@/mocks/dashboard-answer.fixture'
+
 import { loadDashboard } from './load-dashboard'
 
 type ApiAnswer = { data?: Dashboard; response: Pick<Response, 'status'> }
