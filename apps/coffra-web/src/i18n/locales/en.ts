@@ -74,6 +74,7 @@ export default {
       caption: {
         income: '{period}, {currency}, share of income',
         expense: '{period}, {currency}, share of expenses and of income',
+        expenseOnly: '{period}, {currency}, share of expenses',
       },
       shareOfIncome: '{share} of income',
       shareOfExpense: '{share} of expenses',

@@ -120,46 +120,14 @@
 }
 
 .key {
-  flex: none;
-  width: var(--size-key);
-  height: var(--size-key);
-  border-radius: var(--radius-sm);
-  background: currentcolor;
+  composes: series from '@lukasbriza/coffra-styles/series.module.css';
+  composes: key from '@lukasbriza/coffra-styles/series.module.css';
 }
 
 .slice {
+  composes: series from '@lukasbriza/coffra-styles/series.module.css';
+
   fill: currentcolor;
-}
-
-/* The colour of a slice and of its key. */
-.slice[data-color='1'],
-.key[data-color='1'] {
-  color: var(--color-chart-series-1);
-}
-
-.slice[data-color='2'],
-.key[data-color='2'] {
-  color: var(--color-chart-series-2);
-}
-
-.slice[data-color='3'],
-.key[data-color='3'] {
-  color: var(--color-chart-series-3);
-}
-
-.slice[data-color='4'],
-.key[data-color='4'] {
-  color: var(--color-chart-series-4);
-}
-
-.slice[data-color='5'],
-.key[data-color='5'] {
-  color: var(--color-chart-series-5);
-}
-
-.slice[data-color='other'],
-.key[data-color='other'] {
-  color: var(--color-chart-other);
 }
 
 .name {

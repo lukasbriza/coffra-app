@@ -1,0 +1,40 @@
+/*
+ * The colours of the categories, so a ring and a list cannot disagree. An element takes `series` and says which one in
+ * `data-color`: the rank of the category from 1, or `other` for the rest. What it draws reads `currentcolor`.
+ */
+@layer base, shared;
+
+@layer shared {
+  .series[data-color='1'] {
+    color: var(--color-chart-series-1);
+  }
+
+  .series[data-color='2'] {
+    color: var(--color-chart-series-2);
+  }
+
+  .series[data-color='3'] {
+    color: var(--color-chart-series-3);
+  }
+
+  .series[data-color='4'] {
+    color: var(--color-chart-series-4);
+  }
+
+  .series[data-color='5'] {
+    color: var(--color-chart-series-5);
+  }
+
+  .series[data-color='other'] {
+    color: var(--color-chart-other);
+  }
+
+  /* The colour key beside the name of a category. */
+  .key {
+    flex: none;
+    width: var(--size-key);
+    height: var(--size-key);
+    border-radius: var(--radius-sm);
+    background: currentcolor;
+  }
+}

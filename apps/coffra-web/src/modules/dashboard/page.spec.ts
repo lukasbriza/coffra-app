@@ -79,8 +79,8 @@ describe('DashboardPage', () => {
     expect(screen.getByText(net)).toBeInTheDocument()
     expect(screen.getByText(unit)).toBeInTheDocument()
     expect(screen.queryByText(new RegExp(other))).not.toBeInTheDocument()
-    // The verdict and the trend.
-    expect(screen.getAllByRole('region')).toHaveLength(2)
+    // The verdict, the trend and the two lists.
+    expect(screen.getAllByRole('region')).toHaveLength(4)
   })
 
   it('answers in words with the terms behind the net', async () => {
@@ -132,6 +132,22 @@ describe('DashboardPage', () => {
     expect(months[5]).toHaveTextContent(figure)
     expect(within(trend).getByRole('img')).toHaveAccessibleName('trend.label')
     expect(trend).toHaveTextContent(currency === 'CZK' ? 'Kč' : '€')
+  })
+
+  it.each([
+    ['', 'Mzda', 'Bydlení'],
+    ['currency=EUR', 'ring.empty.income', 'Cestování'],
+  ])('lists the categories of "%s" after the trend, income first', async (search, income, expense) => {
+    await openPage(search)
+
+    const [trend, incomeList, expenseList, ...rest] = within(screen.getByRole('main')).getAllByRole('region')
+
+    expect(rest).toEqual([])
+    expect(trend).toHaveAccessibleName('trend.title')
+    expect(incomeList).toHaveAccessibleName('list.title.income')
+    expect(incomeList).toHaveTextContent(income)
+    expect(expenseList).toHaveAccessibleName('list.title.expense')
+    expect(expenseList).toHaveTextContent(expense)
   })
 
   it.each([

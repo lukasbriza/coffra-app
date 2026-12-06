@@ -5,6 +5,6 @@ import type { ContentColumnsProps } from './content-columns.types'
 export const ContentColumns = ({ left, right }: ContentColumnsProps) => (
   <div className={styles.columns}>
     <div className={styles.column}>{left}</div>
-    {right === undefined ? null : <div className={styles.column}>{right}</div>}
+    <div className={styles.column}>{right}</div>
   </div>
 )

@@ -15,6 +15,8 @@ CSS Modules at least two components of the design share. Inherits root `CLAUDE.m
 | ----------------------- | ------------------------------------------------------------------------------------ |
 | `typography.module.css` | `caption`, `label`, `body`, `heading`, `figure`, `title`, `displayNarrow`, `display` |
 | `utilities.module.css`  | `amount`: on one line, in tabular numerals                                           |
+| `card.module.css`       | `card`, `head`, `heading`, `title`, `caption`: the light card below the band         |
+| `series.module.css`     | `series`: the colour of a category from `data-color`; `key`: its colour key          |
 
 A module of a component or an app takes a class with `composes`:
 

@@ -1,0 +1,47 @@
+/*
+ * The light card of the content below the band: its box and its head. A title and a caption take their type from the
+ * typography module as well.
+ */
+@layer base, shared;
+
+@layer shared {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-surface);
+  }
+
+  /* The title with its caption, and whatever the card puts beside them. */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .title {
+    margin: 0;
+  }
+
+  .caption {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+}

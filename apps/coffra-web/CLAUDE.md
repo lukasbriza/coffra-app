@@ -115,7 +115,8 @@ Rules:
   Today it is the development implementation (`COFFRA_DEV_ACCESS_TOKEN`); a real sign-in replaces `get-access-token.ts`
   and nothing else. Never read the token anywhere else.
 - **The dashboard** (`src/modules/dashboard`) reads `?period=` on the server and renders for every currency a panel of
-  the band and one of the content below it. A `SelectedCurrency` (client) in each shows the panel of `?currency=`.
+  the band and one of the content below it (the month trend and the list of income categories, beside them the list of
+  expense categories). A `SelectedCurrency` (client) in each shows the panel of `?currency=`.
   `CurrencySwitch` changes it with `window.history.replaceState`, not with the router: a navigation runs the page and
   calls the API again. Such a rewrite during a pending navigation cancels it (seen in a browser), so the switch ignores
   clicks while `isPending`. `PeriodSwitch` navigates through `PeriodNavigationContext` (`router.replace` in a

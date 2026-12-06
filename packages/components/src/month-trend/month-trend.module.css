@@ -1,38 +1,23 @@
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  min-width: 0;
-  padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-surface);
+  composes: card from '@lukasbriza/coffra-styles/card.module.css';
 }
 
 .head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
+  composes: head from '@lukasbriza/coffra-styles/card.module.css';
 }
 
 .heading {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+  composes: heading from '@lukasbriza/coffra-styles/card.module.css';
 }
 
 .title {
   composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
-
-  margin: 0;
+  composes: title from '@lukasbriza/coffra-styles/card.module.css';
 }
 
 .caption {
   composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
-
-  margin: 0;
-  color: var(--color-text-secondary);
+  composes: caption from '@lukasbriza/coffra-styles/card.module.css';
 }
 
 .legend {
@@ -259,10 +244,6 @@
 }
 
 @media (max-width: 600px) {
-  .card {
-    padding: var(--space-5) var(--space-4);
-  }
-
   /* A long period has no room for every name: every second one stays, the current month among them. */
   .labels[data-dense] > :nth-last-child(even) {
     visibility: hidden;

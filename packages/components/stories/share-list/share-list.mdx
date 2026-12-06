@@ -1,0 +1,43 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './share-list.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+Every category of one side of the money with its amount and share: the detail behind a ring chart. A light card under
+the band, two lines per row at every width. A name too long for its row is cut; the transactions without a category are
+set apart.
+
+The app orders the rows and gives each the colour of its rank in the ring, or `other` for those the ring folds into the
+rest. `fill` is a CSS width.
+
+### Usage
+
+<Source language="tsx" code={`import { ShareList } from '@lukasbriza/coffra-components'
+
+<ShareList
+  title="Kategorie výdajů"
+  caption="za 6 měsíců, CZK, podíl na výdajích a na příjmech"
+  emptyText="Žádné výdaje"
+  rows={[
+    {
+      id: 'housing',
+      color: 1,
+      name: 'Bydlení',
+      amount: '100 800,00 Kč',
+      fill: '65.8%',
+      shares: '65,8 % výdajů · 32,3 % příjmů',
+    },
+  ]}
+/>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Expense} />
+
+<Stories of={stories} includePrimary={false} />

@@ -18,7 +18,7 @@
     "prebuild": "rimraf dist tsconfig.build.tsbuildinfo",
     "build": "tsc --build tsconfig.build.json",
     "cleanup": "rimraf .eslintcache .turbo tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo coverage dist node_modules",
-    "dev": "pnpm run build --watch",
+    "dev": "tsc --build tsconfig.build.json --watch",
     "fix": "run-p ts format:fix lint:fix",
     "format": "prettier --check \"./**/*.{json,md,mdx}\"",
     "format:fix": "pnpm run format --write",

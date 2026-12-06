@@ -1,4 +1,4 @@
-import { MonthTrend, RingCard, Sum, Verdict } from '@lukasbriza/coffra-components'
+import { MonthTrend, RingCard, ShareList, Sum, Verdict } from '@lukasbriza/coffra-components'
 import { buildDashboardView, parsePeriod, PERIODS } from '@lukasbriza/coffra-logic'
 import type { Metadata } from 'next'
 
@@ -15,7 +15,14 @@ import { PageHeader } from './components/page-header'
 import { PeriodSwitch } from './components/period-switch'
 import { RingPair } from './components/ring-pair'
 import { SelectedCurrency } from './components/selected-currency'
-import { toMonthTrendProps, toRingCardProps, toSumProps, toVerdictProps, toWindowCaption } from './utils'
+import {
+  toMonthTrendProps,
+  toRingCardProps,
+  toShareListProps,
+  toSumProps,
+  toVerdictProps,
+  toWindowCaption,
+} from './utils'
 
 /**
  * Builds the dashboard's metadata from the dictionary of the current locale.
@@ -34,7 +41,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
  * The dashboard at the locale root (`/[locale]?period=&currency=`). It loads the totals of the period on the server and
  * renders a panel for every currency; the client shows the one in the URL. A change of the period navigates, a change
  * of the currency stays on the client. The band answers whether more was earned than spent and splits both sides by
- * category; the content below it shows the period month by month.
+ * category; the content below it shows the period month by month and lists every category of both sides.
  *
  * @returns The page.
  * @throws {Error} When the API refuses the request.
@@ -67,7 +74,17 @@ export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searc
   }))
   const contentPanels = views.map((view) => ({
     currency: view.currency,
-    content: <ContentColumns left={<MonthTrend {...toMonthTrendProps(view, locale, t)} />} />,
+    content: (
+      <ContentColumns
+        left={
+          <>
+            <MonthTrend {...toMonthTrendProps(view, locale, t)} />
+            <ShareList {...toShareListProps(view, 'income', locale, t)} />
+          </>
+        }
+        right={<ShareList {...toShareListProps(view, 'expense', locale, t)} />}
+      />
+    ),
   }))
 
   const periodOptions = PERIODS.map((value) => ({ value, label: t(`period.${value}`) }))

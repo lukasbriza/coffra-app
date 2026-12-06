@@ -59,13 +59,15 @@ Presentational React components of the Coffra design. Inherits root `CLAUDE.md`.
 | `Sum`              | Sum               | `income`, `expense`, `investable` (`name`, `caption`, `value`; `null` share prints `—`); on the band                     |
 | `RingCard`         | Ring chart        | `title`, `caption`, `total`, `chart` (`label`, `centre`, `slices`; `null` empty side), `emptyText`; on the band          |
 | `MonthTrend`       | Month trend       | `title`, `caption`, `names`, `chart` (`label`, `axis`, `income`, `expense`, `months`), `note`; a light card              |
+| `ShareList`        | Share list        | `title`, `caption`, `rows` (`color`, `uncategorized`, `name`, `amount`, `fill`, `shares`), `emptyText`; a light card     |
 
 `Navigation` renders the sidebar, the top bar, its `children` and the tab bar as siblings. The page grid is the app's;
 the parts place themselves by the grid areas `nav`, `top` and `tabs`. `renderLink` is a function, so a Next app passes
 it from a client component.
 
 `RingCard` takes the paths of its slices drawn to `RING_SIZE` with the centre at `0 0`; `SERIES_COLORS` are the colours
-of the ranked slices. The app reads both from here. `MonthTrend` takes its paths drawn to `TREND_SIZE`.
+of the ranked slices. The app reads both from here. `MonthTrend` takes its paths drawn to `TREND_SIZE`. `ShareList`
+takes its rows in the order to show them, with the same colours as the ring and the width of each bar as `fill`.
 
 ## Don't touch
 

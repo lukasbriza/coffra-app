@@ -7,6 +7,8 @@
   ],
   "type": "module",
   "exports": {
+    "./card.module.css": "./dist/card.module.css",
+    "./series.module.css": "./dist/series.module.css",
     "./typography.module.css": "./dist/typography.module.css",
     "./utilities.module.css": "./dist/utilities.module.css"
   },

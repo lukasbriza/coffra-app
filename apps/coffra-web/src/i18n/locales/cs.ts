@@ -71,6 +71,7 @@ export default {
       caption: {
         income: '{period}, {currency}, podíl na příjmech',
         expense: '{period}, {currency}, podíl na výdajích a na příjmech',
+        expenseOnly: '{period}, {currency}, podíl na výdajích',
       },
       shareOfIncome: '{share} příjmů',
       shareOfExpense: '{share} výdajů',
