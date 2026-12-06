@@ -47,6 +47,15 @@
   margin: 0 auto;
 }
 
+/*
+ * The data of another period are on the way: the old ones stay and dim. The header of the band, with the controls that
+ * started the change, keeps its strength.
+ */
+.band[data-stale] .bandInner > :not(:first-child),
+.content[data-stale] .contentInner {
+  opacity: var(--opacity-busy);
+}
+
 @media (max-width: 1024px) {
   .frame {
     grid-template-columns: minmax(0, 1fr);

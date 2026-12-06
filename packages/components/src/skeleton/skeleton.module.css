@@ -1,0 +1,76 @@
+/*
+ * A skeleton is a real component drawn with placeholder text. Its sizes are the real ones; this sheet takes the text
+ * away and puts a shape of one line in its place. The wrapper has no box of its own.
+ */
+.skeleton {
+  display: contents;
+  user-select: none;
+}
+
+/*
+ * Every line of text: the glyphs are invisible, a pill of three quarters of the line stands in their place. A heading
+ * or a paragraph is only as wide as its text, so the shapes differ in width.
+ */
+.skeleton[data-surface] :is(h1, h2, h3, p, span, li, button):not(:has(*)):not(:empty) {
+  color: transparent;
+  clip-path: inset(calc((1lh - 0.75em) / 2) 0 round var(--radius-full));
+  animation: pulse var(--duration-pulse) ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
+}
+
+.skeleton[data-surface] :is(h1, h2, h3, p):not(:has(*)):not(:empty) {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* The colour keys, the bars and the slices of a ring lose their colours. */
+.skeleton[data-surface] [data-color] {
+  animation: pulse var(--duration-pulse) ease-in-out infinite;
+}
+
+/* The icons of the sum and the swatches of a legend are the sort of thing a skeleton does not say yet. */
+.skeleton[data-surface] svg[data-icon],
+.skeleton[data-surface] [data-mark] {
+  visibility: hidden;
+}
+
+/* The plot of the trend is one block; the grid and the lines are not drawn. */
+.skeleton[data-surface='light'] svg:not([data-icon]) {
+  border-radius: var(--radius-md);
+  animation: pulse var(--duration-pulse) ease-in-out infinite;
+}
+
+.skeleton[data-surface='light'] svg path {
+  visibility: hidden;
+}
+
+/* The tone of the shapes: on the band they are a step lighter than it, on the page a step darker. */
+.skeleton[data-surface='band'] :is(h1, h2, h3, p, span, li, button):not(:has(*)):not(:empty) {
+  background: var(--color-band-track);
+}
+
+.skeleton[data-surface='band'] [data-color] {
+  color: var(--color-band-track);
+}
+
+.skeleton[data-surface='light'] :is(h1, h2, h3, p, span, li, button):not(:has(*)):not(:empty),
+.skeleton[data-surface='light'] svg:not([data-icon]) {
+  background: var(--color-bg-sunken);
+}
+
+.skeleton[data-surface='light'] [data-color] {
+  color: var(--color-bg-sunken);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: var(--opacity-busy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton[data-surface] :is(h1, h2, h3, p, span, li, button, svg),
+  .skeleton[data-surface] [data-color] {
+    animation: none;
+  }
+}

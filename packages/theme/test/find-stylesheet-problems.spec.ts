@@ -8,6 +8,7 @@ describe('findStylesheetProblems', () => {
     '@media (max-width: 1024px) { .a { display: none; } }',
     '@media (max-width: 600px) { .a { gap: calc(var(--size-touch) - var(--space-2)); } }',
     '@media print { body { margin: 0; } }',
+    '@media (prefers-reduced-motion: reduce) { .a { animation: none; } }',
     '/* a comment may name #fff or var(--anything) */ .a { margin: 0; }',
   ])('accepts %s', (css) => {
     expect(findStylesheetProblems(css)).toEqual([])

@@ -4,19 +4,27 @@ import { render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { ApiError } from '@/lib/api/api-error'
 import { dashboardAnswer } from '@/mocks/dashboard-answer.fixture'
 import type { WebSearchPageProps } from '@/shared/types'
 
 import { DashboardPage } from './page'
 
-const { loadDashboard, query } = vi.hoisted(() => ({
+const { loadDashboard, query, redirect } = vi.hoisted(() => ({
   loadDashboard: vi.fn<(period: Period) => Promise<Dashboard>>(),
   query: { current: new URLSearchParams() },
+  redirect: vi.fn<(path: string) => never>(),
 }))
 
-vi.mock('@/lib/api', () => ({ loadDashboard }))
+vi.mock('@/lib/api', async () => {
+  const { ApiError: Refusal } = await import('@/lib/api/api-error')
+
+  return { loadDashboard, ApiError: Refusal }
+})
 vi.mock('@/i18n/server', () => ({ getScopedI18n: () => Promise.resolve((key: string) => key) }))
+vi.mock('@/i18n/client', () => import('@/mocks/i18n-client.fixture'))
 vi.mock('next/navigation', () => ({
+  redirect,
   usePathname: () => '/cs',
   useRouter: () => ({ replace: vi.fn() }),
   useSearchParams: () => query.current,
@@ -30,7 +38,7 @@ const callPage = DashboardPage as (props: WebSearchPageProps) => Promise<ReactEl
  *
  * @param search - the query of the URL
  */
-const openPage = async (search = '') => {
+const getPage = async (search = '') => {
   query.current = new URLSearchParams(search)
   const searchParams: Record<string, string | string[]> = {}
   for (const name of query.current.keys()) {
@@ -38,11 +46,14 @@ const openPage = async (search = '') => {
     searchParams[name] = values.length === 1 ? values[0] : values
   }
 
-  const page = await callPage({
+  return callPage({
     params: Promise.resolve({ locale: 'cs' }),
     searchParams: Promise.resolve(searchParams),
   })
-  render(page)
+}
+
+const openPage = async (search = '') => {
+  render(await getPage(search))
 }
 
 const getSwitch = (name: string) => screen.getByRole('group', { name })
@@ -53,6 +64,10 @@ describe('DashboardPage', () => {
   beforeEach(() => {
     loadDashboard.mockReset()
     loadDashboard.mockResolvedValue(dashboardAnswer)
+    redirect.mockReset()
+    redirect.mockImplementation((path) => {
+      throw new Error(`NEXT_REDIRECT ${path}`)
+    })
   })
 
   it.each([
@@ -180,17 +195,101 @@ describe('DashboardPage', () => {
     expect(screen.getByRole('main')).not.toHaveTextContent('addTransaction')
   })
 
-  it('shows the window and no amount when no currency has a transaction', async () => {
-    loadDashboard.mockResolvedValue({ ...dashboardAnswer, currencies: [] })
+  describe('without a transaction in the window', () => {
+    beforeEach(() => {
+      loadDashboard.mockResolvedValue({ ...dashboardAnswer, currencies: [] })
+    })
 
-    await openPage()
+    it('tells so in a notice under the real header and shows no amount', async () => {
+      await openPage()
 
-    expect(screen.getByText('window')).toBeInTheDocument()
-    expect(screen.queryByRole('region')).not.toBeInTheDocument()
-    expect(screen.queryByRole('article')).not.toBeInTheDocument()
-    expect(screen.getByRole('main')).toHaveTextContent(/^$/)
-    expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
-    expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
-    expect(getSwitch('controls.period')).toBeInTheDocument()
+      expect(screen.getByRole('status', { name: 'states.empty.title' })).toHaveTextContent('states.empty.text')
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
+      expect(screen.queryByRole('region', { name: /^(?!states)/ })).not.toBeInTheDocument()
+      expect(screen.queryByRole('article')).not.toBeInTheDocument()
+      expect(screen.getByRole('main')).toHaveTextContent(/^$/)
+      expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
+    })
+
+    it('names the window and keeps only the period control and the primary action', async () => {
+      await openPage('period=3m')
+
+      expect(screen.getByText(/2026/)).toBeInTheDocument()
+      expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
+      expect(getPressed('controls.period')).toHaveTextContent('period.3m')
+      expect(screen.getByRole('link', { name: 'addTransaction' })).toBeInTheDocument()
+    })
+  })
+
+  describe('when the session has lapsed (401)', () => {
+    beforeEach(() => {
+      loadDashboard.mockRejectedValue(new ApiError('GET /api/dashboard', 401))
+    })
+
+    it('says so in an alert with the way back, under the real header', async () => {
+      await openPage('period=1y')
+
+      expect(screen.getByRole('alert', { name: 'states.expired.title' })).toHaveTextContent('states.expired.text')
+      expect(screen.getByRole('link', { name: 'states.expired.action' })).toHaveAttribute('href', '/cs')
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
+      expect(getPressed('controls.period')).toHaveTextContent('period.1y')
+    })
+
+    it('shows no figure, no status and nothing the server answered', async () => {
+      const { container } = render(await getPage())
+
+      expect(container).not.toHaveTextContent(/401|answered|Bearer|Kč|€/)
+      expect(screen.queryByRole('group', { name: 'controls.currency' })).not.toBeInTheDocument()
+    })
+  })
+
+  describe('when the API does not offer the period (400)', () => {
+    it.each([
+      ['period=3m', '/cs?period=6m'],
+      ['period=1y&currency=EUR', '/cs?period=6m&currency=EUR'],
+    ])('sends "%s" back to the default period: %s', async (search, path) => {
+      loadDashboard.mockRejectedValue(new ApiError('GET /api/dashboard', 400))
+
+      await expect(getPage(search)).rejects.toThrow(`NEXT_REDIRECT ${path}`)
+      expect(redirect).toHaveBeenCalledExactlyOnceWith(path)
+    })
+
+    it.each(['', 'period=6m', 'period=2y'])(
+      'does not loop when the default period is refused ("%s")',
+      async (search) => {
+        const error = new ApiError('GET /api/dashboard', 400)
+        loadDashboard.mockRejectedValue(error)
+
+        await expect(getPage(search)).rejects.toBe(error)
+        expect(redirect).not.toHaveBeenCalled()
+      },
+    )
+  })
+
+  describe('when the load fails otherwise', () => {
+    it.each([
+      new ApiError('GET /api/dashboard', 500),
+      new ApiError('GET /api/dashboard', 403),
+      new TypeError('fetch failed'),
+    ])('throws it to the error page of the route: %s', async (error) => {
+      loadDashboard.mockRejectedValue(error)
+
+      await expect(getPage()).rejects.toBe(error)
+      expect(redirect).not.toHaveBeenCalled()
+    })
+  })
+
+  it('moves from a state to the dashboard once the API answers again', async () => {
+    loadDashboard.mockRejectedValueOnce(new ApiError('GET /api/dashboard', 401))
+
+    const { unmount } = render(await getPage())
+
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+
+    unmount()
+    render(await getPage())
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByText('+158 842,00')).toBeInTheDocument()
   })
 })

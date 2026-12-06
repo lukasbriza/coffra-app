@@ -32,19 +32,19 @@ covers only what is specific to a Next.js app.
 `src/app/` is **only a routing map**: every route file is a thin re-export of the real
 implementation in a module. No logic lives in `app/`.
 
-| Path | Holds |
-|---|---|
-| `src/app/[locale]/**` | route files (`page.ts`, `layout.ts`, `error.ts`, `not-found.ts`) — **re-export only** |
-| `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts` |
-| `src/components/` | components shared across features (add when the first shared one appears) |
-| `src/hooks/` | hooks shared across features |
-| `src/layout/` | root/web layouts and `fonts.ts` (Urbanist); the root layout imports the global stylesheets of the theme, the web layout wraps the app in `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component) |
-| `src/lib/` | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
-| `src/instrumentation.ts` | `register()`: validates the server env when the server starts |
-| `src/mocks/` | fixtures of the specs, one `<name>.fixture.ts` per subject, no barrel; production code never imports them |
-| `src/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
-| `src/i18n/` | `next-international` config, `client`, `server`, `locales/` |
-| `src/shared/` | shared types; `utils/` holds helpers shared across features, one function per file, through the barrel; `context/<name>/` holds every React context: `<name>-context.tsx` (`createContext` and the `<Name>Context` component that provides the value, in one file; the raw object is `<Name>ValueContext`), `use-<name>-context.ts` (`use<Name>Context`), `<name>-context.types.ts`, `index.ts` |
+| Path                     | Holds                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/[locale]/**`    | route files (`page.ts`, `layout.ts`, `error.ts`, `not-found.ts`) — **re-export only**                                                                                                                                                                                                                                                                                                             |
+| `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts`                                                                                                                                                                                                                                                                                            |
+| `src/components/`        | components shared across features (add when the first shared one appears)                                                                                                                                                                                                                                                                                                                         |
+| `src/hooks/`             | hooks shared across features                                                                                                                                                                                                                                                                                                                                                                      |
+| `src/layout/`            | root/web layouts and `fonts.ts` (Urbanist); the root layout imports the global stylesheets of the theme, the web layout wraps the app in `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component)                          |
+| `src/lib/`               | `api/` (every call of the API, one function per endpoint, `server-only`; `getApi()` binds `@lukasbriza/coffra-api` to `API_BASE_URL` and adds the Bearer header), `env/` (server env, validated), `format/` (`Intl` formats of amounts, shares, dates and months; the locale is their first argument), `session/` (session seam: `getAccessToken()`), `query/` (TanStack Query client + provider) |
+| `src/instrumentation.ts` | `register()`: validates the server env when the server starts                                                                                                                                                                                                                                                                                                                                     |
+| `src/mocks/`             | fixtures of the specs, one `<name>.fixture.ts` per subject, no barrel; production code never imports them                                                                                                                                                                                                                                                                                         |
+| `src/stores/`            | Zustand stores (SSR-safe factory + provider + selector hook)                                                                                                                                                                                                                                                                                                                                      |
+| `src/i18n/`              | `next-international` config, `client`, `server`, `locales/`                                                                                                                                                                                                                                                                                                                                       |
+| `src/shared/`            | shared types; `utils/` holds helpers shared across features, one function per file, through the barrel; `context/<name>/` holds every React context: `<name>-context.tsx` (`createContext` and the `<Name>Context` component that provides the value, in one file; the raw object is `<Name>ValueContext`), `use-<name>-context.ts` (`use<Name>Context`), `<name>-context.types.ts`, `index.ts`   |
 
 Rules:
 
@@ -52,7 +52,7 @@ Rules:
   `@/modules/dashboard/page`, `error.ts` → `@/modules/dashboard/error`, etc.
 - Feature-local components/hooks live in `modules/<feature>/components` and `/hooks`. Promote to
   `src/components` / `src/hooks` only when a **second** feature needs them.
-- A module's `index.ts` is its public API for *other modules*; route files import route entries
+- A module's `index.ts` is its public API for _other modules_; route files import route entries
   (`page`/`error`/`not-found`) directly, not through the barrel.
 - Route groups like `(web)` group routes and their boundary UI without affecting the URL.
 - **Route segment config** (`dynamic`, `revalidate`, `fetchCache`, `runtime`, …) is the one thing
@@ -123,6 +123,11 @@ Rules:
   transition); its `isPending` marks the band and the content `aria-busy`. The switch takes the selected period from the
   server, never from `useSearchParams`: on a repeated `?period=` the client would read another one than the server.
   Format and translate on the server, so Node and the browser cannot print different text.
+- **States without figures** are the `StateScreen` (client: the real header and a notice or a skeleton): an empty window
+  and a lapsed session (401, `ApiError` of `loadAnswer`) from `page.tsx`, a failed load from `error.tsx` (never shows the
+  error, retries with `router.refresh()` and `reset()`), the first load from `loading.tsx` (skeletons of
+  `coffra-components`). A period the API refuses (400) goes back to `?period=6m` once. A change of the period keeps the old
+  data and dims them (`stale` of `PageBand` and `PageContent`).
 - `getApi()` creates the client on first use, so `next build` (which imports page modules) reads no
   env and builds without `API_BASE_URL`.
 - **Deviation from the `coding-conventions` skill** (`references/nextjs.md`) and the template: no

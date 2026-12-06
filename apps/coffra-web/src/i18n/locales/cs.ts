@@ -63,6 +63,22 @@ export default {
       label: 'Příjmy, výdaje a rozdíl po měsících, {currency}: {months}',
       note: 'Součty zahrnují i plánované platby do {date}.',
     },
+    states: {
+      empty: {
+        title: 'Žádné příjmy ani výdaje',
+        text: 'V období {range} nic nepřibylo. Převody mezi účty a počáteční zůstatky se do přehledu nepočítají.',
+      },
+      expired: {
+        title: 'Přihlášení vypršelo',
+        text: 'Přehled se bez přihlášení nedá načíst.',
+        action: 'Zpět na úvod',
+      },
+      failed: {
+        title: 'Přehled se nepodařilo načíst',
+        text: 'Zkus to znovu. Když to nepomůže, zkus to za chvíli.',
+        action: 'Zkusit znovu',
+      },
+    },
     list: {
       title: {
         income: 'Kategorie příjmů',

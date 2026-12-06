@@ -27,5 +27,6 @@ describe('loadDashboard', () => {
     get.mockResolvedValue({ response: { status: 401 } })
 
     await expect(loadDashboard('6m')).rejects.toThrow('GET /api/dashboard answered 401')
+    await expect(loadDashboard('6m')).rejects.toMatchObject({ name: 'ApiError', status: 401 })
   })
 })

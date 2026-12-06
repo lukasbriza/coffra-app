@@ -4,5 +4,11 @@ export const PERMILLE_IN_PERCENT = 10
 /** No-break space: the words of one share stay on one line. */
 export const NO_BREAK_SPACE = ' '
 
+/**
+ * Stands where the caption of the header will be while the data load: invisible, and as wide as the real caption, so the
+ * controls beside it wrap onto the same rows as they will with the data.
+ */
+export const SKELETON_CAPTION = NO_BREAK_SPACE.repeat(100)
+
 /** Stands between the two shares of a category; a long line breaks after it, never inside a share. */
 export const SHARES_SEPARATOR = `${NO_BREAK_SPACE}· `

@@ -1,8 +1,16 @@
 /* The anchors are rendered by the app, so their containers style them. */
 
-/* The column of the wide layout, over the full height of the page grid (area `nav`). */
+/*
+ * The column of the wide layout (area `nav`). It stays in the window while the screen scrolls: it is as high as the
+ * window and sticks to its top. On a window lower than its content it scrolls on its own.
+ */
 .sidebar {
   grid-area: nav;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-8);

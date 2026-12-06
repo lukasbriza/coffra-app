@@ -45,7 +45,8 @@ A name is the token path in kebab case (`chart.series1` → `--color-chart-serie
 
 - A colour is read from a custom property, never written as a hex.
 - A media query cannot read a custom property. Write `(max-width: 1024px)` and `(max-width: 600px)`, the values of the
-  `breakpoint` tokens, edge included. `findStylesheetProblems` rejects any other width.
+  `breakpoint` tokens, edge included. `findStylesheetProblems` rejects any other width. `print` and
+  `(prefers-reduced-motion: reduce)` are the only other queries it accepts; a motion has to stop under the latter.
 - `theme.css` declares `@layer base, shared;`. `base.css` sits in `base` and the shared classes of `coffra-styles` in
   `shared`, so a CSS module of a component, which has no layer, wins over both whatever the order of the files.
 - A style without a layer from elsewhere (the docs pages of Storybook) wins over a shared class too. Content of the

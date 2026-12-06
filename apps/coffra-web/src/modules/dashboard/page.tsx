@@ -1,12 +1,14 @@
-import { MonthTrend, RingCard, ShareList, Sum, Verdict } from '@lukasbriza/coffra-components'
-import { buildDashboardView, parsePeriod, PERIODS } from '@lukasbriza/coffra-logic'
+import { MonthTrend, Notice, RingCard, ShareList, Sum, Verdict } from '@lukasbriza/coffra-components'
+import { buildDashboardView, DEFAULT_PERIOD, parsePeriod, PERIODS } from '@lukasbriza/coffra-logic'
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 
 import { getScopedI18n } from '@/i18n/server'
-import { loadDashboard } from '@/lib/api'
+import { formatDateRange } from '@/lib/format'
 import { PeriodNavigationContext } from '@/shared/context/period-navigation'
 import type { WebPage, WebSearchPageProps } from '@/shared/types'
 
+import { BackLink } from './components/back-link'
 import { BusyPageBand } from './components/busy-page-band'
 import { BusyPageContent } from './components/busy-page-content'
 import { ContentColumns } from './components/content-columns'
@@ -15,7 +17,10 @@ import { PageHeader } from './components/page-header'
 import { PeriodSwitch } from './components/period-switch'
 import { RingPair } from './components/ring-pair'
 import { SelectedCurrency } from './components/selected-currency'
+import { StateScreen } from './components/state-screen'
 import {
+  loadAnswer,
+  toDefaultPeriodPath,
   toMonthTrendProps,
   toRingCardProps,
   toShareListProps,
@@ -43,17 +48,49 @@ export const generateMetadata = async (): Promise<Metadata> => {
  * of the currency stays on the client. The band answers whether more was earned than spent and splits both sides by
  * category; the content below it shows the period month by month and lists every category of both sides.
  *
+ * Three states have no figures and show a notice under the real header: a window without a transaction, a lapsed
+ * session (401) and, for a period the API does not offer (400), nothing at all: the reader goes back to the default
+ * period. Any other failure is thrown to the `error.tsx` of the route.
+ *
  * @returns The page.
- * @throws {Error} When the API refuses the request.
+ * @throws {Error} When the API fails, or refuses the default period.
  */
 export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searchParams }) => {
   const [{ locale }, query] = await Promise.all([params, searchParams])
   const period = parsePeriod(query.period)
-  const [t, navigation, dashboard] = await Promise.all([
+  const [t, navigation, answer] = await Promise.all([
     getScopedI18n('dashboard'),
     getScopedI18n('navigation'),
-    loadDashboard(period),
+    loadAnswer(period),
   ])
+
+  if (answer.kind === 'refused') {
+    const { error } = answer
+
+    if (error.status === 401) {
+      return (
+        <StateScreen period={period}>
+          <Notice
+            action={<BackLink href={`/${locale}`}>{t('states.expired.action')}</BackLink>}
+            icon="lock"
+            role="alert"
+            title={t('states.expired.title')}
+          >
+            {t('states.expired.text')}
+          </Notice>
+        </StateScreen>
+      )
+    }
+
+    // A period the API does not offer goes back to the default one; the default itself is not retried, or it would loop.
+    if (error.status === 400 && period !== DEFAULT_PERIOD) {
+      redirect(toDefaultPeriodPath(locale, query.currency))
+    }
+
+    throw error
+  }
+
+  const { dashboard } = answer
 
   const views = dashboard.currencies
     .map(({ currency }) => buildDashboardView(dashboard, { currency }))
@@ -86,6 +123,18 @@ export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searc
       />
     ),
   }))
+
+  if (views.length === 0) {
+    const range = formatDateRange(locale, dashboard.from, dashboard.to)
+
+    return (
+      <StateScreen caption={range} period={period}>
+        <Notice icon="tray" role="status" title={t('states.empty.title')}>
+          {t('states.empty.text', { range })}
+        </Notice>
+      </StateScreen>
+    )
+  }
 
   const periodOptions = PERIODS.map((value) => ({ value, label: t(`period.${value}`) }))
 

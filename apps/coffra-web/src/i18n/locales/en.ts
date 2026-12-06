@@ -66,6 +66,22 @@ export default {
       label: 'Income, expenses and net by month, {currency}: {months}',
       note: 'Totals include planned payments up to {date}.',
     },
+    states: {
+      empty: {
+        title: 'No income or expenses',
+        text: 'Nothing came in or went out in {range}. Transfers between accounts and opening balances are not counted in the overview.',
+      },
+      expired: {
+        title: 'Your session has expired',
+        text: 'The overview cannot be loaded without signing in.',
+        action: 'Back to start',
+      },
+      failed: {
+        title: 'The overview could not be loaded',
+        text: 'Try again. If that does not help, try again in a moment.',
+        action: 'Try again',
+      },
+    },
     list: {
       title: {
         income: 'Income categories',

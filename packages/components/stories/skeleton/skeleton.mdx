@@ -1,0 +1,28 @@
+import { Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './skeleton.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+
+What a screen shows while its data are on the way. A skeleton is the real component drawn with placeholder text: the
+stylesheet makes the text invisible and puts a pulsing shape of one line in its place, so every size is the real one and
+the page does not jump when the data arrive. Only the shapes pulse, and not at all for a reader who asks for less
+motion. A skeleton is hidden from assistive technology and cannot be focused; the screen that shows it says it is busy.
+
+One skeleton per component of the dashboard: `VerdictSkeleton` (the verdict with its sum), `RingCardSkeleton`,
+`MonthTrendSkeleton`, `ShareListSkeleton` and `SegmentedControlSkeleton` (the control whose segments depend on data,
+like the currencies, so the header keeps its rows). The app lays them out with the same wrappers as the real components. The
+number of rows of a list is data, so `ShareListSkeleton` takes it: `INCOME_ROW_COUNT` and `EXPENSE_ROW_COUNT` are the
+counts of the seed.
+
+### Usage
+
+<Source language="tsx" code={`import { EXPENSE_ROW_COUNT, ShareListSkeleton } from '@lukasbriza/coffra-components'
+
+<ShareListSkeleton rows={EXPENSE_ROW_COUNT} />`} />
+
+<Primary of={stories} />
+
+<Stories of={stories} includePrimary={false} />
