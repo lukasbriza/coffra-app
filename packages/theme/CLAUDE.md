@@ -33,6 +33,7 @@ publishes it. What each role means: `design/DESIGN.md`.
 | `--color-*`                                  | `color`                                               |
 | `--space-<step>`                             | `spacing(step)` for the steps in `SPACING_STEPS` (px) |
 | `--radius-*`, `--border-width-*`, `--size-*` | `radius`, `borderWidth`, `size` (px)                  |
+| `--opacity-*`, `--duration-*`                | `opacity` (unitless, 0 to 1), `duration` (ms)         |
 | `--font-size-*`, `--line-height-*`           | `fontSize`, `lineHeight` (in `rem`, px / 16)          |
 | `--letter-spacing-*`, `--font-weight-*`      | `letterSpacing` (px), `fontWeight`                    |
 | `--font-family-text`                         | `FONT_FAMILY`                                         |

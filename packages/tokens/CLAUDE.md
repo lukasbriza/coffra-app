@@ -13,7 +13,8 @@ Framework-free design tokens. Inherits root `CLAUDE.md`.
   and read by nothing in this repo.
 - `color` — the Coffra design's colour roles (`bg`, `text`, `accent`, `amount`, `band`, `chart`).
 - `spacing(steps)` + `radius` + `borderWidth` — 4px grid, corner radii, stroke widths.
-- `size` — fixed layout sizes; `breakpoint` — where the web layout changes.
+- `size` — fixed layout sizes; `breakpoint` — where the web layout changes; `opacity` — `busy`, the dim of stale
+  figures while new ones load; `duration` — `pulse`, one cycle of the loading skeleton (ms).
 - `fontSize` + `lineHeight` + `letterSpacing` + `fontWeight` — type scale primitives (unitless px).
 - What each role means, and the Figma mapping: `design/DESIGN.md`, `design/tokens.config.json`.
 

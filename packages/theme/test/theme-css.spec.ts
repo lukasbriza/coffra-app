@@ -1,10 +1,12 @@
 import {
   borderWidth,
   color,
+  duration,
   fontSize,
   fontWeight,
   letterSpacing,
   lineHeight,
+  opacity,
   radius,
   size,
 } from '@lukasbriza/coffra-tokens'
@@ -41,6 +43,8 @@ describe('buildThemeCss', () => {
     ['radius-lg', `${radius.lg}px`],
     ['border-width-focus', `${borderWidth.focus}px`],
     ['size-ring-narrow', `${size.ringNarrow}px`],
+    ['opacity-busy', String(opacity.busy)],
+    ['duration-pulse', `${duration.pulse}ms`],
     ['font-size-display-narrow', `${fontSize.displayNarrow / 16}rem`],
     ['line-height-display', '4.25rem'],
     ['letter-spacing-tight', '-1.5px'],
@@ -50,7 +54,18 @@ describe('buildThemeCss', () => {
   })
 
   it('publishes one property per token and the font stack, nothing else', () => {
-    const groups = [color, radius, borderWidth, size, fontSize, lineHeight, letterSpacing, fontWeight]
+    const groups = [
+      color,
+      radius,
+      borderWidth,
+      size,
+      opacity,
+      duration,
+      fontSize,
+      lineHeight,
+      letterSpacing,
+      fontWeight,
+    ]
     const tokens = groups.flatMap((group) => leaves(group)).length
 
     expect(properties.size).toBe(tokens + SPACING_STEPS.length + 1)

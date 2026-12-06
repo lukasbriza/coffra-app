@@ -1,10 +1,12 @@
 import {
   borderWidth,
   color,
+  duration,
   fontSize,
   fontWeight,
   letterSpacing,
   lineHeight,
+  opacity,
   radius,
   size,
   spacing,
@@ -40,6 +42,7 @@ const declare = (prefix: string, group: TokenGroup, print: (value: string | numb
 
 const asIs = String
 const inPx = (value: string | number): string => `${value}px`
+const inMs = (value: string | number): string => `${value}ms`
 // The type scale is in `rem`, so it follows the font size of the reader's browser.
 const inRem = (value: string | number): string => `${Number(value) / HTML_FONT_SIZE}rem`
 
@@ -61,6 +64,8 @@ export const buildThemeCss = (): string => {
     ...declare('radius', radius, inPx),
     ...declare('border-width', borderWidth, inPx),
     ...declare('size', size, inPx),
+    ...declare('opacity', opacity, asIs),
+    ...declare('duration', duration, inMs),
     ...declare('font-size', fontSize, inRem),
     ...declare('line-height', lineHeight, inRem),
     ...declare('letter-spacing', letterSpacing, inPx),

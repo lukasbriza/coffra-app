@@ -1,7 +1,7 @@
 # Design — Coffra
 
 Figma file: <link, filled in after the first hand-off>
-Plan: `docs/00_plan.md`   Issue: <url>
+Plan: `docs/00_plan.md` Issue: <url>
 
 ## Purpose
 
@@ -63,14 +63,14 @@ behind those figures, in cards.
 the built screen. The requester's constraints fix the band, the two rings and the look, so the candidates differ in
 what the band leads with and in how the detail below it is shown.
 
-| Axis | Choice |
-|---|---|
-| What carries hierarchy | size, then position: the net (`display`, 64) is the largest figure, top left of the band; the two rings are the largest shapes, directly under it; the income / expense / "Lze investovat" card beside the net is subordinate (`heading`), and the light detail below is smaller again |
-| Density | comfortable, read-first: one answer and two rings above the fold, every category and every month one scroll below |
-| How records are shown | cards: the rings and the sum on band cards; below, a month trend card and two ranked category lists (expense, income), each row two lines with a share bar — space between rows, no rules |
-| Colour's job | neutral chrome plus one accent (indigo: the add action, the current navigation item, focus); five categorical hues plus a neutral only in the rings, their legends and the category keys; green and red only for the sign of an amount — the net, and the gap between income and expense in the trend |
-| Type | one family, Urbanist (geometric sans), four weights; figures in the same family with tabular numerals; the currency beside the display figure set smaller |
-| Edges | tone, radius and space: band cards on the dark band, white cards on the light page, `radius.lg`; no hairlines, no shadows. The band ends on a straight edge and the light page starts below it; the white sidebar meets the band on a straight vertical edge |
+| Axis                   | Choice                                                                                                                                                                                                                                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What carries hierarchy | size, then position: the net (`display`, 64) is the largest figure, top left of the band; the two rings are the largest shapes, directly under it; the income / expense / "Lze investovat" card beside the net is subordinate (`heading`), and the light detail below is smaller again                |
+| Density                | comfortable, read-first: one answer and two rings above the fold, every category and every month one scroll below                                                                                                                                                                                     |
+| How records are shown  | cards: the rings and the sum on band cards; below, a month trend card and two ranked category lists (expense, income), each row two lines with a share bar — space between rows, no rules                                                                                                             |
+| Colour's job           | neutral chrome plus one accent (indigo: the add action, the current navigation item, focus); five categorical hues plus a neutral only in the rings, their legends and the category keys; green and red only for the sign of an amount — the net, and the gap between income and expense in the trend |
+| Type                   | one family, Urbanist (geometric sans), four weights; figures in the same family with tabular numerals; the currency beside the display figure set smaller                                                                                                                                             |
+| Edges                  | tone, radius and space: band cards on the dark band, white cards on the light page, `radius.lg`; no hairlines, no shadows. The band ends on a straight edge and the light page starts below it; the white sidebar meets the band on a straight vertical edge                                          |
 
 How it meets the requester's constraints, where it is not obvious:
 
@@ -129,8 +129,11 @@ How it meets the requester's constraints, where it is not obvious:
     `chart.expense` the trend's lines, `chart.expenseArea` under the expense line, `chart.gainArea` /
     `chart.lossArea` the gap between income and expense in a month whose net is positive / negative, `chart.grid`
     the trend's grid, `chart.track` behind a share bar.
-- Motion intent: none on the dashboard. A change of period or currency swaps the figures and redraws the charts in
-  place; nothing animates to draw attention to a number.
+- Motion intent: one thing moves on the dashboard, the loading skeleton. Its shapes pulse in step (opacity from full
+  to `opacity.busy` and back, `duration.pulse` per cycle, ease in and out), so the page reads as waiting rather than
+  stuck; with `prefers-reduced-motion` they stay still. No shimmer and no spinner. The dim of a period change
+  (`opacity.busy`) is a static state that appears and disappears with the data, never a transition. A change of period
+  or currency swaps the figures and redraws the charts in place; nothing animates to draw attention to a number.
 - Radii and elevation as roles: `radius.full` on every button, segmented control, segment, navigation item and share
   bar; `radius.lg` on cards (band and light); `radius.md` on icon tiles, the trend note, and the ring cards at 600 and
   below; `radius.sm` on colour keys. No elevation and no hairlines: separation is tone and space.
@@ -187,11 +190,11 @@ clears a 44 pt target.
 Tokens package `packages/tokens` (`@lukasbriza/coffra-tokens`), mapped by `design/tokens.config.json`; one Figma
 collection per set.
 
-| Set | Exports | CSS custom properties |
-|---|---|---|
-| `color` | `color` (`bg`, `text`, `accent`, `amount`, `band`, `chart`) | `--color-bg-page`, `--color-band-text-primary`, `--color-chart-series-1`, … |
-| `spacing` | `spacing` (as `space`, 12 steps), `radius`, `borderWidth`, `size` | `--space-1` … `--space-12`, `--radius-full`, `--border-width-line`, `--size-ring`, … |
-| `typography` | `fontSize`, `lineHeight`, `letterSpacing`, `fontWeight` | `--font-size-display`, `--line-height-display`, `--letter-spacing-tight`, `--font-weight-bold`, … |
+| Set          | Exports                                                                      | CSS custom properties                                                                                  |
+| ------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `color`      | `color` (`bg`, `text`, `accent`, `amount`, `band`, `chart`)                  | `--color-bg-page`, `--color-band-text-primary`, `--color-chart-series-1`, …                            |
+| `spacing`    | `spacing` (as `space`, 12 steps), `radius`, `borderWidth`, `size`, `opacity` | `--space-1` … `--space-12`, `--radius-full`, `--border-width-line`, `--size-ring`, `--opacity-busy`, … |
+| `typography` | `fontSize`, `lineHeight`, `letterSpacing`, `fontWeight`                      | `--font-size-display`, `--line-height-display`, `--letter-spacing-tight`, `--font-weight-bold`, …      |
 
 A CSS name is the token path in kebab case (`chart.series1` → `--color-chart-series-1`). Not mapped to Figma:
 `breakpoint` (media queries, not a variable), and the template's `palette` / `mono` / `state` / `black` / `white` /

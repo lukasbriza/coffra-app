@@ -64,7 +64,5 @@ yarn-error.log*
 # design-to-figma output (regenerable). brief.md, DESIGN.md and screens/ ARE committed.
 # Unanchored: brief/screens/reports are scoped to a workspace (apps/<name>/design/, ...).
 .taste-skill/
-**/design/tokens/
-**/design/reports/**/*.png
 # Reference images are third-party work: local input for the direction, never committed.
 **/design/references/

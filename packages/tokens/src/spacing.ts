@@ -45,3 +45,15 @@ export const size = {
 
 /** Widths where the web layout changes (unitless px): the navigation moves at `compact`, rows reflow at `narrow`. */
 export const breakpoint = { compact: 1024, narrow: 600 } as const
+
+/**
+ * Opacity (unitless, 0 to 1). `busy` is the dim of figures that are still shown while new ones load: they stay
+ * readable, and nothing animates.
+ */
+export const opacity = { busy: 0.6 } as const
+
+/**
+ * Durations (unitless milliseconds). `pulse` is one full cycle of the skeleton's pulse, from full to `opacity.busy`
+ * and back.
+ */
+export const duration = { pulse: 1600 } as const
