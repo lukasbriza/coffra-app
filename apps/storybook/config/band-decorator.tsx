@@ -8,7 +8,7 @@ import styles from './band-decorator.module.css'
  */
 export const BandDecorator: Decorator = (Story, { parameters }) =>
   parameters.surface === 'band' ? (
-    <div className={styles.band}>
+    <div className={styles.band} data-surface="band">
       <Story />
     </div>
   ) : (

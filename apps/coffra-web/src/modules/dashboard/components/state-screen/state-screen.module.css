@@ -1,0 +1,7 @@
+/* The room under the header of a screen that holds only a message: the message stands in its middle. */
+.middle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}

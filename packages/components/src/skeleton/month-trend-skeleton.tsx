@@ -14,7 +14,11 @@ const months = Array.from({ length: TREND_MONTH_COUNT }, (_, index) => ({
   net: { value: '', tone: 'plain' as const },
 }))
 
-/** The skeleton of the {@link MonthTrend}: its plot is an empty block, drawn by the stylesheet. */
+/**
+ * The skeleton of the {@link MonthTrend}: its plot is an empty block, drawn by the stylesheet. The legend has names of
+ * the length of the real ones (`Příjmy`, `Výdaje`, `Rozdíl`), because on a narrow card the real legend wraps under the
+ * title and takes a row of its own.
+ */
 export const MonthTrendSkeleton = () => (
   <Skeleton surface="light">
     <MonthTrend
@@ -26,7 +30,7 @@ export const MonthTrendSkeleton = () => (
         expense: NO_PATHS,
         months,
       }}
-      names={{ income: '', expense: '', net: '' }}
+      names={{ income: shape(5), expense: shape(5), net: shape(5) }}
       note={SENTENCE}
       title={shape(12)}
     />

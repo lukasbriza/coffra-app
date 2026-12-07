@@ -29,6 +29,9 @@ Every story gets `theme.css` and `base.css` of `@lukasbriza/coffra-theme`.
 | Dark band   | `parameters: { surface: 'band' }` wraps the story in a block on `band.bg` (`band-decorator.tsx`) |
 | Font        | Urbanist 400 / 500 / 600 / 700 from `@fontsource/urbanist`; the web loads it with `next/font`    |
 
+**Accessibility panel:** `@storybook/addon-a11y` (axe) runs in the panel of every story. It reports in the UI only, it
+fails nothing in a build; the check of the whole suite is a script outside the repo (W24 report).
+
 Colours and spacing come from the custom properties of the theme, never a bare value. A story styles its own frame with a
 CSS module. Content of the design placed straight into an MDX page goes inside `<Unstyled>`, or the styles of the docs
 page win over the shared classes.

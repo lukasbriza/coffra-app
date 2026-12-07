@@ -155,7 +155,8 @@ describe('DashboardPage', () => {
   ])('lists the categories of "%s" after the trend, income first', async (search, income, expense) => {
     await openPage(search)
 
-    const [trend, incomeList, expenseList, ...rest] = within(screen.getByRole('main')).getAllByRole('region')
+    // The first region of the page is the verdict in the band, the rest are the cards below it.
+    const [, trend, incomeList, expenseList, ...rest] = within(screen.getByRole('main')).getAllByRole('region')
 
     expect(rest).toEqual([])
     expect(trend).toHaveAccessibleName('trend.title')
@@ -192,7 +193,15 @@ describe('DashboardPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
     expect(screen.getByText('window')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'addTransaction' })).toHaveAttribute('aria-disabled', 'true')
-    expect(screen.getByRole('main')).not.toHaveTextContent('addTransaction')
+
+    // Both are in the band, not in the content below it; the band and the content are in the one main landmark.
+    const band = screen.getByRole('link', { name: 'addTransaction' }).closest('[aria-busy]')
+    const trend = screen.getByRole('region', { name: 'trend.title' })
+
+    expect(band).toContainElement(screen.getByRole('heading', { level: 1 }))
+    expect(band).not.toContainElement(trend)
+    expect(screen.getByRole('main')).toContainElement(band as HTMLElement)
+    expect(screen.getByRole('main')).toContainElement(trend)
   })
 
   describe('without a transaction in the window', () => {
@@ -207,7 +216,8 @@ describe('DashboardPage', () => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title')
       expect(screen.queryByRole('region', { name: /^(?!states)/ })).not.toBeInTheDocument()
       expect(screen.queryByRole('article')).not.toBeInTheDocument()
-      expect(screen.getByRole('main')).toHaveTextContent(/^$/)
+      // There is nothing below the band: it is the only part of the main landmark.
+      expect(screen.getByRole('main').children).toHaveLength(1)
       expect(screen.queryByText(/Kč|€/)).not.toBeInTheDocument()
     })
 

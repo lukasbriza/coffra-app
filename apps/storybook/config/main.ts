@@ -22,7 +22,11 @@ const config: StorybookConfig = {
     files: '**/*.@(mdx|stories.ts|stories.tsx)',
     titlePrefix: titlePrefix(workspace),
   })),
-  addons: [getAbsolutePath('@storybook/addon-links'), getAbsolutePath('@storybook/addon-docs')],
+  addons: [
+    getAbsolutePath('@storybook/addon-links'),
+    getAbsolutePath('@storybook/addon-docs'),
+    getAbsolutePath('@storybook/addon-a11y'),
+  ],
   framework: {
     name: getAbsolutePath('@storybook/react-vite'),
     options: { strictMode: true },

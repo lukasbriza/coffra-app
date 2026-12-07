@@ -23,6 +23,14 @@
   max-width: 100%;
 }
 
+/* A name in a legend stands beside its mark, so its item has a child and the rule of a line of text passes it by. */
+.skeleton[data-surface] li:has(> [data-mark]) {
+  color: transparent;
+  clip-path: inset(calc((1lh - 0.75em) / 2) 0 round var(--radius-full));
+  animation: pulse var(--duration-pulse) ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
+}
+
 /* The colour keys, the bars and the slices of a ring lose their colours. */
 .skeleton[data-surface] [data-color] {
   animation: pulse var(--duration-pulse) ease-in-out infinite;
@@ -54,6 +62,7 @@
 }
 
 .skeleton[data-surface='light'] :is(h1, h2, h3, p, span, li, button):not(:has(*)):not(:empty),
+.skeleton[data-surface='light'] li:has(> [data-mark]),
 .skeleton[data-surface='light'] svg:not([data-icon]) {
   background: var(--color-bg-sunken);
 }
@@ -68,9 +77,12 @@
   }
 }
 
+/* The selectors repeat the ones that pulse: a shorter selector loses to them and the motion goes on. */
 @media (prefers-reduced-motion: reduce) {
-  .skeleton[data-surface] :is(h1, h2, h3, p, span, li, button, svg),
-  .skeleton[data-surface] [data-color] {
+  .skeleton[data-surface] :is(h1, h2, h3, p, span, li, button):not(:has(*)):not(:empty),
+  .skeleton[data-surface] li:has(> [data-mark]),
+  .skeleton[data-surface] [data-color],
+  .skeleton[data-surface='light'] svg:not([data-icon]) {
     animation: none;
   }
 }

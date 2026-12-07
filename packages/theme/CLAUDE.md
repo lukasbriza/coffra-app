@@ -22,6 +22,11 @@ The theme of the Coffra design as plain CSS. Inherits monorepo conventions from 
 
 An app imports `theme.css` and `base.css` once, in this order.
 
+**The focus ring** is `accent.primary`, 2 px, offset 2 px. Inside an element with `data-surface="band"` (the band of
+a screen, the band of a story) it is `band.text.primary`: the accent has 2.3 : 1 against the track of a segmented
+control and 2.7 : 1 against a notice on the band, below the 3 : 1 a focus indicator needs. A new dark surface that holds
+focusable controls carries the same attribute.
+
 ## The rule: values come from the tokens
 
 No hex colour, size or font size is written in `src/` (`test/source.spec.ts` fails on a bare hex in the TypeScript,

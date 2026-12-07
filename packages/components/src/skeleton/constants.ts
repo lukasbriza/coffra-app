@@ -9,8 +9,12 @@ import { RING_SIZE, type RingCardSlice } from '../ring-card'
  */
 export const shape = (length: number): string => 'x'.repeat(length)
 
-/** A sentence of placeholder words, so a shape that wraps (the note under the trend) takes as many lines as text does. */
-export const SENTENCE = Array.from({ length: 12 }, () => shape(6)).join(' ')
+/**
+ * A sentence of placeholder words, so the note under the trend takes as many lines as text does. The real note is one
+ * line today (six words of five letters are 240 px at the size of the note, the real line is about 270): a longer
+ * sentence would make the skeleton one line taller than the card. A longer real note needs a longer sentence here.
+ */
+export const SENTENCE = Array.from({ length: 6 }, () => shape(5)).join(' ')
 
 /** The amounts of the skeleton, as wide as an amount with its currency. */
 export const AMOUNT = shape(11)

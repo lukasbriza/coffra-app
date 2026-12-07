@@ -1,0 +1,27 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './icon.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+One icon of the design, picked by name. It is decoration: the control or the text next to it carries the meaning, so
+the icon is hidden from assistive technology. Put it on an `IconTile`, an icon never floats on its own.
+
+### Usage
+
+<Source language="tsx" code={`import { Icon, IconTile } from '@lukasbriza/coffra-components'
+
+<IconTile>
+  <Icon name="overview" />
+</IconTile>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Default} />
+
+<Stories of={stories} includePrimary={false} />

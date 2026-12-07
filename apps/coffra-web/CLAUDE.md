@@ -94,10 +94,12 @@ Rules:
 - When consuming a monorepo package with TypeScript, add it to `next.config.mjs` → `transpilePackages`
   (`coffra-components`, `coffra-logic`, `coffra-theme`, `coffra-tokens`). `coffra-styles` holds only stylesheets.
 - The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
-- **Page frame:** a screen returns a `PageBand` and a `PageContent` (`@/layout/page-frame`) as siblings; they and the
-  parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `band`, `content` and `tabs`. Error and
-  not-found pages use `PageContent` too. Keep `page-frame` and `app-frame` apart: a barrel with both would pull
-  `server-only` into the client error boundary.
+- **Page frame:** a screen returns one `PageMain` (`@/layout/page-frame`), the `main` landmark, that holds a `PageBand`
+  and a `PageContent` (plain `div`s) as siblings, so the title and the verdict are inside the landmark. `PageMain` and
+  the parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `main` and `tabs`. `StateScreen`,
+  error and not-found pages use `PageMain` too. `PageBand` carries `data-surface="band"`, which gives the focus ring on
+  the dark band its own colour (see `coffra-theme`). Keep `page-frame` and `app-frame` apart: a barrel with both would
+  pull `server-only` into the client error boundary.
 
 ## API client
 
@@ -123,7 +125,9 @@ Rules:
   transition); its `isPending` marks the band and the content `aria-busy`. The switch takes the selected period from the
   server, never from `useSearchParams`: on a repeated `?period=` the client would read another one than the server.
   Format and translate on the server, so Node and the browser cannot print different text.
-- **States without figures** are the `StateScreen` (client: the real header and a notice or a skeleton): an empty window
+- **States without figures** are the `StateScreen` (client: the real header and a notice or a skeleton). Without
+  `content` the band takes the whole screen (`fill` of `PageBand`) and the notice stands in the middle of the room under
+  the header; the skeleton has `content` and is laid out as the screen with data. The states are: an empty window
   and a lapsed session (401, `ApiError` of `loadAnswer`) from `page.tsx`, a failed load from `error.tsx` (never shows the
   error, retries with `router.refresh()` and `reset()`), the first load from `loading.tsx` (skeletons of
   `coffra-components`). A period the API refuses (400) goes back to `?period=6m` once. A change of the period keeps the old

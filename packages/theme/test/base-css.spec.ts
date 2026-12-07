@@ -34,4 +34,10 @@ describe('base.css', () => {
       /:focus-visible \{\s+outline: var\(--border-width-focus\) solid var\(--color-accent-primary\);\s+outline-offset: var\(--border-width-focus\);/,
     )
   })
+
+  it('draws the focus ring in the text colour of the band on the dark band, where the accent is too dim', () => {
+    expect(css).toMatch(
+      /\[data-surface='band'\] :focus-visible,\s+\[data-surface='band'\]:focus-visible \{\s+outline-color: var\(--color-band-text-primary\);/,
+    )
+  })
 })

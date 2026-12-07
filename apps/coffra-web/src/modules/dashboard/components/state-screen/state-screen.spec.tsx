@@ -73,12 +73,38 @@ describe('StateScreen', () => {
     expect(screen.queryByText('1. 6. – 30. 11. 2026')).not.toBeInTheDocument()
   })
 
+  it('draws no empty line under the title when there is no caption', () => {
+    const { container } = render(<StateScreen>notice</StateScreen>)
+
+    expect(container.querySelector('header p')).toBeNull()
+  })
+
+  it('gives the whole screen to the band when there is nothing below it', () => {
+    render(<StateScreen>notice</StateScreen>)
+    const main = screen.getByRole('main')
+
+    expect(main.children).toHaveLength(1)
+    expect(main.firstElementChild).toHaveAttribute('data-fill', 'true')
+  })
+
+  it('lays the band and the page below it out as usual when there is content', () => {
+    render(<StateScreen content={<p>below</p>}>notice</StateScreen>)
+    const main = screen.getByRole('main')
+
+    expect(main.children).toHaveLength(2)
+    expect(main.firstElementChild).not.toHaveAttribute('data-fill')
+  })
+
   it('announces that it waits for its data only when it is busy', () => {
-    const { container, rerender } = render(<StateScreen>notice</StateScreen>)
+    const { container, rerender } = render(<StateScreen content="below">notice</StateScreen>)
 
     expect(container.querySelector('[aria-busy]')).toBeNull()
 
-    rerender(<StateScreen busy>notice</StateScreen>)
+    rerender(
+      <StateScreen busy content="below">
+        notice
+      </StateScreen>,
+    )
 
     expect(container.querySelectorAll('[aria-busy="true"]')).toHaveLength(2)
   })

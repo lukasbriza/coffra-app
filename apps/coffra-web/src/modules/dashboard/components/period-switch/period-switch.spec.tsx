@@ -55,6 +55,9 @@ const renderSwitch = () =>
 
 const getBand = () => screen.getByRole('group', { name: 'Období' }).closest('[aria-busy]')
 
+// The content is the second part that can be busy, after the band.
+const getContent = () => document.querySelectorAll('[aria-busy]')[1]
+
 describe('PeriodSwitch', () => {
   beforeEach(() => {
     replace.mockReset()
@@ -71,12 +74,12 @@ describe('PeriodSwitch', () => {
   it('marks the band and the content as busy until the new data arrive', () => {
     renderSwitch()
     expect(getBand()).toHaveAttribute('aria-busy', 'false')
-    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'false')
+    expect(getContent()).toHaveAttribute('aria-busy', 'false')
 
     fireEvent.click(screen.getByRole('button', { name: '3 měsíce' }))
 
     expect(getBand()).toHaveAttribute('aria-busy', 'true')
-    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true')
+    expect(getContent()).toHaveAttribute('aria-busy', 'true')
     // The page stays on screen, with the old period still pressed.
     expect(screen.getByRole('button', { name: '6 měsíců' })).toHaveAttribute('aria-pressed', 'true')
   })

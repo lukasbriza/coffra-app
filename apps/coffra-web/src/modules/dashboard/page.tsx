@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 
 import { getScopedI18n } from '@/i18n/server'
+import { PageMain } from '@/layout/page-frame'
 import { formatDateRange } from '@/lib/format'
 import { PeriodNavigationContext } from '@/shared/context/period-navigation'
 import type { WebPage, WebSearchPageProps } from '@/shared/types'
@@ -140,20 +141,22 @@ export const DashboardPage: WebPage<WebSearchPageProps> = async ({ params, searc
 
   return (
     <PeriodNavigationContext>
-      <BusyPageBand>
-        <PageHeader
-          actionLabel={navigation('addTransaction')}
-          caption={toWindowCaption(dashboard, locale, t)}
-          title={t('title')}
-        >
-          <CurrencySwitch currencies={views.map(({ currency }) => currency)} label={t('controls.currency')} />
-          <PeriodSwitch label={t('controls.period')} options={periodOptions} value={period} />
-        </PageHeader>
-        <SelectedCurrency panels={bandPanels} />
-      </BusyPageBand>
-      <BusyPageContent>
-        <SelectedCurrency panels={contentPanels} />
-      </BusyPageContent>
+      <PageMain>
+        <BusyPageBand>
+          <PageHeader
+            actionLabel={navigation('addTransaction')}
+            caption={toWindowCaption(dashboard, locale, t)}
+            title={t('title')}
+          >
+            <CurrencySwitch currencies={views.map(({ currency }) => currency)} label={t('controls.currency')} />
+            <PeriodSwitch label={t('controls.period')} options={periodOptions} value={period} />
+          </PageHeader>
+          <SelectedCurrency panels={bandPanels} />
+        </BusyPageBand>
+        <BusyPageContent>
+          <SelectedCurrency panels={contentPanels} />
+        </BusyPageContent>
+      </PageMain>
     </PeriodNavigationContext>
   )
 }

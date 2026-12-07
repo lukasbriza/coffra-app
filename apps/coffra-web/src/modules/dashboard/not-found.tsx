@@ -1,3 +1,7 @@
-import { PageContent } from '@/layout/page-frame'
+import { PageContent, PageMain } from '@/layout/page-frame'
 
-export const NotFoundPage = () => <PageContent>Not found</PageContent>
+export const NotFoundPage = () => (
+  <PageMain>
+    <PageContent>Not found</PageContent>
+  </PageMain>
+)

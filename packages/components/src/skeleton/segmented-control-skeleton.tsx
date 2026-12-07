@@ -4,10 +4,11 @@ import { SegmentedControl } from '../segmented-control'
 
 import { Skeleton } from './skeleton'
 
-// Capital letters, as wide as the codes of the currencies they stand for.
+// Capital letters, as wide as the codes of the currencies they stand for: `ZZZ` is 27.1 px at the size of a segment
+// (`CZK` is 26.9) and `SSS` 26.0 (`EUR` is 25.2), so the control is about 1 px wider than the real one, not 7.
 const OPTIONS = [
-  { value: 'first', label: 'XXX' },
-  { value: 'second', label: 'XXX' },
+  { value: 'first', label: 'ZZZ' },
+  { value: 'second', label: 'SSS' },
 ]
 
 const noop = () => {

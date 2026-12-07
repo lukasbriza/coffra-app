@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
@@ -9,7 +12,16 @@ import { ShareListSkeleton } from './share-list-skeleton'
 import { VerdictSkeleton } from './verdict-skeleton'
 
 /** The words of a skeleton: only placeholder letters, never a sentence a reader could take for data. */
-const readableText = (element: Element) => element.textContent.replaceAll(/[xX\s]/g, '')
+const readableText = (element: Element) => element.textContent.replaceAll(/[xXZS\s]/g, '')
+
+const readStylesheet = () =>
+  readFileSync(path.join(import.meta.dirname, 'skeleton.module.css'), 'utf8').replaceAll(/\/\*[\s\S]*?\*\//g, '')
+
+/** The selectors that make text transparent. A spec renders no stylesheet, so the wrapper is found by `inert`. */
+const readHidingSelectors = () =>
+  [...readStylesheet().matchAll(/([^{}]+)\{[^{}]*color: transparent/g)].map(([, selector = '']) =>
+    selector.trim().replaceAll('.skeleton', '[inert]'),
+  )
 
 describe.each([
   ['VerdictSkeleton', <VerdictSkeleton key="verdict" />],
@@ -29,6 +41,18 @@ describe.each([
     const { container } = render(skeleton)
 
     expect(readableText(container)).toBe('')
+  })
+
+  it('has no placeholder letter the stylesheet leaves visible', () => {
+    const { container } = render(skeleton)
+    const hidden = readHidingSelectors()
+    const visible = [...container.querySelectorAll('*')].filter(
+      (element) =>
+        [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) &&
+        !hidden.some((selector) => element.matches(selector)),
+    )
+
+    expect(visible.map((element) => element.outerHTML)).toEqual([])
   })
 })
 
@@ -55,5 +79,15 @@ describe('Skeleton shapes', () => {
 
     expect(band.container.firstElementChild).toHaveAttribute('data-surface', 'band')
     expect(light.container.firstElementChild).toHaveAttribute('data-surface', 'light')
+  })
+})
+
+describe('Skeleton motion', () => {
+  it('stops every pulse for a reader who asks for less motion, with the selectors that start it', () => {
+    const [rules = '', reduced = ''] = readStylesheet().split('@media (prefers-reduced-motion: reduce)')
+    const pulsing = [...rules.matchAll(/([^{}]+)\{[^{}]*animation: pulse/g)].map(([, selector = '']) => selector.trim())
+
+    expect(pulsing).not.toHaveLength(0)
+    for (const selector of pulsing) expect(reduced).toContain(selector)
   })
 })
