@@ -38,6 +38,17 @@ describe('AppFrame', () => {
     expect(screen.getByRole('main')).toHaveTextContent('content')
   })
 
+  it('starts with a link past the navigation to the main content', async () => {
+    loadCurrentUser.mockResolvedValue({ id: '8f5c1c3e-0000-4000-8000-000000000001', email: 'dev@coffra.local' })
+
+    await openFrame()
+
+    const [first] = screen.getAllByRole('link')
+
+    expect(first).toHaveAccessibleName('skip')
+    expect(first).toHaveAttribute('href', '#main-content')
+  })
+
   it('renders the screen without a user', async () => {
     const nobody: CurrentUser | undefined = undefined
     loadCurrentUser.mockResolvedValue(nobody)

@@ -21,6 +21,8 @@ import type { StateScreenProps } from './state-screen.types'
  * Without `content` there is nothing below the band: the band takes the whole screen and its children stand in the
  * middle of it. With `content` (the skeleton) the screen is laid out as the one with data.
  *
+ * The skeleton is hidden from assistive technology, so a busy screen says in words that it is loading.
+ *
  * It reads its words on the client, because `loading.tsx` and `error.tsx` get no request from the server. Without a
  * `period` it takes the one in the URL.
  */
@@ -37,6 +39,12 @@ export const StateScreen = ({ period, caption = '', controls, busy, children, co
   return (
     <PeriodNavigationContext>
       <PageMain>
+        {/* Outside the busy parts: a screen reader may hold back what changes inside one. */}
+        {busy === true ? (
+          <p className={styles.announcement} role="status">
+            {t('states.loading')}
+          </p>
+        ) : null}
         <PageBand busy={busy} fill={fill}>
           <PageHeader actionLabel={navigation('addTransaction')} caption={caption} title={t('title')}>
             {controls}

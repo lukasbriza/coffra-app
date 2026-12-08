@@ -7,6 +7,7 @@ export default {
     group: 'Money',
     overview: 'Overview',
     addTransaction: 'Add transaction',
+    skip: 'Skip to content',
   },
   dashboard: {
     title: 'Overview',
@@ -67,6 +68,7 @@ export default {
       note: 'Totals include planned payments up to {date}.',
     },
     states: {
+      loading: 'Loading the overview',
       empty: {
         title: 'No income or expenses',
         text: 'Nothing came in or went out in {range}. Transfers between accounts and opening balances are not counted in the overview.',

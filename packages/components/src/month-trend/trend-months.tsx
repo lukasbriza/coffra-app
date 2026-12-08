@@ -1,6 +1,6 @@
 'use client'
 
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
 
 import { Amount } from '../amount'
 
@@ -19,6 +19,10 @@ const KEY_TARGETS: Record<string, (index: number, last: number) => number> = {
  * One button per month laid over the plot, each holding the figures of its month. The pointer and the keyboard show the
  * same node a screen reader reads. The whole row is one stop of the Tab key; the arrows, Home and End move inside it,
  * and Escape hides the figures.
+ *
+ * For a finger or a pen the row is one target where the position picks the month: sliding along it shows the month under
+ * the pointer and lifting keeps it. The zone of one month is too narrow to be hit on its own on a phone with a year of
+ * data.
  */
 export const TrendMonths = ({ months, names }: { months: readonly MonthTrendMonth[]; names: MonthTrendNames }) => {
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
@@ -66,12 +70,30 @@ export const TrendMonths = ({ months, names }: { months: readonly MonthTrendMont
     buttons.current[Math.min(Math.max(KEY_TARGETS[event.key](index, last), 0), last)]?.focus()
   }
 
+  /** The month under a horizontal position; past either end it is the month of that end. */
+  const monthAt = (x: number) => {
+    const index = buttons.current.findIndex((button) => button !== null && x < button.getBoundingClientRect().right)
+
+    return index === -1 ? last : Math.min(index, last)
+  }
+
+  // A finger keeps sending its events to the zone it landed on, so the month comes from the position, not the target.
+  const handlePointerMove = ({ pointerType, clientX }: PointerEvent) => {
+    if (pointerType !== 'mouse') setShown(monthAt(clientX))
+  }
+
+  const handlePointerUp = ({ pointerType, clientX }: PointerEvent) => {
+    if (pointerType !== 'mouse') buttons.current[monthAt(clientX)]?.focus()
+  }
+
   return (
     <div
       className={styles.months}
       onPointerLeave={() => {
         setShown(held)
       }}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
     >
       {months.map(({ id, name, income, expense, net }, index) => (
         <button

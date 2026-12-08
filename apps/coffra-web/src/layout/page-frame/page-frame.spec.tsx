@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { MAIN_ID } from './constants'
 import { PageBand } from './page-band'
 import { PageContent } from './page-content'
 import { PageMain } from './page-main'
@@ -61,6 +62,13 @@ describe('PageContent', () => {
 })
 
 describe('PageMain', () => {
+  it('can take the focus of the skip link', () => {
+    render(<PageMain>screen</PageMain>)
+
+    expect(screen.getByRole('main')).toHaveAttribute('id', MAIN_ID)
+    expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1')
+  })
+
   it('is the one main landmark and holds the band and the content', () => {
     render(
       <PageMain>

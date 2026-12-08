@@ -98,7 +98,8 @@ Rules:
   and a `PageContent` (plain `div`s) as siblings, so the title and the verdict are inside the landmark. `PageMain` and
   the parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `main` and `tabs`. `StateScreen`,
   error and not-found pages use `PageMain` too. `PageBand` carries `data-surface="band"`, which gives the focus ring on
-  the dark band its own colour (see `coffra-theme`). Keep `page-frame` and `app-frame` apart: a barrel with both would
+  the dark band its own colour (see `coffra-theme`). `PageMain` has the id `MAIN_ID`: the skip link of `app-frame`, the
+  first stop of Tab, moves the focus there. Keep `page-frame` and `app-frame` apart: a barrel with both would
   pull `server-only` into the client error boundary.
 
 ## API client

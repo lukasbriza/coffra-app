@@ -22,15 +22,15 @@ the three state screens · Date: 2026-12-07.
 
 ## Deviations
 
-| #   | Where                   | Deviation                                                                                                                                                                                                        | Status                    |
-| --- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| 1   | Navigation, all widths  | One item (Přehled) instead of five                                                                                                                                                                               | accepted (requester)      |
-| 2   | Month trend note        | A short static sentence instead of the paragraph about a planned payment; the card is 18 px (1440, 768) or 36 px (1100, 390) shorter. The contract does not mark planned payments (assumption 5 of the web plan) | open: requester to accept |
-| 3   | Sidebar                 | Sticky and as high as the window; the design draws it as high as the page                                                                                                                                        | open: requester to accept |
-| 4   | Skeleton                | Shapes follow placeholder text, so their widths differ from the fixed blocks of the design (the legend of the trend has three, not one); no shape under the title, where the design has one; page heights match   | open: requester to accept |
-| 5   | Skeleton, 1100 and 768  | The page jumped when data arrived (wrapped sum, wider legend, longer note)                                                                                                                                       | fixed                     |
-| 6   | Title without a caption | An empty line moved the title by 2 px                                                                                                                                                                            | fixed                     |
-| 7   | `empty`, `error`, `401` | The band takes the whole screen and the notice stands in its middle; the design draws a band as high as the notice with the page below. Changed after the measurements above                                      | accepted (requester)      |
+| #   | Where                   | Deviation                                                                                                                                                                                                        | Status               |
+| --- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 1   | Navigation, all widths  | One item (Přehled) instead of five                                                                                                                                                                               | accepted (requester) |
+| 2   | Month trend note        | A short static sentence instead of the paragraph about a planned payment; the card is 18 px (1440, 768) or 36 px (1100, 390) shorter. The contract does not mark planned payments (assumption 5 of the web plan) | accepted (requester) |
+| 3   | Sidebar                 | Sticky and as high as the window; the design draws it as high as the page                                                                                                                                        | accepted (requester) |
+| 4   | Skeleton                | Shapes follow placeholder text, so their widths differ from the fixed blocks of the design (the legend of the trend has three, not one); no shape under the title, where the design has one; page heights match  | accepted (requester) |
+| 5   | Skeleton, 1100 and 768  | The page jumped when data arrived (wrapped sum, wider legend, longer note)                                                                                                                                       | fixed                |
+| 6   | Title without a caption | An empty line moved the title by 2 px                                                                                                                                                                            | fixed                |
+| 7   | `empty`, `error`, `401` | The band takes the whole screen and the notice stands in its middle; the design draws a band as high as the notice with the page below. Changed after the measurements above                                     | accepted (requester) |
 
 ## Accessibility findings
 
@@ -39,12 +39,27 @@ the three state screens · Date: 2026-12-07.
 | 7   | Title, verdict and charts were outside the `main` landmark                                                 | fixed (`PageMain`)                     |
 | 8   | Focus ring on the dark band 2.27 – 2.73 : 1 against the controls (needs 3 : 1)                             | fixed: 12.3 : 1 and 14.8 : 1           |
 | 9   | `prefers-reduced-motion` did not stop the pulse of the skeleton (selector specificity)                     | fixed: 160 running animations → 0      |
-| 10  | Month trend with 12 months at 390: touch zones 23.3 px wide, the two end zones 11.7 px (WCAG 2.5.8: 24 px) | open                                   |
+| 10  | Month trend with 12 months at 390: touch zones 23.3 px wide, the two end zones 11.7 px (WCAG 2.5.8: 24 px) | fixed after the task, see below        |
 | 11  | Period change: secondary text of the dimmed content 2.64 : 1 on white (primary 4.72, band 6.18)            | accepted in W22 (`opacity.busy` 0.6)   |
-| 12  | First load: the skeleton is `aria-hidden` and only `aria-busy` is set, so no text announces the loading    | open                                   |
-| 13  | No skip link                                                                                               | open                                   |
-| 14  | `favicon.ico` answers 404 (Lighthouse best practices 96)                                                   | open, not an accessibility rule        |
+| 12  | First load: the skeleton is `aria-hidden` and only `aria-busy` is set, so no text announces the loading    | fixed after the task                   |
+| 13  | No skip link                                                                                               | fixed after the task                   |
+| 14  | `favicon.ico` answers 404 (Lighthouse best practices 96)                                                   | fixed after the task                   |
 | 15  | „Přidat transakci“ is `aria-disabled` without `href`, so Tab skips it                                      | intended until the transactions screen |
+
+## After the task (2026-12-08)
+
+- Finding 10: for a finger or a pen the plot is one target where the position picks the month (a slide shows the month
+  under it, lifting keeps it), which WCAG 2.5.8 counts as one target; a vertical swipe still scrolls. The two end zones
+  reach 12 px past the plot. One month alone is still 23.3 px wide at 390 and 17 px at 320: wider ones would need a
+  change of the design.
+- Finding 12: a busy screen holds a `status` with „Načítá se přehled“. Seen in the accessibility tree, not heard in a
+  screen reader.
+- Finding 13: „Přeskočit na obsah“ is the first stop of Tab and moves the focus to `main`.
+- Finding 14: `src/app/favicon.ico`, a „C“ on `accent.primary`. A placeholder, the design has no mark.
+- Real `coffra-be`: 588 checks of the page against the answer of the API (totals, shares, every category and month,
+  `3m`, `6m`, `1y`, both currencies, `cs` and `en`), no mismatch. Currency and period switch, retry after the API came
+  back, no token. The empty user was not repeated.
+- axe: page 48 runs and stories 154 runs, no violation. Lighthouse: accessibility 100, best practices 100.
 
 ## Automated checks
 

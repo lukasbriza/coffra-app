@@ -58,6 +58,13 @@ const getLayer = (layer: string) => screen.getByRole('img').querySelector(`[data
 
 const getNetKey = () => within(screen.getByRole('list')).getByText('Rozdíl').querySelector('[data-mark="net"]')
 
+/** jsdom lays nothing out: gives the three zones the widths 40, 60 and 40, as the stylesheet would. */
+const layZones = () => {
+  for (const [index, button] of screen.getAllByRole('button').entries()) {
+    button.getBoundingClientRect = () => ({ right: [40, 100, 140][index] }) as DOMRect
+  }
+}
+
 describe('MonthTrend', () => {
   it('is named by its title and carries the caption and the note', () => {
     renderTrend()
@@ -230,6 +237,47 @@ describe('MonthTrend', () => {
     fireEvent.click(getMonth('říjen'))
 
     expect(getShown()).toEqual([getMonth('říjen')])
+  })
+
+  describe('with a finger', () => {
+    it.each([
+      [-20, 'září'],
+      [39, 'září'],
+      [41, 'říjen'],
+      [139, 'listopad'],
+      [400, 'listopad'],
+    ])('shows the month under the position %d, whatever zone the finger landed on', (clientX, name) => {
+      renderTrend()
+      layZones()
+
+      fireEvent.pointerMove(getMonth('září'), { pointerType: 'touch', clientX })
+
+      expect(getShown()).toEqual([getMonth(name)])
+    })
+
+    it('keeps the month the finger was lifted over', () => {
+      renderTrend()
+      layZones()
+
+      fireEvent.pointerMove(getMonth('září'), { pointerType: 'touch', clientX: 120 })
+      fireEvent.pointerUp(getMonth('září'), { pointerType: 'touch', clientX: 120 })
+      // The pointer leaves the row of zones, as a finger does right after it is lifted.
+      fireEvent.pointerOut(getMonth('září'), { pointerType: 'touch', relatedTarget: document.body })
+
+      expect(getMonth('listopad')).toHaveFocus()
+      expect(getShown()).toEqual([getMonth('listopad')])
+    })
+
+    it('leaves the mouse to the zone it is over', () => {
+      renderTrend()
+      layZones()
+
+      fireEvent.pointerMove(getMonth('září'), { pointerType: 'mouse', clientX: 120 })
+      fireEvent.pointerUp(getMonth('září'), { pointerType: 'mouse', clientX: 120 })
+
+      expect(getShown()).toEqual([])
+      expect(document.body).toHaveFocus()
+    })
   })
 
   it('keeps a stop of the Tab key when another period brings fewer months', async () => {

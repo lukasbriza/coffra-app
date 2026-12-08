@@ -137,16 +137,20 @@
   stroke: var(--color-chart-expense);
 }
 
-/* The buttons of the months over the drawing. */
+/*
+ * The buttons of the months over the drawing, reaching past it on both sides, as far as the gap to the axis, so the two
+ * outer ones can be hit. A horizontal slide picks a month, a vertical one still scrolls the page.
+ */
 .months {
   position: absolute;
-  inset: calc(var(--line-height-caption) / 2) 0;
+  inset: calc(var(--line-height-caption) / 2) calc(var(--space-3) * -1);
   display: flex;
+  touch-action: pan-y;
 }
 
 /*
- * A button covers the part of the plot that is nearest to its month. The outer two are half as wide, so the point of a
- * month is in the middle of its button, and at the outer edge of the first and the last one.
+ * A button covers the part of the plot that is nearest to its month. The outer two get half of that, plus the reach past
+ * the plot, so the point of a month is where it was: at the edge of the plot for the first and the last one.
  */
 .zone {
   flex: 1 1 0;
@@ -162,7 +166,12 @@
 
 .zone:first-child,
 .zone:last-child {
-  flex-grow: 0.5;
+  flex: 0.5 1 var(--space-3);
+}
+
+/* Inside the zone, or the ring of the first month would run over the figures of the axis. */
+.zone:focus-visible {
+  outline-offset: calc(var(--border-width-focus) * -1);
 }
 
 /* The line through the point of the month. */
@@ -172,11 +181,11 @@
 }
 
 .zone[data-active]:first-child {
-  background-position: left;
+  background-position: left var(--space-3) top;
 }
 
 .zone[data-active]:last-child {
-  background-position: right;
+  background-position: right var(--space-3) top;
 }
 
 /* Out of sight, still the name of its button. */
@@ -206,11 +215,11 @@
 }
 
 .zone[data-active] .tooltip[data-side='start'] {
-  left: 0;
+  left: var(--space-3);
 }
 
 .zone[data-active] .tooltip[data-side='end'] {
-  right: 0;
+  right: var(--space-3);
 }
 
 .tooltipName {

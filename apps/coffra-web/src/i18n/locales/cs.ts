@@ -4,6 +4,7 @@ export default {
     group: 'Peníze',
     overview: 'Přehled',
     addTransaction: 'Přidat transakci',
+    skip: 'Přeskočit na obsah',
   },
   dashboard: {
     title: 'Přehled',
@@ -64,6 +65,7 @@ export default {
       note: 'Součty zahrnují i plánované platby do {date}.',
     },
     states: {
+      loading: 'Načítá se přehled',
       empty: {
         title: 'Žádné příjmy ani výdaje',
         text: 'V období {range} nic nepřibylo. Převody mezi účty a počáteční zůstatky se do přehledu nepočítají.',

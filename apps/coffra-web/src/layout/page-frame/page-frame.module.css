@@ -18,6 +18,11 @@
   grid-template-rows: auto 1fr;
 }
 
+/* It takes the focus only from the skip link, and a ring around the whole screen would say nothing. */
+.main:focus {
+  outline: none;
+}
+
 /* The dark band at the top of a screen. */
 .band {
   display: flex;

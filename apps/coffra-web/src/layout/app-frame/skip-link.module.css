@@ -1,0 +1,28 @@
+/* A pill over the corner of the page, above the navigation it skips. */
+.link {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+/* Still in the order of the Tab key, only not seen. */
+.link:not(:focus) {
+  overflow: hidden;
+  width: 1px;
+  min-height: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

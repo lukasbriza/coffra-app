@@ -95,6 +95,21 @@ describe('StateScreen', () => {
     expect(main.firstElementChild).not.toHaveAttribute('data-fill')
   })
 
+  it('says in words that it is loading only while it is busy, outside the busy parts', () => {
+    const { rerender } = render(<StateScreen content="below">notice</StateScreen>)
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+
+    rerender(
+      <StateScreen busy content="below">
+        notice
+      </StateScreen>,
+    )
+
+    expect(screen.getByRole('status')).toHaveTextContent('states.loading')
+    expect(screen.getByRole('status').closest('[aria-busy]')).toBeNull()
+  })
+
   it('announces that it waits for its data only when it is busy', () => {
     const { container, rerender } = render(<StateScreen content="below">notice</StateScreen>)
 
