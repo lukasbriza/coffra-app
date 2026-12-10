@@ -54,7 +54,10 @@ is `@lukasbriza/coffra-theme`, `packages/styles` is `@lukasbriza/coffra-styles` 
 and still say `tokens`, `theme`, `styles` and `components`; in this repo read them as the `coffra-*` package. A new
 `app-storybook` copy is named `@lukasbriza/coffra-storybook` and imports `@lukasbriza/coffra-theme`. `packages/logic`
 (`@lukasbriza/coffra-logic`) has no template or generator: it is copied by hand from `packages/tokens` and holds the
-framework-free logic shared by the web and the mobile app (see its `CLAUDE.md`).
+framework-free logic shared by the web and the mobile app (see its `CLAUDE.md`). `apps/storybook`
+(`@lukasbriza/coffra-storybook`, port 6006) shows the stories of `coffra-components`, `coffra-styles` and `coffra-theme`,
+which live in each package. The web is `apps/coffra-web` (`@lukasbriza/coffra-web`, port 3001; `README.md` there says
+how to run it).
 
 **The web of this project uses no MUI and no Emotion.** `coffra-theme`, `coffra-styles` and `coffra-components` are
 CSS: custom properties generated from `coffra-tokens` and CSS Modules, so components can render on the server. The
@@ -122,8 +125,8 @@ pnpm format     # prettier write
   wired (a Starter plan shares a 6-call monthly limit across read and write), so the hand-off is
   two free plugins: Tokens Studio for variables, html2figma for layers. `/design` resolves two
   workspaces and confirms both before dispatching: `<ui>` (where output is written) and `<api>`
-  (where the contract and `docs/decisions/` are read). Here that is a future frontend app in
-  `apps/` against `apps/coffra-be` + `packages/api`.
+  (where the contract and `docs/decisions/` are read). Here that is `apps/coffra-web` against
+  `apps/coffra-be` + `packages/api`.
 - Hooks (`.claude/settings.json`, committed): a `PreToolUse` guard
   (`.claude/hooks/guard-generated.mjs`) blocks `Write`/`Edit` into generated/build output
   (`dist/`, `build/`, `.next/`, `.turbo/`, `coverage/`, `*.tsbuildinfo`, prisma `generated/`,

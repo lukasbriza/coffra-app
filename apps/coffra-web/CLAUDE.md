@@ -1,7 +1,7 @@
-# CLAUDE.md — Next.js app
+# CLAUDE.md — coffra-web (Next.js app)
 
 Per-app context. Inherits monorepo conventions from the root `CLAUDE.md`; this file
-covers only what is specific to a Next.js app.
+covers only what is specific to the web of Coffra. How to run it is in `README.md`.
 
 ## Stack
 
@@ -25,7 +25,9 @@ covers only what is specific to a Next.js app.
   `@/mocks/…`). Node environment; a component spec opts into jsdom
   with `// @vitest-environment jsdom`. `server-only` is replaced by its own empty module (`vitest.config.mjs`). `pnpm ts` is
   `tsc --noEmit`.
-- Dev: this app runs on port **3001**; `coffra-be` runs locally on 3000 and the web calls it.
+- Dev: this app runs on port **3001**; `coffra-be` runs locally on 3000 and the web calls it. `pnpm dev:local`
+  (`scripts/dev-local.mjs`) starts the dev services, the API and the web and writes a token of the dev user to
+  `.env.development.local`; `--seed` also loads the demo data of the API.
 
 ## Project structure — where things go
 
@@ -34,8 +36,8 @@ implementation in a module. No logic lives in `app/`.
 
 | Path                     | Holds                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/[locale]/**`    | route files (`page.ts`, `layout.ts`, `error.ts`, `not-found.ts`) — **re-export only**                                                                                                                                                                                                                                                                                                             |
-| `src/modules/<feature>/` | the feature's real code: `page.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `index.ts`                                                                                                                                                                                                                                                                                            |
+| `src/app/[locale]/**`    | route files (`page.ts`, `layout.ts`, `loading.ts`, `error.ts`, `not-found.ts`) — **re-export only**                                                                                                                                                                                                                                                                                               |
+| `src/modules/<feature>/` | the feature's real code: `page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `components/`, `hooks/`, `utils/`, `constants.ts`, `types.ts`, `index.ts`; today only `dashboard`                                                                                                                                                                                                               |
 | `src/components/`        | components shared across features (add when the first shared one appears)                                                                                                                                                                                                                                                                                                                         |
 | `src/hooks/`             | hooks shared across features                                                                                                                                                                                                                                                                                                                                                                      |
 | `src/layout/`            | root/web layouts and `fonts.ts` (Urbanist); the root layout imports the global stylesheets of the theme, the web layout wraps the app in `QueryProvider` + `UiStoreProvider`. `app-frame/` (server: loads the user, renders the navigation; used by `(web)/layout.ts`), `page-frame/` (the page grid, `PageBand`, `PageContent`; safe to import from a client component)                          |
@@ -93,7 +95,9 @@ Rules:
   (`next/font` accepts only literals). `next build` downloads the font, so it needs the network.
 - When consuming a monorepo package with TypeScript, add it to `next.config.mjs` → `transpilePackages`
   (`coffra-components`, `coffra-logic`, `coffra-theme`, `coffra-tokens`). `coffra-styles` holds only stylesheets.
-- The packages are consumed from their `dist/`: build them before `dev` (see `README.md`).
+- The packages are consumed from their `dist/`: build them before `dev` and `test` (see `README.md`).
+- A component the design reuses goes to `coffra-components` with a story (`packages/components/stories/`), shown by
+  `apps/storybook`. A component only this app needs stays in `modules/<feature>/components`.
 - **Page frame:** a screen returns one `PageMain` (`@/layout/page-frame`), the `main` landmark, that holds a `PageBand`
   and a `PageContent` (plain `div`s) as siblings, so the title and the verdict are inside the landmark. `PageMain` and
   the parts of `Navigation` place themselves in the grid by the areas `nav`, `top`, `main` and `tabs`. `StateScreen`,
@@ -155,5 +159,5 @@ Rules:
 ## Don't touch
 
 - Generated: `.next/`, `next-env.d.ts`. API schema types live in `@lukasbriza/coffra-api`.
-- This file ships from `templates/app-next/CLAUDE.md`; edit conventions there, not in
-  scaffolded copies, so changes propagate via `turbo gen` / `sync-template`.
+- Scaffolded from `templates/app-next`, but the app has left the template (no MUI, the API only on the server). This file
+  wins over the template and the `coding-conventions` skill; a change of a shared convention still goes to the template.
