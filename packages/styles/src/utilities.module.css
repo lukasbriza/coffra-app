@@ -1,0 +1,10 @@
+/* Styles at least two components of the design share. */
+@layer base, shared;
+
+@layer shared {
+  /* Text of an amount: on one line, in tabular numerals, so digits of amounts line up in columns. */
+  .amount {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}

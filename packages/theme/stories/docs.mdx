@@ -1,21 +1,19 @@
 import { Meta, Source, Title } from '@storybook/addon-docs/blocks'
 
-import { ThemeProvider } from '../src'
+import { buildThemeCss } from '../src/theme-css'
 
 import { usage } from './constants'
-import { ThemeOverview } from './theme-overview'
 
 <Meta title="Docs" />
 <Title>Coffra theme</Title>
 
-The MUI theme of the Coffra design, composed from `@lukasbriza/coffra-tokens`.
+The theme of the Coffra design: the values of `@lukasbriza/coffra-tokens` published as CSS custom properties, and the
+global rules of a page.
 
 ## Usage
 
-<Source language="tsx" code={usage} />
+<Source language="ts" code={usage} />
 
-## Overview
+## Custom properties
 
-<ThemeProvider>
-  <ThemeOverview />
-</ThemeProvider>
+<Source language="css" code={buildThemeCss()} />

@@ -1,0 +1,11 @@
+/* The drawing of one icon: stroked in the text colour of its context, never filled. */
+.icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--border-width-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

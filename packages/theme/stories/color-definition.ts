@@ -1,12 +1,12 @@
-import { webTheme } from '../src/web-theme'
+import { color } from '@lukasbriza/coffra-tokens'
 
-const { accent, amount, background, band, chart, primary, text } = webTheme.palette
+const { accent, amount, band, bg, chart, text } = color
 
 /**
  * One row of the Storybook palette page.
  *
  * @property title - the name of the group
- * @property subtitle - where the group lives on the theme
+ * @property subtitle - the custom properties of the group
  * @property colors - the colours of the group by key
  */
 type ColorGroup = {
@@ -16,36 +16,23 @@ type ColorGroup = {
 }
 
 /**
- * Colours of the theme, grouped as `design/DESIGN.md` describes them, for the Storybook palette page.
+ * Colours of the design, grouped as `design/DESIGN.md` describes them, for the Storybook palette page.
  */
 export const colorDefinition: ColorGroup[] = [
-  {
-    title: 'Primary',
-    subtitle: 'theme.palette.primary',
-    colors: { main: primary.main, contrastText: primary.contrastText },
-  },
-  {
-    title: 'Background',
-    subtitle: 'theme.palette.background',
-    colors: { default: background.default, paper: background.paper, sunken: background.sunken },
-  },
-  {
-    title: 'Text',
-    subtitle: 'theme.palette.text',
-    colors: { primary: text.primary, secondary: text.secondary, onAccent: text.onAccent },
-  },
-  { title: 'Accent', subtitle: 'theme.palette.accent', colors: accent },
-  { title: 'Amount', subtitle: 'theme.palette.amount', colors: amount },
+  { title: 'Background', subtitle: '--color-bg-*', colors: bg },
+  { title: 'Text', subtitle: '--color-text-*', colors: text },
+  { title: 'Accent', subtitle: '--color-accent-*', colors: accent },
+  { title: 'Amount', subtitle: '--color-amount-*', colors: amount },
   {
     title: 'Band',
-    subtitle: 'theme.palette.band',
+    subtitle: '--color-band-*',
     colors: { bg: band.bg, surface: band.surface, track: band.track, selected: band.selected },
   },
-  { title: 'Band text', subtitle: 'theme.palette.band.text', colors: band.text },
-  { title: 'Band amount', subtitle: 'theme.palette.band.amount', colors: band.amount },
+  { title: 'Band text', subtitle: '--color-band-text-*', colors: band.text },
+  { title: 'Band amount', subtitle: '--color-band-amount-*', colors: band.amount },
   {
     title: 'Chart categories',
-    subtitle: 'theme.palette.chart',
+    subtitle: '--color-chart-*',
     colors: {
       series1: chart.series1,
       series2: chart.series2,
@@ -57,7 +44,7 @@ export const colorDefinition: ColorGroup[] = [
   },
   {
     title: 'Chart trend',
-    subtitle: 'theme.palette.chart',
+    subtitle: '--color-chart-*',
     colors: {
       income: chart.income,
       expense: chart.expense,

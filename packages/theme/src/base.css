@@ -1,0 +1,59 @@
+/* The global rules of the design: what a page has before any component. An app imports it once, with `theme.css`. */
+@layer base, shared;
+
+@layer base {
+  html {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  strong,
+  b {
+    font-weight: var(--font-weight-bold);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-normal);
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: tabular-nums;
+  }
+
+  body::backdrop {
+    background-color: var(--color-bg-page);
+  }
+
+  @media print {
+    body {
+      background-color: var(--color-bg-surface);
+    }
+  }
+
+  :focus-visible {
+    outline: var(--border-width-focus) solid var(--color-accent-primary);
+    outline-offset: var(--border-width-focus);
+  }
+
+  /*
+   * On the dark band the accent ring is too dim next to the controls (2.3 : 1 against the track of a segmented control,
+   * 2.7 : 1 against a notice; a focus indicator needs 3 : 1): there it takes the text colour of the band (12 : 1 or more).
+   */
+  [data-surface='band'] :focus-visible,
+  [data-surface='band']:focus-visible {
+    outline-color: var(--color-band-text-primary);
+  }
+}

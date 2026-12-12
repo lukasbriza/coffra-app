@@ -2,22 +2,24 @@
   "name": "@lukasbriza/coffra-styles",
   "version": "0.0.0",
   "private": true,
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
+    "./card.module.css": "./dist/card.module.css",
+    "./series.module.css": "./dist/series.module.css",
+    "./typography.module.css": "./dist/typography.module.css",
+    "./utilities.module.css": "./dist/utilities.module.css"
   },
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
-    "prebuild": "rimraf dist tsconfig.build.tsbuildinfo",
-    "build": "tsc --build tsconfig.build.json",
-    "cleanup": "rimraf .eslintcache .turbo tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo coverage dist node_modules",
+    "prebuild": "rimraf dist",
+    "build": "node scripts/copy-css.mjs",
+    "cleanup": "rimraf .eslintcache .turbo tsconfig.tsbuildinfo coverage dist node_modules",
     "dev": "pnpm run build --watch",
     "fix": "run-p ts format:fix lint:fix",
     "format": "prettier --check \"./**/*.{json,md,mdx}\"",
@@ -28,23 +30,19 @@
     "ts": "tsc --build tsconfig.json"
   },
   "dependencies": {
-    "@emotion/is-prop-valid": "1.4.0",
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
-    "@lukasbriza/coffra-theme": "workspace:*",
-    "@mui/material": "9.2.0",
-    "@mui/styled-engine": "9.1.1",
-    "@mui/system": "9.2.0",
-    "@mui/types": "9.1.1",
-    "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "@lukasbriza/coffra-theme": "workspace:*"
   },
   "devDependencies": {
+    "@lukasbriza/coffra-tokens": "workspace:*",
     "@lukasbriza/eslint-config": "workspace:*",
     "@lukasbriza/ts-config": "workspace:*",
+    "@storybook/addon-docs": "10.4.6",
     "@types/node": "22.20.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "storybook": "10.4.6",
     "typescript": "5.9.3",
     "vitest": "4.1.10"
   }

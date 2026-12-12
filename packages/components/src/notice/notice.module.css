@@ -1,0 +1,87 @@
+/* The box of a message on the band: the tile, then the words and the action. */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: calc(var(--size-column) * 2);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-band-surface);
+  color: var(--color-band-text-primary);
+}
+
+/* The words and the action, under each other, level with the tile's middle. */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-top: calc((var(--size-tile) - var(--line-height-heading)) / 2);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+}
+
+.text {
+  composes: body from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  color: var(--color-band-text-secondary);
+}
+
+/* What the reader can do. A tap target of at least `size.touch` on the compact layout. */
+.action {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-control);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-band-text-primary);
+  white-space: nowrap;
+}
+
+/* The retry: a pill on the surface of the notice. */
+.button {
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-band-track);
+  cursor: pointer;
+}
+
+/* The way back: underlined text. */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-line);
+  text-underline-offset: var(--space-1);
+}
+
+@media (max-width: 1024px) {
+  .notice {
+    max-width: none;
+  }
+
+  .action {
+    min-height: var(--size-touch);
+  }
+}
+
+@media (max-width: 600px) {
+  .notice {
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-md);
+  }
+}

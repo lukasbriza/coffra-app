@@ -1,0 +1,37 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './notice.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+A message in the place of the data a screen could not show: an empty window, a lapsed session, a failed load. One icon
+on a tile, what happened, why and at most one action. It stands on the dark band under the header of the screen, at most
+`size.column × 2` wide, the full width of the band at 1024 and below. An empty window is announced as `status`, a
+failure as `alert`.
+
+The action is a `NoticeButton` (a retry, a pill) or a `NoticeLink` (the way back, underlined text). The link takes its
+anchor from the app through `renderLink`, like the navigation.
+
+### Usage
+
+<Source language="tsx" code={`import { Notice, NoticeButton } from '@lukasbriza/coffra-components'
+
+<Notice
+  action={<NoticeButton onClick={retry}>Zkusit znovu</NoticeButton>}
+  icon="warning"
+  role="alert"
+  title="Přehled se nepodařilo načíst"
+>
+  Zkus to znovu. Když to nepomůže, zkus to za chvíli.
+</Notice>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Empty} />
+
+<Stories of={stories} includePrimary={false} />

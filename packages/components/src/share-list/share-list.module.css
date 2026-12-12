@@ -1,0 +1,116 @@
+.card {
+  composes: card from '@lukasbriza/coffra-styles/card.module.css';
+}
+
+.head {
+  composes: head from '@lukasbriza/coffra-styles/card.module.css';
+}
+
+.heading {
+  composes: heading from '@lukasbriza/coffra-styles/card.module.css';
+}
+
+.title {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+  composes: title from '@lukasbriza/coffra-styles/card.module.css';
+}
+
+.caption {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+  composes: caption from '@lukasbriza/coffra-styles/card.module.css';
+}
+
+/* What stands in place of the list of a side without an amount. */
+.empty {
+  composes: label from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* Rows are set apart by space, never by a rule. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  composes: body from '@lukasbriza/coffra-styles/typography.module.css';
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.key {
+  composes: series from '@lukasbriza/coffra-styles/series.module.css';
+  composes: key from '@lukasbriza/coffra-styles/series.module.css';
+}
+
+.name {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name[data-uncategorized] {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.amount {
+  min-width: var(--size-amount);
+  font-weight: var(--font-weight-semibold);
+  text-align: right;
+}
+
+/* As wide as the key above it, so the bar starts under the name. */
+.indent {
+  flex: none;
+  width: var(--size-key);
+}
+
+.bar {
+  display: flex;
+  flex: 1;
+  height: var(--size-bar);
+  border-radius: var(--radius-full);
+  background: var(--color-chart-track);
+}
+
+.fill {
+  composes: series from '@lukasbriza/coffra-styles/series.module.css';
+
+  border-radius: var(--radius-full);
+  background: currentcolor;
+}
+
+/* A column of one width, so every bar of the list has the same track. */
+.shares {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  flex: none;
+  width: var(--size-shares);
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .amount {
+    min-width: 0;
+  }
+}

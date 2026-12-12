@@ -1,0 +1,6 @@
+/* The row belongs to the page header of the app. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

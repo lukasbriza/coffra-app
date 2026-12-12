@@ -13,15 +13,16 @@ Framework-free design tokens. Inherits root `CLAUDE.md`.
   and read by nothing in this repo.
 - `color` — the Coffra design's colour roles (`bg`, `text`, `accent`, `amount`, `band`, `chart`).
 - `spacing(steps)` + `radius` + `borderWidth` — 4px grid, corner radii, stroke widths.
-- `size` — fixed layout sizes; `breakpoint` — where the web layout changes.
+- `size` — fixed layout sizes; `breakpoint` — where the web layout changes; `opacity` — `busy`, the dim of stale
+  figures while new ones load; `duration` — `pulse`, one cycle of the loading skeleton (ms).
 - `fontSize` + `lineHeight` + `letterSpacing` + `fontWeight` — type scale primitives (unitless px).
 - What each role means, and the Figma mapping: `design/DESIGN.md`, `design/tokens.config.json`.
 
 ## Why it exists
 
-Single source of truth for design values. The web MUI theme (`@lukasbriza/coffra-theme`) is composed from
-`color`, `radius`, `borderWidth`, `size`, `breakpoint`, `spacing` and the type scale, and writes no value of its own
-(the mapping is in its `CLAUDE.md`). A future mobile theme shares `color`, `radius` and `borderWidth` and gets its own
+Single source of truth for design values. The web theme (`@lukasbriza/coffra-theme`) publishes `color`, `radius`,
+`borderWidth`, `size`, `spacing` and the type scale as CSS custom properties and writes no value of its own (the mapping
+is in its `CLAUDE.md`); stylesheets repeat the widths of `breakpoint` in their media queries. A future mobile theme shares `color`, `radius` and `borderWidth` and gets its own
 type scale and spacing (`design/DESIGN.md` → Native).
 
 ## Rules

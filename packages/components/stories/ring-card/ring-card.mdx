@@ -1,0 +1,38 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './ring-card.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+One side of the money split by category. It sits on the dark band, two cards side by side at every width. The legend is
+beside the ring while it gets two thirds of `size.column`, under it otherwise and always at 1024 and below. At 600 and
+below the card drops its caption and total, and the legend drops the amounts.
+
+The app draws the paths of the slices to `RING_SIZE`, with the centre of the ring at `0 0`.
+
+### Usage
+
+<Source language="tsx" code={`import { RingCard, RING_SIZE } from '@lukasbriza/coffra-components'
+
+<RingCard
+  title="Výdaje za 6 měsíců"
+  caption="podle kategorií, CZK"
+  total="153 158,00 Kč"
+  emptyText="Žádné výdaje"
+  chart={{
+    label: 'Výdaje podle kategorií: Bydlení 100 %',
+    centre: { name: 'Bydlení', share: '100 %' },
+    slices: [{ id: 'housing', color: 1, d, name: 'Bydlení', amount: '153 158,00 Kč', share: '100,0 %' }],
+  }}
+/>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Expense} />
+
+<Stories of={stories} includePrimary={false} />

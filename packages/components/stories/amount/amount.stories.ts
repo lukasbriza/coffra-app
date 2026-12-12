@@ -32,4 +32,15 @@ export const NegativeOnBand: Story = {
   parameters: { surface: 'band' },
 }
 
+/** The net at the head of a screen: the currency apart and smaller than the figure. */
+export const Headline: Story = {
+  args: { children: '+158 842,00', unit: 'Kč', tone: 'positive', surface: 'band' },
+  parameters: { surface: 'band' },
+}
+
+export const HeadlineNegative: Story = {
+  args: { children: '−12 400,00', unit: 'Kč', tone: 'negative', surface: 'band' },
+  parameters: { surface: 'band' },
+}
+
 export default meta

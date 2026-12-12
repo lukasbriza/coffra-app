@@ -19,6 +19,15 @@ export type WebPageProps<T extends WebPageParams = WebPageParams> = {
 }
 
 /**
+ * Props of a localized page that reads the query of the URL. A layout does not get the query.
+ *
+ * @property searchParams - the raw query; a repeated parameter is an array
+ */
+export type WebSearchPageProps = WebPageProps & {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+/**
  * Async (server component) layout — awaits `params` for the locale.
  */
 export type AsyncWebLayout = (props: PropsWithChildren<WebPageProps>) => Promise<ReactNode> | ReactNode

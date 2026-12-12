@@ -1,0 +1,46 @@
+/* The verdict and what stands beside it, aligned at their bottom edge. */
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6) var(--space-10);
+}
+
+/* The answer, the net and the caption under each other. */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The answer in words. */
+.text {
+  composes: heading from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.net {
+  margin: 0;
+}
+
+/* What the net is and the window it covers. */
+.caption {
+  composes: caption from '@lukasbriza/coffra-styles/typography.module.css';
+
+  margin: 0;
+  color: var(--color-band-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .verdict {
+    gap: var(--space-4);
+  }
+
+  .main {
+    gap: var(--space-1);
+  }
+}

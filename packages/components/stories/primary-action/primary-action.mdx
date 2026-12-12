@@ -1,0 +1,25 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './primary-action.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+The one action a screen exists to start, labelled with its verb. It has no target yet, so it is a disabled link
+without `href`: it navigates nowhere and the Tab key skips it.
+
+### Usage
+
+<Source language="tsx" code={`import { PrimaryAction } from '@lukasbriza/coffra-components'
+
+<PrimaryAction>Přidat transakci</PrimaryAction>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Default} />
+
+<Stories of={stories} includePrimary={false} />

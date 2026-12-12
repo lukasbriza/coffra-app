@@ -7,5 +7,7 @@
   "prettier.configPath": ".",
   "prettier.useEditorConfig": false,
   "javascript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": false,
-  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": false,  
+  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": false,
+  // `composes` belongs to CSS Modules; the CSS checker of the editor does not know it.
+  "css.lint.validProperties": ["composes"]
 }

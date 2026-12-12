@@ -1,0 +1,37 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './month-trend.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+The period month by month on a card of the light content: the income line, the expense line over its area and the gap
+between them, coloured as a gain or a loss. The legend splits the key of the gap in two when a month has a loss.
+
+The figures of a month show on hover and on focus, in the corner of the plot on the far side of the month. The chart is
+one stop of the Tab key; the arrows, Home and End walk the months and Escape hides the figures. At 600 and below a
+period longer than six months writes the name of every second month.
+
+The app draws the paths to `TREND_SIZE`.
+
+### Usage
+
+<Source language="tsx" code={`import { MonthTrend, TREND_SIZE } from '@lukasbriza/coffra-components'
+
+<MonthTrend
+  title="Po měsících"
+  caption="červen – listopad 2026, CZK za měsíc"
+  names={{ income: 'Příjmy', expense: 'Výdaje', net: 'Rozdíl' }}
+  chart={{ label, axis, income, expense, months }}
+  note="Součty zahrnují i plánované platby do 30. 11. 2026."
+/>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.SixMonths} />
+
+<Stories of={stories} includePrimary={false} />

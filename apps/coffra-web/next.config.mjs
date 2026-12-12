@@ -5,7 +5,6 @@ const nextConfig = {
   transpilePackages: [
     '@lukasbriza/coffra-components',
     '@lukasbriza/coffra-logic',
-    '@lukasbriza/coffra-styles',
     '@lukasbriza/coffra-theme',
     '@lukasbriza/coffra-tokens',
   ],

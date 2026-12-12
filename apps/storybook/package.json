@@ -22,13 +22,11 @@
     "@babel/preset-env": "7.24.7",
     "@babel/preset-react": "7.24.7",
     "@babel/preset-typescript": "7.24.7",
-    "@emotion/babel-plugin": "11.13.5",
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
     "@fontsource/urbanist": "5.3.0",
     "@lukasbriza/coffra-components": "workspace:*",
     "@lukasbriza/coffra-styles": "workspace:*",
     "@lukasbriza/coffra-theme": "workspace:*",
+    "@lukasbriza/coffra-tokens": "workspace:*",
     "@lukasbriza/eslint-config": "workspace:*",
     "@lukasbriza/ts-config": "workspace:*",
     "@storybook/addon-links": "10.4.6",
@@ -47,6 +45,7 @@
     "vite": "8.1.4"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "10.4.6",
     "@storybook/addon-docs": "10.4.6",
     "eslint-plugin-storybook": "10.4.6"
   }

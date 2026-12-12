@@ -20,7 +20,7 @@ identical tokens on both; a variant is a state on the existing entry. Reference 
 - Markup: wide — `<aside class="sidebar" data-layer="Navigation / Sidebar">` (grid area `nav`, spanning both rows)
   with `p.wordmark`, `<nav data-layer="Navigation / Money">` (group label + `a.nav-item`, each an Icon tile + label),
   an empty `div.sidebar__room` that later module groups go into, and `div.sidebar__account` (email + Nastavení). Narrow — `<header data-layer="Navigation / Top
-  bar">` (wordmark + Primary action, on `band.bg`) and `<nav data-layer="Navigation / Tab bar">` with the same five
+bar">` (wordmark + Primary action, on `band.bg`) and `<nav data-layer="Navigation / Tab bar">` with the same five
   `a.nav-item`. The current item carries `aria-current="page"`.
 - Tokens used: --size-sidebar, --size-touch, --size-tile, --color-bg-surface, --color-accent-soft,
   --color-accent-primary, --color-text-on-accent, --color-text-primary, --color-text-secondary,
@@ -45,7 +45,7 @@ identical tokens on both; a variant is a state on the existing entry. Reference 
 
 - Shared entry: design/components.md#primary-action
 - Markup: `<a data-layer="Primary action" class="primary-action">` with a plus `svg.icon` and the verb (`Přidat
-  transakci`).
+transakci`).
 - Tokens used: --color-accent-primary, --color-text-on-accent, --radius-full, --size-control, --size-touch,
   --space-2 … --space-5, --font-size-label, --font-weight-bold
 - Platform notes: in the band's header above 1024, in the top bar at 1024 and below (44 px high there). Focus ring:
@@ -123,3 +123,43 @@ identical tokens on both; a variant is a state on the existing entry. Reference 
   --size-bar, --size-key, --size-amount, --size-shares, --radius-full, --space-2 … --space-5, --font-size-caption
 - Platform notes: two lines per row at every width. The `--share` custom property is data, not a token. Names
   truncate with an ellipsis (category names reach 100 characters).
+
+## Notice
+
+- Shared entry: design/components.md#notice
+- Markup: `<section class="notice" data-layer="Notice / Empty|Failure|Session expired" role="status|alert"
+aria-labelledby>` → `span.tile` (Icon tile, one stroked icon) + `div.notice__body` → `div.notice__message`
+  (`h2.notice__title`, `p.notice__text`) + the optional action: `button.notice__action.notice__action--button`
+  (retry) or `a.notice__action.notice__action--link` (back). Empty: `role="status"`, no action. Failure and expired:
+  `role="alert"`. Screens: `design/screens/dashboard-empty.html`, `dashboard-error.html` (failure by default,
+  `#expired` shows the lapsed session).
+- Tokens used: --color-band-surface, --color-band-track, --color-band-text-primary, --color-band-text-secondary,
+  --radius-lg, --radius-md, --radius-full, --size-tile, --size-column, --size-control, --size-touch,
+  --border-width-line, --space-1 … --space-6, --font-size-heading, --font-size-label, --font-weight-bold
+- Platform notes: stands in the band under the page header (`.page-head`), at most `size.column × 2` wide above 1024,
+  the full width of the band at 1024 and below. At 600 and below the padding is `space.5 / space.4` and the radius
+  `md`. The page header stays: title, period control and Primary action; the currency switch is not drawn (there is
+  no list of currencies). The content area below the band is empty `bg.page`. Entirely above the fold at 1440 × 900
+  (bottom at y = 270 at most) and at a real 390 × 664 (bottom at y = 306 at most, the tab bar from 594).
+
+## Skeleton
+
+- Shared entry: design/components.md#skeleton
+- Markup: shapes are `span.sk` (`sk--disc`, `sk--plot`, `sk--note`, `sk--currency`, or a line inside a
+  `.sk-text` element). `.sk-text` is the real text element of the component (`.verdict__text`, `.sum__value`,
+  `.legend-row__name` …) with its type role, `display: flex` and `height: 1lh`; its one child `.sk` is
+  `0.75em` high. The real cards, the ring and the share bar's track stay as they are. Screen:
+  `design/screens/dashboard-loading.html` (skeleton by default, `#busy` shows the dimmed dashboard). Skeleton
+  regions are `aria-hidden="true"` and their containers (`.band`, `main`) carry `aria-busy="true"`. Dimmed figures:
+  `.is-busy { opacity: var(--opacity-busy) }` on the band's content and on `.content__inner`.
+- Tokens used: --color-band-track, --color-bg-sunken, --color-chart-track, --opacity-busy, --duration-pulse,
+  --radius-full,
+  --radius-md, --radius-sm, --size-amount, --size-shares, --size-column, --size-trend, --size-control,
+  --line-height-caption, --space-2, --space-3, --space-8
+- Platform notes: the skeleton is the dashboard's own layout, so it follows its breakpoints. Heights equal the real
+  page at 1440, 768 and 390 (band, verdict, Sum, ring cards, month trend, both lists); at 1100 the trend card is 18 px
+  shorter than the real one (its note wraps to a third line there). The number of rows in the lists is data: the
+  skeleton draws 1 income row and 7 expense rows, the seed's count. A period change dims the real figures; `<button>`
+  segments and the Primary action keep their normal opacity. Every `.sk` runs `animation: sk-pulse
+var(--duration-pulse) ease-in-out infinite` (keyframe `50% { opacity: var(--opacity-busy) }`), all in step because
+  they start together; `@media (prefers-reduced-motion: reduce)` sets `animation: none`.

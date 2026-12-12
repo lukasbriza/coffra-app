@@ -1,0 +1,148 @@
+{
+  "color": {
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "#f3f4f8"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "#eaecf2"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "#14161f"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#5a5f70"
+      },
+      "onAccent": {
+        "$type": "color",
+        "$value": "#ffffff"
+      }
+    },
+    "accent": {
+      "primary": {
+        "$type": "color",
+        "$value": "#4b4ee8"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#e6e7fc"
+      }
+    },
+    "amount": {
+      "positive": {
+        "$type": "color",
+        "$value": "#187a3e"
+      },
+      "negative": {
+        "$type": "color",
+        "$value": "#c0362c"
+      }
+    },
+    "band": {
+      "bg": {
+        "$type": "color",
+        "$value": "#12141c"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#1d2030"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "#2a2e42"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "text": {
+        "primary": {
+          "$type": "color",
+          "$value": "#f4f5fa"
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "#a4a9bd"
+        },
+        "onSelected": {
+          "$type": "color",
+          "$value": "#14161f"
+        }
+      },
+      "amount": {
+        "positive": {
+          "$type": "color",
+          "$value": "#5fd68b"
+        },
+        "negative": {
+          "$type": "color",
+          "$value": "#ff8a80"
+        }
+      }
+    },
+    "chart": {
+      "series1": {
+        "$type": "color",
+        "$value": "#9085e9"
+      },
+      "series2": {
+        "$type": "color",
+        "$value": "#d95926"
+      },
+      "series3": {
+        "$type": "color",
+        "$value": "#2b9fc4"
+      },
+      "series4": {
+        "$type": "color",
+        "$value": "#c98500"
+      },
+      "series5": {
+        "$type": "color",
+        "$value": "#d55181"
+      },
+      "other": {
+        "$type": "color",
+        "$value": "#a3a7b8"
+      },
+      "income": {
+        "$type": "color",
+        "$value": "#14161f"
+      },
+      "expense": {
+        "$type": "color",
+        "$value": "#5a5f70"
+      },
+      "expenseArea": {
+        "$type": "color",
+        "$value": "#d3d6e1"
+      },
+      "gainArea": {
+        "$type": "color",
+        "$value": "#cdebd8"
+      },
+      "lossArea": {
+        "$type": "color",
+        "$value": "#f6d5d1"
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "#e4e6ee"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "#eaecf2"
+      }
+    }
+  }
+}

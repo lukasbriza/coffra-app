@@ -65,8 +65,8 @@ not a new component. Direction: `design/DESIGN.md` (B — Verdict band).
   currency in `figure` (`heading`) beside it, `band.text.secondary` for the window; Amount states for the net.
 - Wording: the net is **Rozdíl** (`Rozdíl za 6 měsíců, 1. 6. – 30. 11. 2026`), never "Zůstatek" — that is an
   account balance.
-- States: net positive (`Vydělali jste víc, než jste utratili`), net negative (`Utratili jste víc, než jste
-  vydělali`), net zero (`Vydělali jste přesně tolik, kolik jste utratili`).
+- States: net positive (`Vydělali jste víc, než jste utratili`), net negative
+  (`Utratili jste víc, než jste vydělali`), net zero (`Utratili jste přesně tolik, kolik jste vydělali`).
 - Rules: the net is the largest figure on the screen.
 
 ## Sum
@@ -120,3 +120,36 @@ not a new component. Direction: `design/DESIGN.md` (B — Verdict band).
   always last), row with a name long enough to truncate, empty (the side has no amount: one line saying so).
 - Rules: ordered by amount, largest first, the `null` row last; rows separated by space, never by a rule. The expense
   list shows each row's share of expense and of income; the income list its share of income.
+
+## Notice
+
+- Role: one message that stands where the screen's answer would be — nothing to show, the session is gone, or the
+  data could not be loaded — so the page never reads as broken or blank.
+- Used on: web dashboard, in the band, in place of the Verdict and the ring cards.
+- Tokens: colour `band.surface`, radius `lg` (`md` on a narrow screen); an Icon tile on `band.track` with the icon in
+  `band.text.primary`; the heading role for the title, the body role in `band.text.secondary` for the text; the
+  action in the label role, weight `bold`, `band.text.primary` (on a `band.track` pill, radius `full`, or as an
+  underlined link).
+- States: empty (a window with no income or expense; no action, the page's Primary action is already in the header),
+  session expired (a link back), failure (a retry button). One message per screen.
+- Rules: an Icon tile, a title, a text and at most one action; no illustration, no large icon, no glow. The action is
+  never a second Primary action (no `accent.primary`). The text never shows a status code, a token or a server's own
+  words. It says what happened and what the reader can do.
+
+## Skeleton
+
+- Role: the shape of the page while its data load, so the page keeps its size and nothing jumps when the data arrive;
+  and, for a period change, the previous figures kept on screen and dimmed.
+- Used on: web dashboard (first load).
+- Tokens: plain filled shapes — `band.track` on a band card or the band, `bg.sunken` on a light card; `chart.track`
+  where a share bar's track stands; radius `full` (a line, a ring), `md` (the trend plot, the trend note, a tile), `sm`
+  (a colour key); the cards themselves are the real ones (`band.surface`, `bg.surface`, radius `lg`);
+  `opacity.busy` for the dimmed figures of a period change and as the low point of the skeleton's pulse;
+  `duration.pulse` for one cycle of that pulse.
+- States: first load (the whole page as shapes), period change (the real figures at `opacity.busy`, the header and its
+  controls not dimmed).
+- Rules: the shapes take the line height of the text they stand for and the sizes of the real components, so the
+  skeleton and the data are the same height. No text in a shape. The shapes pulse in step: opacity from full to
+  `opacity.busy` and back in `duration.pulse`, ease in and out, and stay still under `prefers-reduced-motion`. No
+  shimmer, no spinner. The header stays real: the title, the period control and the Primary action. The dim of a period
+  change is a static state, never a transition.

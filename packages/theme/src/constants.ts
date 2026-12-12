@@ -13,21 +13,5 @@ export const FONT_FAMILY_VARIABLE = '--font-urbanist'
  */
 export const FONT_FAMILY = `var(${FONT_FAMILY_VARIABLE}, "Urbanist"), "Segoe UI", system-ui, sans-serif`
 
-/**
- * Built-in MUI typography variants the design has no use for. The theme sets them to `undefined` and the types
- * reject them, so only the design's variants can be used. `caption` is not here: the design has its own.
- */
-export const DISABLED_VARIANTS = [
-  'h1',
-  'h2',
-  'h3',
-  'h4',
-  'h5',
-  'h6',
-  'subtitle1',
-  'subtitle2',
-  'body1',
-  'body2',
-  'button',
-  'overline',
-] as const
+/** Steps of the 4 px grid the design uses, each published as `--space-<step>`. */
+export const SPACING_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12] as const

@@ -1,3 +1,5 @@
+import '@lukasbriza/coffra-theme/theme.css'
+import '@lukasbriza/coffra-theme/base.css'
 import type { Metadata } from 'next'
 
 import { i18nConfig } from '@/i18n/config'

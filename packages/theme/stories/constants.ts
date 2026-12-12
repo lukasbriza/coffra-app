@@ -1,9 +1,5 @@
 export const usage = `
-import { ThemeProvider } from '@lukasbriza/coffra-theme';
-
-const App = () => (
-  <ThemeProvider>
-    {/* App components */}
-  </ThemeProvider>
-);
+// once, in the root of the app
+import '@lukasbriza/coffra-theme/theme.css'
+import '@lukasbriza/coffra-theme/base.css'
 `

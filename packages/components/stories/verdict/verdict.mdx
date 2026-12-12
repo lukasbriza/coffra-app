@@ -1,0 +1,30 @@
+import { Controls, Description, Meta, Primary, Source, Stories, Title } from '@storybook/addon-docs/blocks'
+
+import * as stories from './verdict.stories'
+
+<Meta of={stories} />
+
+<Title of={stories} />
+<Description of={stories} />
+
+Answers whether more was earned than spent: the answer in words, the net at display size (smaller at 600 and below) and
+the window it covers. It sits on the dark band. What is passed as `children` (the sum) stands beside it and wraps under
+when both do not fit.
+
+### Usage
+
+<Source language="tsx" code={`import { Verdict } from '@lukasbriza/coffra-components'
+
+<Verdict
+  amount={{ value: '+158 842,00', unit: 'Kč', tone: 'positive' }}
+  caption="Rozdíl za 6 měsíců, 1. 6. – 30. 11. 2026"
+  text="Vydělali jste víc, než jste utratili"
+/>`} />
+
+<Primary of={stories} />
+
+#### Props
+
+<Controls of={stories.Positive} />
+
+<Stories of={stories} includePrimary={false} />

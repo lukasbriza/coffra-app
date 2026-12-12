@@ -1,0 +1,102 @@
+{
+  "fontSize": {
+    "caption": {
+      "$type": "dimension",
+      "$value": "13px"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "14px"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": "18px"
+    },
+    "figure": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "displayNarrow": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "display": {
+      "$type": "dimension",
+      "$value": "64px"
+    }
+  },
+  "lineHeight": {
+    "caption": {
+      "$type": "dimension",
+      "$value": "18px"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "figure": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "36px"
+    },
+    "displayNarrow": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "display": {
+      "$type": "dimension",
+      "$value": "68px"
+    }
+  },
+  "letterSpacing": {
+    "tight": {
+      "$type": "dimension",
+      "$value": "-1.5px"
+    },
+    "snug": {
+      "$type": "dimension",
+      "$value": "-0.4px"
+    },
+    "normal": {
+      "$type": "dimension",
+      "$value": "0px"
+    }
+  },
+  "fontWeight": {
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 600
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": 700
+    }
+  }
+}

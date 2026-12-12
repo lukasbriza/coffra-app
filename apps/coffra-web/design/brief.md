@@ -29,21 +29,21 @@ Direction and requester's constraints: `design/DESIGN.md`.
 
 Listed for scope only; only the dashboard is designed in this pass.
 
-| Screen | Endpoints |
-|---|---|
-| Dashboard | `GET /api/dashboard` |
+| Screen       | Endpoints                                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard    | `GET /api/dashboard`                                                                                                               |
 | Transactions | `GET/POST /api/transactions`, `PATCH/DELETE /api/transactions/{id}`, `POST /api/transfers`, `PATCH/DELETE /api/transfers/{pairId}` |
-| Accounts | `GET/POST /api/accounts`, `GET/PATCH/DELETE /api/accounts/{id}` |
-| Categories | `GET/POST /api/categories`, `GET/PATCH/DELETE /api/categories/{id}` |
-| Settings | `GET /api/users/me`, `POST /api/users/me/deletion`, `POST /api/auth/logout` |
-| Sign-in | `GET /api/auth/login`, `GET /api/auth/callback`, `POST /api/auth/refresh` |
+| Accounts     | `GET/POST /api/accounts`, `GET/PATCH/DELETE /api/accounts/{id}`                                                                    |
+| Categories   | `GET/POST /api/categories`, `GET/PATCH/DELETE /api/categories/{id}`                                                                |
+| Settings     | `GET /api/users/me`, `POST /api/users/me/deletion`, `POST /api/auth/logout`                                                        |
+| Sign-in      | `GET /api/auth/login`, `GET /api/auth/callback`, `POST /api/auth/refresh`                                                          |
 
 ## Dashboard
 
 - Route: `/[locale]/` (`/cs/`), the first screen after sign-in.
 - Endpoints: `GET /api/dashboard?period=3m|6m|1y`. The screen asks for `6m` by default (requester's decision; the
   server's own default for a missing `period` is `3m`). Navigation and the add action need nothing else; `GET
-  /api/users/me` gives the email shown in the navigation.
+/api/users/me` gives the email shown in the navigation.
 - Controls: the period (`3m` | `6m` | `1y`) and the currency (the `currency` values of `currencies`, alphabetical; the
   seed gives `CZK` and `EUR`). Switching the currency needs no request, since every currency is in one response;
   changing the period refetches the dashboard.
@@ -97,8 +97,27 @@ Listed for scope only; only the dashboard is designed in this pass.
     and not drawn: one currency on screen, CZK selected.
 - Empty state: `currencies: []` — a new owner or a window with no income or expense. Transfers alone and opening
   balances alone also give `[]` (ADR 0021).
-- Failure states: `400` (a `period` that is not offered, or repeated), `401` (expired or missing access token →
-  refresh, then sign-in).
+- States other than the data (screens `design/screens/dashboard-empty.html`, `dashboard-loading.html` (with `#busy`),
+  `dashboard-error.html` (with `#expired`); plan `docs/plans/W22-states-design.md`). Texts in `cs`; the keys of the
+  dictionary are the implementation's. No text shows a status code, a token or the server's reply. In every message
+  the navigation and the band's header stay (title, period control, `Přidat transakci`); the currency switch is not
+  drawn; the content below the band is empty:
+  - **Empty** (`currencies: []`, one message: the API cannot tell a new owner from a window with no movement). The
+    header's caption shows the window. Title `Žádné příjmy ani výdaje`; text `V období 1. 6. – 30. 11. 2026 nic
+nepřibylo. Převody mezi účty a počáteční zůstatky se do přehledu nepočítají.`; no action in the message.
+  - **Loading, first** (`loading.tsx`): the whole page as plain shapes of the real sizes, no text; the shapes pulse
+    in step (opacity from full to `opacity.busy` and back in `duration.pulse`, still under `prefers-reduced-motion`);
+    the header is real. Skeleton regions `aria-hidden`, the containers `aria-busy`.
+  - **Loading, period change**: the previous figures stay and are dimmed with `opacity.busy` (0.6) on the band's
+    content and on the content below; the header and its controls are not dimmed. No animation, no spinner. The
+    period control keeps the period the server last answered for.
+  - **Failure** (network, `5xx`, any other status; `error.tsx`): title `Přehled se nepodařilo načíst`; text `Zkus to
+znovu. Když to nepomůže, zkus to za chvíli.`; action: button `Zkusit znovu`.
+  - **`400`** (a `period` that is not offered, or repeated): no screen. The web always sends a valid period, and a
+    period it cannot read falls back to the default.
+  - **Session expired** (`401`; expired or missing access token →
+    refresh, then sign-in): title `Přihlášení vypršelo`; text `Přehled se bez přihlášení nedá načíst.`; action: a link
+    back, `Zpět na úvod` (its target is the sign-in's decision).
 - Constraints from `<api>`:
   - ADR 0005 — amounts are decimal strings, one currency per account, never converted or added across currencies.
   - ADR 0003, 0017, 0021 — transfers between own accounts and opening balances are neither income nor expense; the

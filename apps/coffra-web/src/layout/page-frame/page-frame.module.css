@@ -1,0 +1,107 @@
+/*
+ * The grid of every screen. The sidebar spans the full height beside the main part; on the compact layout the top bar
+ * and the tab bar take rows of their own and extra height goes to the main part.
+ */
+.frame {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  grid-template-areas: 'nav main';
+  min-height: 100vh;
+}
+
+/* The main landmark: the band, then the content, and extra height goes to the content. */
+.main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+/* It takes the focus only from the skip link, and a ring around the whole screen would say nothing. */
+.main:focus {
+  outline: none;
+}
+
+/* The dark band at the top of a screen. */
+.band {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-10) var(--space-10);
+  background: var(--color-band-bg);
+  color: var(--color-band-text-primary);
+}
+
+/* The column of the band, centred and no wider than the content of the design. */
+.bandInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: var(--size-content);
+  margin: 0 auto;
+}
+
+/* A screen with nothing below its band: the band takes both rows of the main part and its column the whole height. */
+.band[data-fill] {
+  grid-row: 1 / -1;
+}
+
+.band[data-fill] .bandInner {
+  flex: 1;
+}
+
+/* The light part of a screen below the band. */
+.content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-10) var(--space-12);
+}
+
+/* The column of the content, centred and no wider than the content of the design. */
+.contentInner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--size-content);
+  margin: 0 auto;
+}
+
+/*
+ * The data of another period are on the way: the old ones stay and dim. The header of the band, with the controls that
+ * started the change, keeps its strength.
+ */
+.band[data-stale] .bandInner > :not(:first-child),
+.content[data-stale] .contentInner {
+  opacity: var(--opacity-busy);
+}
+
+@media (max-width: 1024px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'top' 'main' 'tabs';
+  }
+
+  .band {
+    padding: var(--space-4) var(--space-6) var(--space-8);
+  }
+
+  .content {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+}
+
+@media (max-width: 600px) {
+  .band {
+    padding: var(--space-2) var(--space-4) var(--space-6);
+  }
+
+  .bandInner {
+    gap: var(--space-4);
+  }
+
+  .content {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+}
