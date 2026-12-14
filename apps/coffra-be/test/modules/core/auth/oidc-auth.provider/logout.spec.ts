@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { build, ISSUER, useOidcProvider } from './setup'
 
+const POST_LOGOUT_REDIRECT_URI = 'http://localhost:3001/login'
+
 // See setup.ts: the mock is hoisted per file, so every spec of this folder repeats it.
 vi.mock('openid-client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('openid-client')>()),
@@ -24,17 +26,32 @@ describe('OidcAuthProvider.logout', () => {
     expect(url.searchParams.get('client_id')).toBe('coffra-be')
   })
 
-  it('sends no token and no redirect target (there is no ID token to hint with and no frontend to return to)', async () => {
-    const { endSessionUrl } = await build().logout()
+  it('adds the page to return to when one is configured', async () => {
+    const { endSessionUrl } = await build({ OIDC_POST_LOGOUT_REDIRECT_URI: POST_LOGOUT_REDIRECT_URI }).logout()
+    const url = new URL(endSessionUrl ?? '')
 
-    expect(endSessionUrl).not.toContain('id_token_hint')
-    expect(endSessionUrl).not.toContain('post_logout_redirect_uri')
+    expect(`${url.origin}${url.pathname}`).toBe(`${ISSUER}/logout`)
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      client_id: 'coffra-be',
+      post_logout_redirect_uri: POST_LOGOUT_REDIRECT_URI,
+    })
   })
 
-  it('answers null when the identity provider has no end-session endpoint', async () => {
+  it('sends no ID token (it is not kept), with a page to return to or without', async () => {
+    const without = await build().logout()
+    const withPage = await build({ OIDC_POST_LOGOUT_REDIRECT_URI: POST_LOGOUT_REDIRECT_URI }).logout()
+
+    expect(without.endSessionUrl).not.toContain('id_token_hint')
+    expect(withPage.endSessionUrl).not.toContain('id_token_hint')
+  })
+
+  it.each([
+    ['without a page to return to', ''],
+    ['with a page to return to', POST_LOGOUT_REDIRECT_URI],
+  ])('answers null when the identity provider has no end-session endpoint, %s', async (_name, uri) => {
     withoutEndSession()
 
-    await expect(build().logout()).resolves.toEqual({ endSessionUrl: null })
+    await expect(build({ OIDC_POST_LOGOUT_REDIRECT_URI: uri }).logout()).resolves.toEqual({ endSessionUrl: null })
   })
 
   it('reports an unreachable IdP as 503', async () => {

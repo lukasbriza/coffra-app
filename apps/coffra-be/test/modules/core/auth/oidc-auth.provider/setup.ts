@@ -25,6 +25,7 @@ const baseConfig: Record<string, unknown> = {
   OIDC_CLIENT_ID: 'coffra-be',
   OIDC_CLIENT_SECRET: 'coffra-dev-secret',
   OIDC_REDIRECT_URI: REDIRECT_URI,
+  OIDC_POST_LOGOUT_REDIRECT_URI: '',
 }
 
 const configService = (overrides: Record<string, unknown> = {}) => {

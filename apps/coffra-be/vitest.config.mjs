@@ -15,6 +15,7 @@ export const TEST_ENV = {
   OIDC_CLIENT_ID: 'coffra-test',
   OIDC_CLIENT_SECRET: 'coffra-test-secret',
   OIDC_REDIRECT_URI: 'http://localhost:3000/api/auth/callback',
+  OIDC_POST_LOGOUT_REDIRECT_URI: '',
   JWT_ACCESS_SECRET: 'test-access-secret-with-at-least-32-chars',
   JWT_REFRESH_SECRET: 'test-refresh-secret-with-at-least-32-chars',
   AUTH_CHECKS_SECRET: 'test-checks-secret-with-at-least-32-chars',
