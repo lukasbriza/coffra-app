@@ -133,6 +133,47 @@ describe('validateEnv', () => {
   })
 })
 
+describe('validateEnv: OIDC_POST_LOGOUT_REDIRECT_URI', () => {
+  it.each([
+    ['left out', undefined],
+    ['empty (a bare `OIDC_POST_LOGOUT_REDIRECT_URI=` in .env)', ''],
+  ])('is optional, in production too: %s', (_name, value) => {
+    const set = value === undefined ? {} : { OIDC_POST_LOGOUT_REDIRECT_URI: value }
+
+    expect(validateEnv({ ...validEnv(), ...set }).OIDC_POST_LOGOUT_REDIRECT_URI).toBe('')
+    expect(validateEnv({ ...productionEnv(), ...set }).OIDC_POST_LOGOUT_REDIRECT_URI).toBe('')
+  })
+
+  it('accepts http in development and https in production', () => {
+    const local = 'http://localhost:3001/login'
+    const deployed = 'https://coffra.example.com/login'
+
+    expect(validateEnv({ ...validEnv(), OIDC_POST_LOGOUT_REDIRECT_URI: local }).OIDC_POST_LOGOUT_REDIRECT_URI).toBe(
+      local,
+    )
+    expect(
+      validateEnv({ ...productionEnv(), OIDC_POST_LOGOUT_REDIRECT_URI: deployed }).OIDC_POST_LOGOUT_REDIRECT_URI,
+    ).toBe(deployed)
+  })
+
+  it('throws on http in production', () => {
+    expect(() =>
+      validateEnv({ ...productionEnv(), OIDC_POST_LOGOUT_REDIRECT_URI: 'http://localhost:3001/login' }),
+    ).toThrow('OIDC_POST_LOGOUT_REDIRECT_URI: must use https in production')
+  })
+
+  it.each([
+    ['a path', '/login'],
+    ['a host without a scheme', 'localhost:3001/login'],
+    ['another scheme', 'ftp://localhost/login'],
+    ['spaces only', ' '],
+  ])('refuses %s', (_name, value) => {
+    expect(errorMessage({ ...validEnv(), OIDC_POST_LOGOUT_REDIRECT_URI: value })).toContain(
+      'OIDC_POST_LOGOUT_REDIRECT_URI',
+    )
+  })
+})
+
 describe('validateEnv: HTTP hardening', () => {
   it('has the safe defaults when nothing is set: no CORS, no proxy, a limit of 120 and 10 per minute', () => {
     const env = validateEnv(validEnv())

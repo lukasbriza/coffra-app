@@ -22,6 +22,8 @@ export class OidcAuthProvider implements AuthProviderInterface {
   private readonly clientId: string
   private readonly clientSecret: string
   private readonly redirectUri: string
+  /** Where the provider sends the browser after a logout; empty when nothing is configured. */
+  private readonly postLogoutRedirectUri: string
   /** Plain `http:` is accepted only outside production (the dev Keycloak). `env.validation` rejects it in production. */
   private readonly allowInsecureRequests: boolean
   /** Discovery runs on first use, so startup and tests do not depend on a reachable IdP. */
@@ -32,6 +34,7 @@ export class OidcAuthProvider implements AuthProviderInterface {
     this.clientId = config.get('OIDC_CLIENT_ID', { infer: true })
     this.clientSecret = config.get('OIDC_CLIENT_SECRET', { infer: true })
     this.redirectUri = config.get('OIDC_REDIRECT_URI', { infer: true })
+    this.postLogoutRedirectUri = config.get('OIDC_POST_LOGOUT_REDIRECT_URI', { infer: true })
     this.allowInsecureRequests =
       this.issuerUrl.protocol === 'http:' && config.get('NODE_ENV', { infer: true }) !== NodeEnv.Production
   }
@@ -137,8 +140,8 @@ export class OidcAuthProvider implements AuthProviderInterface {
   /**
    * Builds the URL that ends the session at the identity provider.
    *
-   * It carries only the `client_id`: there is no `id_token_hint` (the ID token is not kept), so the provider asks the
-   * user to confirm, and no `post_logout_redirect_uri` (there is no frontend to return to yet).
+   * It carries the `client_id` and, when one is configured, the `post_logout_redirect_uri` the browser returns to.
+   * There is no `id_token_hint` (the ID token is not kept), so the provider asks the user to confirm.
    *
    * @returns the URL, or `null` when the provider has no end-session endpoint (it is optional in discovery)
    * @throws ServiceUnavailableException when the identity provider is unavailable
@@ -151,7 +154,9 @@ export class OidcAuthProvider implements AuthProviderInterface {
       return { endSessionUrl: null }
     }
 
-    return { endSessionUrl: client.buildEndSessionUrl(configuration).href }
+    const parameters = this.postLogoutRedirectUri ? { post_logout_redirect_uri: this.postLogoutRedirectUri } : {}
+
+    return { endSessionUrl: client.buildEndSessionUrl(configuration, parameters).href }
   }
 
   /**

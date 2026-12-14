@@ -17,6 +17,7 @@ export const EXPORT_ENV = {
   OIDC_CLIENT_ID: 'openapi-export',
   OIDC_CLIENT_SECRET: 'openapi-export-client-secret',
   OIDC_REDIRECT_URI: 'https://api.invalid/api/auth/callback',
+  OIDC_POST_LOGOUT_REDIRECT_URI: '',
   JWT_ACCESS_SECRET: 'openapi-export-access-secret-not-a-real-one',
   JWT_REFRESH_SECRET: 'openapi-export-refresh-secret-not-a-real-one',
   AUTH_CHECKS_SECRET: 'openapi-export-checks-secret-not-a-real-one',

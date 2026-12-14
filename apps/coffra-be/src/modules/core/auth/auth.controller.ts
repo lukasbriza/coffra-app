@@ -167,7 +167,7 @@ export class AuthController {
   @ApiOperation({
     summary: 'Get the URL that ends the session at the identity provider',
     description:
-      'Stateless: nothing changes on the server and no token is needed. The client must discard both tokens (the refresh token stays valid until it expires) and navigate the browser to `endSessionUrl`, otherwise the session at the identity provider survives and the next login needs no password.',
+      'Stateless: nothing changes on the server and no token is needed. The client must discard both tokens (the refresh token stays valid until it expires) and navigate the browser to `endSessionUrl`, otherwise the session at the identity provider survives and the next login needs no password. The provider then sends the browser to `OIDC_POST_LOGOUT_REDIRECT_URI` when the server has one, otherwise the browser stays on its page.',
   })
   @ApiOkResponse({ description: 'Where to send the browser', type: LogoutResponseDto })
   @ApiServiceUnavailableResponse({ description: 'The identity provider is unavailable' })

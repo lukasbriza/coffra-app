@@ -94,7 +94,10 @@ const isCanonicalOrigin = (value: string): boolean => {
  * @property OIDC_ISSUER_URL - issuer of the identity provider; must be `https` in production
  * @property OIDC_CLIENT_ID - id of the client registered at the identity provider
  * @property OIDC_CLIENT_SECRET - secret of that client
- * @property OIDC_REDIRECT_URI - callback the identity provider sends the browser back to; must be `https` in production
+ * @property OIDC_REDIRECT_URI - callback the identity provider sends the browser back to, of the API or of a frontend
+ * that passes the request on; must be `https` in production
+ * @property OIDC_POST_LOGOUT_REDIRECT_URI - page the identity provider sends the browser to after a logout; must be
+ * `https` in production. Empty (the browser stays on a page of the provider) when left out
  * @property JWT_ACCESS_SECRET - signs access tokens; at least 32 characters, different from the other secrets
  * @property JWT_REFRESH_SECRET - signs refresh tokens; at least 32 characters, different from the other secrets
  * @property AUTH_CHECKS_SECRET - signs the short-lived cookie that carries the OIDC login checks between `login` and
@@ -147,6 +150,10 @@ export class Env {
 
   @IsUrl(URL_OPTIONS)
   OIDC_REDIRECT_URI!: string
+
+  @ValidateIf((_env, value) => value !== '')
+  @IsUrl(URL_OPTIONS)
+  OIDC_POST_LOGOUT_REDIRECT_URI = ''
 
   @IsString()
   @MinLength(32)
@@ -209,7 +216,7 @@ export class Env {
  * Validates the raw environment at startup.
  *
  * Besides the rules on each variable it checks that the three secrets differ, so one kind of signed value is never
- * accepted as another, that production uses `https` for the issuer and the redirect URI, and that every entry of
+ * accepted as another, that production uses `https` for the issuer and both redirect URIs, and that every entry of
  * `CORS_ORIGINS` is an origin in the exact spelling of the `Origin` header. `SWAGGER_ENABLED` left out becomes `true`
  * outside production and `false` in production. The message never includes values, so
  * secrets cannot leak into logs.
@@ -249,7 +256,7 @@ export const validateEnv = (config: Record<string, unknown>): Env => {
   // Plain http is tolerated for the dev Keycloak only: production must fail to start instead.
   // The Secure login cookie would silently not work on an http redirect URI either.
   if (env.NODE_ENV === NodeEnv.Production) {
-    for (const property of ['OIDC_ISSUER_URL', 'OIDC_REDIRECT_URI'] as const) {
+    for (const property of ['OIDC_ISSUER_URL', 'OIDC_REDIRECT_URI', 'OIDC_POST_LOGOUT_REDIRECT_URI'] as const) {
       if (isValid(property) && env[property].toLowerCase().startsWith('http:')) {
         problems.push(`${property}: must use https in production`)
       }
